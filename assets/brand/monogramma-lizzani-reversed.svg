@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
+  <title id="title">Lizzani</title>
+  <desc id="desc">Monogramma formato da due elle interconnesse</desc>
+  <rect width="512" height="512" fill="#0C0F12"/>
+  <g transform="translate(106 106) scale(3.0)"><path d="M0 0H18V54H54V72H0Z" fill="#7FBDD2"/><path d="M100 100H82V46H46V28H100Z" fill="#F7F6F3"/></g>
+</svg>

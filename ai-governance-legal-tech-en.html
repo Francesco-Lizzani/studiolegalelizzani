@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Analysis: EU AI Act and algorithmic governance | Lizzani</title>
+<meta name="description" content="A techno-legal analysis of Regulation (EU) 2024/1689 and the international regulatory framework on artificial intelligence: from the mathematical classification of algorithmic risk to model explainability, from compliance obligations to implications for legal counsel.">
+<meta name="author" content="Avv. Francesco Lizzani">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+<meta name="theme-color" content="#F7F6F3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#12161A" media="(prefers-color-scheme: dark)">
+<meta name="google-site-verification" content="ZtZib3Q7CGODpVVkXa2s3Ij0I6o9m29-_jiM-ChpSs0">
+<link rel="canonical" href="https://studiolegalelizzani.com/ai-governance-legal-tech-en.html">
+<link rel="alternate" hreflang="it" href="https://studiolegalelizzani.com/ai-governance-legal-tech.html">
+<link rel="alternate" hreflang="en" href="https://studiolegalelizzani.com/ai-governance-legal-tech-en.html">
+<link rel="alternate" hreflang="x-default" href="https://studiolegalelizzani.com/ai-governance-legal-tech.html">
+
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://studiolegalelizzani.com/ai-governance-legal-tech.html">
+<meta property="og:site_name" content="Studio Legale Lizzani">
+<meta property="og:title" content="EU AI Act and Algorithmic Governance: The Regulatory Architecture of a New Technological Order">
+<meta property="og:description" content="A techno-legal analysis of Regulation (EU) 2024/1689 and the international regulatory framework on artificial intelligence: from the mathematical classification of algorithmic risk to model explainability, from compliance obligations to implications for legal counsel.">
+<meta property="og:locale" content="en_GB">
+<meta property="og:image" content="https://studiolegalelizzani.com/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Studio Legale Lizzani — Verona">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="EU AI Act and Algorithmic Governance: The Regulatory Architecture of a New Technological Order">
+<meta name="twitter:description" content="A techno-legal analysis of Regulation (EU) 2024/1689 and the international regulatory framework on artificial intelligence: from the mathematical classification of algorithmic risk to model explainability, from compliance obligations to implications for legal counsel.">
+<meta name="twitter:image" content="https://studiolegalelizzani.com/og-image.png">
+<meta property="article:published_time" content="2026-08-24">
+
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+
+<script>document.documentElement.classList.add('js')</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..500&family=Instrument+Sans:ital,wght@0,400..700;1,400..600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="assets/tokens.css?v=20260824-3">
+<link rel="stylesheet" href="assets/base.css?v=20260825-1">
+<link rel="stylesheet" href="assets/components.css?v=20260824-6">
+<style>
+  /* Impaginazione del saggio. Una colonna sola: la misura di lettura è il
+     vincolo, tutto il resto le si adegua. */
+  .art { padding-top: calc(var(--nav-h) + var(--sp-12)); padding-bottom: var(--sp-10); }
+  .art__title { max-width: 26ch; }
+  .art__sub { margin-top: var(--sp-6); max-width: 62ch; font-family: var(--font-display);
+              font-size: var(--t-lg); font-style: italic; line-height: var(--lh-relaxed);
+              color: var(--ink-600); }
+  .art__meta { display: flex; flex-wrap: wrap; gap: var(--sp-3) var(--sp-6);
+               margin-top: var(--sp-8); padding-top: var(--sp-4);
+               border-top: var(--bw) solid var(--rule);
+               font-family: var(--font-mono); font-size: var(--t-2xs);
+               letter-spacing: var(--tr-mono); text-transform: uppercase; color: var(--ink-600); }
+
+  /* Indice: elenco di rimandi, non decorazione. Numerato dal documento. */
+  .toc { display: grid; gap: var(--sp-1); font-size: var(--t-sm); line-height: var(--lh-snug); }
+  .toc a { display: block; padding: var(--sp-1) 0; color: var(--ink-700); }
+  .toc a:hover { color: var(--accent-text); }
+  .toc a.is-here { color: var(--fg); font-weight: 600; box-shadow: inset 2px 0 0 var(--accent); padding-left: var(--sp-3); }
+  .toc__sub { display: grid; gap: 0; padding-left: var(--sp-4); }
+  .toc__sub a { font-size: var(--t-xs); color: var(--ink-600); }
+  @media (max-width: 900px) { .toc { max-height: 14rem; overflow: auto; } }
+
+  /* Corpo del saggio */
+  .art-body { max-width: var(--measure); }
+  .art-body > * + * { margin-top: var(--sp-6); }
+  .art-body h2 { margin-top: var(--sp-16); padding-top: var(--sp-5);
+                 border-top: var(--bw-2) solid var(--rule-strong); scroll-margin-top: calc(var(--nav-h) + var(--sp-6)); }
+  .art-body h3 { margin-top: var(--sp-10); scroll-margin-top: calc(var(--nav-h) + var(--sp-6)); }
+  .art-body p { font-size: var(--t-lg); line-height: var(--lh-prose); color: var(--fg-body); text-wrap: pretty; }
+  .art-body strong { font-weight: 600; color: var(--fg); }
+  .art-body a { color: var(--accent-text); text-decoration: underline;
+                text-decoration-thickness: 1px; text-underline-offset: .18em;
+                text-decoration-color: var(--accent-line); }
+  .art-body a:hover { text-decoration-color: currentColor; }
+  .art-body ul, .art-body ol { padding-left: var(--sp-6); display: grid; gap: var(--sp-3); }
+  .art-body li { font-size: var(--t-md); line-height: var(--lh-relaxed); color: var(--fg-body); }
+  .art-body ul li { list-style: none; position: relative; }
+  .art-body ul li::before { content: ""; position: absolute; left: calc(var(--sp-4) * -1);
+                            top: .7em; width: 10px; height: var(--bw-2); background: var(--accent); }
+  .art-body ol { list-style: decimal; }
+  .art-body ol li::marker { font-family: var(--font-mono); font-size: var(--t-xs); color: var(--fg-mute); }
+  .art-body code { font-family: var(--font-mono); font-size: .92em; }
+
+  /* Formula: sta su una riga sua, perché è un oggetto, non una parola. */
+  .formula { display: block; margin-top: var(--sp-6); padding: var(--sp-5) var(--sp-6);
+             background: var(--paper-sunken); border-left: var(--bw-2) solid var(--rule-strong);
+             font-family: var(--font-mono); font-size: var(--t-md); color: var(--ink-800);
+             overflow-x: auto; }
+
+  .art-quote { margin-top: var(--sp-6); padding-left: var(--sp-6);
+               border-left: var(--bw-2) solid var(--rule-strong);
+               font-family: var(--font-display); font-style: italic;
+               font-size: var(--t-lg); line-height: var(--lh-relaxed); color: var(--ink-600); }
+
+  .art-note { margin-top: var(--sp-6); }
+  .art-note.callout > div > * + * { margin-top: var(--sp-3); }
+  .art-note.callout p { font-size: var(--t-md); line-height: var(--lh-relaxed); }
+</style>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "Home",
+   "item": "https://studiolegalelizzani.com/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "Pubblicazioni",
+   "item": "https://studiolegalelizzani.com/#pubblicazioni"
+  },
+  {
+   "@type": "ListItem",
+   "position": 3,
+   "name": "AI governance & legal tech",
+   "item": "https://studiolegalelizzani.com/ai-governance-legal-tech.html"
+  }
+ ]
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "EU AI Act and Algorithmic Governance: The Regulatory Architecture of a New Technological Order",
+ "name": "EU AI Act and Algorithmic Governance: The Regulatory Architecture of a New Technological Order",
+ "description": "A techno-legal analysis of Regulation (EU) 2024/1689 and the international regulatory framework on artificial intelligence: from the mathematical classification of algorithmic risk to model explainability, from compliance obligations to implications for legal counsel.",
+ "inLanguage": "en",
+ "author": {
+  "@type": "Person",
+  "@id": "https://studiolegalelizzani.com/#avvocato",
+  "name": "Francesco Lizzani",
+  "jobTitle": "Avvocato"
+ },
+ "publisher": {
+  "@id": "https://studiolegalelizzani.com/#studio"
+ },
+ "dateModified": "2026-08-24",
+ "isAccessibleForFree": true,
+ "mainEntityOfPage": "https://studiolegalelizzani.com/ai-governance-legal-tech-en.html",
+ "wordCount": 2558
+}
+</script>
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<svg width="0" height="0" style="position:absolute;overflow:hidden" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><defs>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M3 12h17M13.5 5.5 20 12l-6.5 6.5" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="square"/></symbol>
+<symbol id="i-arrow-ne" viewBox="0 0 24 24"><path d="M6.5 17.5 17.5 6.5M8.5 6.5h9v9" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="square"/></symbol>
+<symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="M12 20V4M5 11l7-7 7 7" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="square"/></symbol>
+<symbol id="i-caret" viewBox="0 0 24 24"><path d="m4 8.5 8 8 8-8" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="square"/></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="square"/></symbol>
+<symbol id="i-close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="square"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="m4 12.5 5.5 5.5L20 7" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="square"/></symbol>
+<symbol id="i-external" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9.5 9.5M18 14.5V20H4V6h5.5" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="square"/></symbol>
+<symbol id="i-phone" viewBox="0 0 24 24"><path d="M4 4h4.6l1.6 4-2.4 1.7a12.6 12.6 0 0 0 6.5 6.5L16 13.8l4 1.6V20h-1.6C10.4 20 4 13.6 4 5.6V4Z" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linejoin="miter"/></symbol>
+<symbol id="i-mail" viewBox="0 0 24 24"><path d="M3 5.5h18v13H3zM3 6.5l9 6.5 9-6.5" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="square"/></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21.5S19 14.8 19 10a7 7 0 1 0-14 0c0 4.8 7 11.5 7 11.5Z" stroke="currentColor" stroke-width="1.5" fill="none"/><circle cx="12" cy="10" r="2.4" stroke="currentColor" stroke-width="1.5" fill="none"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6" stroke="currentColor" stroke-width="1.5" fill="none"/><path d="M12 6.8v5.5l3.6 2.1" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="square"/></symbol>
+<symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3.2 21.8 20.5H2.2z" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linejoin="miter"/><path d="M12 10v4.6" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/><circle cx="12" cy="17.6" r=".95" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-doc" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 15.5h6M9 8.5h2.5" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="square"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><path d="M5 10.5h14V21H5zM8 10.5V7a4 4 0 0 1 8 0v3.5" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="square"/></symbol>
+<symbol id="i-gauge" viewBox="0 0 24 24"><path d="M3.5 18a9 9 0 1 1 17 0" stroke="currentColor" stroke-width="1.5" fill="none"/><path d="M12 18 16.5 9.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/><path d="M3.5 18h3M17.5 18h3" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></symbol>
+<symbol id="i-chip" viewBox="0 0 24 24"><path d="M6.5 6.5h11v11h-11zM10 2.5v4M14 2.5v4M10 17.5v4M14 17.5v4M2.5 10h4M2.5 14h4M17.5 10h4M17.5 14h4" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="square"/></symbol>
+<symbol id="a-ai" viewBox="0 0 24 24"><g stroke="currentColor" stroke-width="1.5" fill="none"><circle cx="4.8" cy="6" r="1.8"/><circle cx="4.8" cy="18" r="1.8"/><circle cx="12" cy="12" r="2.4"/><circle cx="19.2" cy="6" r="1.8"/><circle cx="19.2" cy="18" r="1.8"/><path d="m6.3 7.2 3.5 3.3M6.3 16.8l3.5-3.3M14.2 10.5l3.5-3.3M14.2 13.5l3.5 3.3" stroke-linecap="square"/></g></symbol>
+<symbol id="a-cyber" viewBox="0 0 24 24"><g stroke="currentColor" stroke-width="1.5" fill="none"><path d="M12 2.8 19.5 6v5.7c0 4.6-3.2 7.9-7.5 9.5-4.3-1.6-7.5-4.9-7.5-9.5V6z" stroke-linejoin="miter"/><path d="m8.8 12.2 2.3 2.3 4.3-4.6" stroke-linecap="square"/></g></symbol>
+<symbol id="a-space" viewBox="0 0 24 24"><g stroke="currentColor" stroke-width="1.5" fill="none"><circle cx="12" cy="12" r="3.8"/><ellipse cx="12" cy="12" rx="10.2" ry="4.6" transform="rotate(-27 12 12)"/><circle cx="20.1" cy="7.6" r="1.5" fill="currentColor" stroke="none"/></g></symbol>
+<symbol id="a-energy" viewBox="0 0 24 24"><g stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="square"><path d="M2 12.5h3.4l2.3-6.6 3.6 13 2.7-9.2 1.9 2.8H22"/><path d="M2 19.5h20" opacity=".38"/></g></symbol>
+<symbol id="a-building" viewBox="0 0 24 24"><g stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="square"><path d="M4.5 7.5h15v12h-15z"/><path d="M9.5 19.5v-12M4.5 12h5"/><path d="M4.5 4h15M4.5 3v2M19.5 3v2" opacity=".55"/><path d="M13 11h3.5M13 15h3.5"/></g></symbol>
+<symbol id="a-person" viewBox="0 0 24 24"><g stroke="currentColor" stroke-width="1.5" fill="none"><circle cx="12" cy="12" r="8.6"/><path d="M3.4 12h17.2" stroke-linecap="square"/><path d="M12 3.4c2.6 2.4 4 5.3 4 8.6s-1.4 6.2-4 8.6c-2.6-2.4-4-5.3-4-8.6s1.4-6.2 4-8.6z"/></g></symbol>
+<symbol id="a-succession" viewBox="0 0 24 24"><g stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="square"><circle cx="12" cy="4.6" r="2.1"/><circle cx="5.6" cy="19.4" r="2.1"/><circle cx="18.4" cy="19.4" r="2.1"/><path d="M12 6.7v4.8M5.6 17.3v-2.6h12.8v2.6M12 11.5v3.2"/></g></symbol>
+<symbol id="a-tax" viewBox="0 0 24 24"><g stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="square"><path d="M4 4h16v16H4z"/><path d="M4 9h16M9.5 9v11"/><path d="M12.5 12.5h4.5M12.5 16h4.5"/></g></symbol>
+</defs></svg>
+
+<header class="site-nav">
+  <div class="shell site-nav__in">
+    <a class="brand" href="/" aria-label="Studio Legale Lizzani — home"><img class="brand-logo" src="logo-lizzani.svg?v=20260824-1" width="1200" height="340" alt="Studio Legale Lizzani · Law Firm" decoding="async"></a>
+    <nav class="site-nav__links" aria-label="Main navigation">
+      <a class="nav-link" href="/#studio">The Firm</a>
+      <a class="nav-link" href="/#aree">Practice areas</a>
+      <a class="nav-link" href="lex-risk-intelligence.html">LexRisk&nbsp;AI</a>
+      <a class="nav-link" href="/#pubblicazioni">Publications</a>
+      <button class="nav-link" type="button" data-panel-toggle="nav-panel" aria-expanded="false" aria-controls="nav-panel">
+        Specialisms <svg class="nav-link__caret" aria-hidden="true"><use href="#i-caret"></use></svg>
+      </button>
+    </nav>
+    <div class="site-nav__side">
+      <div class="lang-switch" role="group" aria-label="Site language / Lingua del sito">
+        <button type="button" data-lang="it" aria-pressed="false" data-href="ai-governance-legal-tech.html">IT</button>
+        <button type="button" data-lang="en" aria-pressed="true" data-href="ai-governance-legal-tech-en.html">EN</button>
+      </div>
+      <a class="btn btn--ink btn--sm" href="#contatto">Request a consultation <svg class="icon-arrow" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
+      <button class="nav-toggle" type="button" data-drawer-toggle aria-expanded="false" aria-controls="site-drawer" aria-label="Open the menu">
+        <svg class="ico-menu" aria-hidden="true"><use href="#i-menu"></use></svg>
+        <svg class="ico-close" aria-hidden="true" style="display:none"><use href="#i-close"></use></svg>
+      </button>
+    </div>
+  </div>
+<div class="nav-panel" id="nav-panel">
+  <div class="shell nav-panel__in">
+    <div class="nav-group">
+      <div class="mono-label nav-group__h">Persona, patrimonio e famiglia</div>
+      <a href="pianificazione-successoria.html"><span class="i">01</span> Pianificazione patrimoniale</a>
+      <a href="diritto-successorio.html"><span class="i">02</span> Diritto successorio</a>
+      <a href="separazioni-patrimoniali.html"><span class="i">03</span> Separazioni patrimoniali</a>
+      <a href="responsabilita-medica.html"><span class="i">04</span> Responsabilità medica</a>
+      <a href="cittadinanza-iure-sanguinis.html"><span class="i">05</span> Cittadinanza iure sanguinis</a>
+    </div>
+    <div class="nav-group">
+      <div class="mono-label nav-group__h">Patrimonio immobiliare</div>
+      <a href="edilizia-e-proprieta.html"><span class="i">06</span> Edilizia &amp; proprietà</a>
+      <a href="immobiliare-pregio.html"><span class="i">07</span> Immobiliare di pregio</a>
+    </div>
+    <div class="nav-group">
+      <div class="mono-label nav-group__h">Impresa, fisco e innovazione</div>
+      <a href="accertamenti-fiscali.html"><span class="i">08</span> Accertamenti fiscali</a>
+      <a href="contenzioso-rd.html"><span class="i">09</span> Contenzioso R&amp;S</a>
+      <a href="fondo-nuove-competenze.html"><span class="i">10</span> Fondo nuove competenze</a>
+      <a href="accise-gas-naturale.html"><span class="i">11</span> Energia &amp; accise</a>
+    </div>
+    <div class="nav-group">
+      <div class="mono-label nav-group__h">Persona digitale</div>
+      <a href="reputazione-digitale.html"><span class="i">12</span> Reputazione digitale</a>
+      <a href="truffe-online.html"><span class="i">13</span> Truffe online &amp; finanziarie</a>
+    </div>
+    <div class="nav-group">
+      <div class="mono-label nav-group__h">Prodotti e piattaforme</div>
+      <a href="lex-risk-intelligence.html"><span class="i">14</span> LexRisk AI</a>
+      <a href="smart-platform.html"><span class="i">15</span> Smart Legal Platform</a>
+    </div>
+    <div class="nav-group">
+      <div class="mono-label nav-group__h">Pubblicazioni</div>
+      <a href="ai-governance-legal-tech.html"><span class="i">16</span> AI governance &amp; legal tech</a>
+      <a href="space-law.html"><span class="i">17</span> Diritto dello spazio</a>
+    </div>
+  </div>
+</div>
+</header>
+
+<div class="site-drawer" id="site-drawer">
+  <div class="shell">
+    <div class="drawer-group">
+      <a href="#s1-1-ai-risk-mathematical-foundations-and"><span>1. AI Risk: Mathematical Foundatio</span><svg aria-hidden="true"><use href="#i-arrow"></use></svg></a>
+      <a href="#s2-2-the-international-regulatory-framework"><span>2. The International Regulatory Fr</span><svg aria-hidden="true"><use href="#i-arrow"></use></svg></a>
+      <a href="#s3-3-regulation-eu-2024-1689-eu-ai-act"><span>3. Regulation (EU) 2024/1689 — EU </span><svg aria-hidden="true"><use href="#i-arrow"></use></svg></a>
+      <a href="#s4-4-the-italian-regulatory-framework-l-66-2024"><span>4. The Italian Regulatory Framewor</span><svg aria-hidden="true"><use href="#i-arrow"></use></svg></a>
+      <a href="#s5-5-algorithmic-governance-the-technical-dimension"><span>5. Algorithmic Governance: The Tec</span><svg aria-hidden="true"><use href="#i-arrow"></use></svg></a>
+      <a href="#s6-6-implications-for-legal-counsel"><span>6. Implications for Legal Counsel</span><svg aria-hidden="true"><use href="#i-arrow"></use></svg></a>
+      <a href="#s7-conclusions"><span>Conclusions</span><svg aria-hidden="true"><use href="#i-arrow"></use></svg></a>
+      <a href="#contatto"><span>Contatti</span><svg aria-hidden="true"><use href="#i-arrow"></use></svg></a>
+    </div>
+    <div class="drawer-group">
+      <div class="mono-label drawer-group__h">Other areas</div>
+      <a href="space-law.html"><span>Diritto dello spazio</span><svg aria-hidden="true"><use href="#i-arrow"></use></svg></a>
+      <a href="pianificazione-successoria.html"><span>Pianificazione patrimoniale</span><svg aria-hidden="true"><use href="#i-arrow"></use></svg></a>
+      <a href="diritto-successorio.html"><span>Diritto successorio</span><svg aria-hidden="true"><use href="#i-arrow"></use></svg></a>
+      <a href="separazioni-patrimoniali.html"><span>Separazioni patrimoniali</span><svg aria-hidden="true"><use href="#i-arrow"></use></svg></a>
+      <a href="responsabilita-medica.html"><span>Responsabilità medica</span><svg aria-hidden="true"><use href="#i-arrow"></use></svg></a>
+      <a href="cittadinanza-iure-sanguinis.html"><span>Cittadinanza iure sanguinis</span><svg aria-hidden="true"><use href="#i-arrow"></use></svg></a>
+    </div>
+    <div class="drawer-group">
+      <div class="mono-label drawer-group__h">Contact</div>
+      <a class="mono" href="tel:+393476457593"><span>+39 347 645 7593</span><svg aria-hidden="true"><use href="#i-phone"></use></svg></a>
+      <a href="mailto:avvfrancescolizzani@studiolegalelizzani.com"><span>Write to the firm</span><svg aria-hidden="true"><use href="#i-mail"></use></svg></a>
+    </div>
+  </div>
+</div>
+
+<main id="main">
+
+<section class="band art blueprint-field">
+  <div class="shell">
+    <nav class="crumbs" aria-label="Percorso">
+      <a href="/">Home</a>
+      <span class="crumbs__sep" aria-hidden="true">/</span>
+      <a href="/#pubblicazioni">All publications</a>
+      <span class="crumbs__sep" aria-hidden="true">/</span>
+      <span aria-current="page">AI governance &amp; legal tech</span>
+    </nav>
+    <p class="eyebrow" style="margin-top:var(--sp-10)">Publication</p>
+    <h1 class="d2 art__title" style="margin-top:var(--sp-5)">EU AI Act and Algorithmic Governance: The Regulatory Architecture of a New Technological Order</h1>
+    <p class="art__sub">A techno-legal analysis of Regulation (EU) 2024/1689 and the international regulatory framework on artificial intelligence: from the mathematical classification of algorithmic risk to model explainability, from compliance obligations to implications for legal counsel.</p>
+    <div class="art__meta">
+      <span>Author: Avv. Francesco Lizzani</span>
+      <span>Last revised: 24 agosto 2026</span>
+      <span>2,558 words · ~13 min</span>
+      <span><a href="ai-governance-legal-tech.html">Versione italiana</a></span>
+    </div>
+    <p style="margin-top:var(--sp-6);max-width:62ch">Editorial analysis, separate from professional counsel. Practice: <a href="technology-ai-en.html">Technology and artificial intelligence</a>.</p>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="shell">
+    <div class="rails">
+      <div class="rails__rail">
+        <span class="rail-num">Contents</span>
+        <nav class="toc" aria-label="Contents">
+          <a href="#s1-1-ai-risk-mathematical-foundations-and">1. AI Risk: Mathematical Foundations and Classification</a><div class="toc__sub"><a href="#s1-1-ai-risk-mathematical-foundations-and-1">1.1 Entropy, Uncertainty and Informational Risk</a><a href="#s1-1-ai-risk-mathematical-foundations-and-2">1.2 Loss Function, Bias and Legal Liability</a></div>
+          <a href="#s2-2-the-international-regulatory-framework">2. The International Regulatory Framework</a><div class="toc__sub"><a href="#s2-2-the-international-regulatory-framework-1">2.1 United States: Executive Order 14110 and NIST AI RMF</a><a href="#s2-2-the-international-regulatory-framework-2">2.2 China: Sectoral and Algorithmic Regulation</a><a href="#s2-2-the-international-regulatory-framework-3">2.3 United Kingdom: Principles-Based Approach</a><a href="#s2-2-the-international-regulatory-framework-4">2.4 UNESCO and OECD: Global Soft Law</a></div>
+          <a href="#s3-3-regulation-eu-2024-1689-eu-ai-act">3. Regulation (EU) 2024/1689 — EU AI Act</a><div class="toc__sub"><a href="#s3-3-regulation-eu-2024-1689-eu-ai-act-1">3.1 Risk Architecture: The Regulatory Pyramid</a><a href="#s3-3-regulation-eu-2024-1689-eu-ai-act-2">3.2 Prohibited Systems (Art. 5)</a><a href="#s3-3-regulation-eu-2024-1689-eu-ai-act-3">3.3 High-Risk Systems: Compliance Obligations</a><a href="#s3-3-regulation-eu-2024-1689-eu-ai-act-4">3.4 Transparency and Explainability: The Most Challenging Technical Requirement</a><a href="#s3-3-regulation-eu-2024-1689-eu-ai-act-5">3.5 Institutional Governance and Sanctions</a></div>
+          <a href="#s4-4-the-italian-regulatory-framework-l-66-2024">4. The Italian Regulatory Framework: L. 66/2024</a>
+          <a href="#s5-5-algorithmic-governance-the-technical-dimension">5. Algorithmic Governance: The Technical Dimension</a><div class="toc__sub"><a href="#s5-5-algorithmic-governance-the-technical-dimension-1">5.1 Explainability: SHAP, LIME and Beyond</a><a href="#s5-5-algorithmic-governance-the-technical-dimension-2">5.2 Bias Detection and Mitigation</a><a href="#s5-5-algorithmic-governance-the-technical-dimension-3">5.3 Adversarial Robustness and Cybersecurity</a></div>
+          <a href="#s6-6-implications-for-legal-counsel">6. Implications for Legal Counsel</a>
+          <a href="#s7-conclusions">Conclusions</a>
+          <a href="#s8-sources-and-references">Sources and References</a>
+        </nav>
+      </div>
+      <div class="rails__main">
+        <div class="art-body">
+          <div class="panel panel--sunken art-note"><p class="mono-label">Abstract</p><div class="prose" style="margin-top:var(--sp-4)"><p>Regulation (EU) 2024/1689 — the EU AI Act — has established the world's first comprehensive regulatory corpus on artificial intelligence, with extraterritorial application to any AI system producing effects within EU territory. This article examines the techno-legal architecture of the Regulation from an interdisciplinary perspective: from the mathematical formalisation of algorithmic risk to the technical requirements for transparency and explainability, from the comparative international regulatory framework to Italian implementing legislation. The objective is to provide legal counsel — and corporate technical officers — with a precise, scientifically grounded operational map.</p></div></div>
+          <h2 class="d3" id="s1-1-ai-risk-mathematical-foundations-and">1. AI Risk: Mathematical Foundations and Classification</h2>
+          <p>Before analysing the regulatory framework, it is essential to understand the mathematical structure underlying the concept of <em>algorithmic risk</em>. The EU AI Act does not formally define risk in quantitative terms, but its pyramid classification — unacceptable, high, limited, minimal — is conceptually consistent with risk management models developed in statistics and systems engineering.</p>
+          <h3 class="d4" id="s1-1-ai-risk-mathematical-foundations-and-1">1.1 Entropy, Uncertainty and Informational Risk</h3>
+          <p>In information theory, <em>Shannon entropy</em> <strong>H</strong> measures the uncertainty of a probabilistic system:</p>
+          <code class="formula">H(X) = − Σᵢ p(xᵢ) · log₂ p(xᵢ)</code>
+          <p>A high-risk AI system is, by definition, a system operating in domains where the uncertainty of its output — measured on the entropy of the predictive distribution — produces significant material consequences for individuals or communities. The Regulation translates this technical concept into a legal category: Annex III lists the sectors where algorithmic uncertainty is intolerable without adequate human supervision.</p>
+          <h3 class="d4" id="s1-1-ai-risk-mathematical-foundations-and-2">1.2 Loss Function, Bias and Legal Liability</h3>
+          <p>Training a machine learning model minimises a <em>loss function</em> L with respect to the model's parameters θ:</p>
+          <code class="formula">θ* = argminθ E[L(f(x; θ), y)]</code>
+          <p>This optimisation occurs on a training dataset that, if statistically imbalanced, produces a model with <em>systematic bias</em>: the distribution of residuals is not random but correlated with protected attributes (sex, ethnicity, age). From a legal standpoint, a documented algorithmic bias in the decision-making process of a high-risk system constitutes a violation of the non-discrimination principle enshrined in art. 10(2) of the EU AI Act — which requires training data to be "<em>free from errors and complete in relation to the intended purpose</em>".</p>
+          <div class="callout callout--note art-note"><svg class="callout__icon" aria-hidden="true"><use href="#i-chip"></use></svg><div><p><strong>Technical Note — Disparate Impact</strong></p><p>The <em>disparate impact ratio</em> is the standard metric for detecting indirect algorithmic discrimination: DIr = P(Y=1|A=0) / P(Y=1|A=1), where A is the protected attribute. A DIr value < 0.8 is an alert threshold according to EEOC (USA) and CNIL (France) guidelines. The EU AI Act does not set numerical thresholds, but requires providers to document measures taken for bias mitigation (art. 9).</p></div></div>
+          <h2 class="d3" id="s2-2-the-international-regulatory-framework">2. The International Regulatory Framework</h2>
+          <p>The regulation of AI is today a genuinely global phenomenon, with profoundly different approaches reflecting diverse governance philosophies.</p>
+          <h3 class="d4" id="s2-2-the-international-regulatory-framework-1">2.1 United States: Executive Order 14110 and NIST AI RMF</h3>
+          <p>On 30 October 2023, President Biden signed the <a href="https://www.nist.gov/artificial-intelligence/executive-order-safe-secure-and-trustworthy-artificial-intelligence">Executive Order on Safe, Secure, and Trustworthy AI (EO 14110)</a>, requiring providers of "dual use foundation model" AI systems to notify the federal government of red team test results and training parameters, invoking the Defense Production Act.</p>
+          <p>In parallel, the National Institute of Standards and Technology (NIST) published the <a href="https://www.nist.gov/artificial-intelligence/executive-order-safe-secure-and-trustworthy-artificial-intelligence">AI Risk Management Framework (AI RMF 1.0)</a>, a voluntary framework articulated in four functions: Govern, Map, Measure, Manage. Unlike the European approach based on binding obligations, the US model favours industrial self-regulation — except for regulated sectors (health, finance, energy).</p>
+          <h3 class="d4" id="s2-2-the-international-regulatory-framework-2">2.2 China: Sectoral and Algorithmic Regulation</h3>
+          <p>China has adopted a sectoral approach: the <em>Interim Measures on the Administration of Generative AI Services</em> (July 2023) specifically regulate GPT-type models, requiring registration with the CAC (Cyberspace Administration of China), prior security assessment, labelling of synthetic content, and prohibition of content threatening national unity. The framework is integrated by earlier measures on recommendation algorithms (2022) and deepfakes (2022).</p>
+          <h3 class="d4" id="s2-2-the-international-regulatory-framework-3">2.3 United Kingdom: Principles-Based Approach</h3>
+          <p>Post-Brexit, the UK chose an anti-fragmentation strategy: no sector-specific AI legislation, but five cross-cutting principles (safety, transparency, fairness, accountability, contestability) entrusted to existing sector regulators (FCA, CMA, ICO, Ofcom). The <em>AI Safety Institute</em>, inaugurated in November 2023, is the world's first government body dedicated to the safety of frontier models.</p>
+          <h3 class="d4" id="s2-2-the-international-regulatory-framework-4">2.4 UNESCO and OECD: Global Soft Law</h3>
+          <p>The <a href="https://unesdoc.unesco.org/ark:/48223/pf0000385082">UNESCO Recommendation on the Ethics of AI</a> (November 2021, 193 Member States) constitutes the principal global soft law instrument: it defines eleven core values (respect for human rights, welfare, inclusivity, transparency, accountability, environmental sustainability, privacy, multi-stakeholder governance, good governance, participation) and forty policy action areas. It is non-binding, but forms the reference basis for national legislations, including the EU AI Act.</p>
+          <p>The <a href="https://oecd.ai/en/ai-principles">OECD AI Principles</a> (2019, updated 2024), adopted by 46 countries, directly influenced the definition of "AI system" in the EU AI Act.</p>
+          <h2 class="d3" id="s3-3-regulation-eu-2024-1689-eu-ai-act">3. Regulation (EU) 2024/1689 — EU AI Act</h2>
+          <p>Approved by the European Parliament on 13 March 2024 and published in the Official Journal of the EU on 12 July 2024, <a href="https://eur-lex.europa.eu/legal-content/IT/TXT/?uri=CELEX:32024R1689">Regulation (EU) 2024/1689</a> entered into force on 1 August 2024, with progressive application: prohibited systems from 2 February 2025; general-purpose AI systems from 2 August 2025; high-risk systems from 2 August 2026.</p>
+          <h3 class="d4" id="s3-3-regulation-eu-2024-1689-eu-ai-act-1">3.1 Risk Architecture: The Regulatory Pyramid</h3>
+          <p>The EU AI Act adopts a risk pyramid regulatory structure, inspired by the European product safety approach but adapted to the specifics of algorithmic systems:</p>
+          <div class="table-scroll" tabindex="0" role="region" aria-label="EU AI Act and Algorithmic Governance: The Regulatory Architecture of a New Technological Order — tabella scorrevole"><table class="dtable"><caption class="sr-only">EU AI Act and Algorithmic Governance: The Regulatory Architecture of a New Technological Order</caption><thead><tr><th scope="col">Level</th><th scope="col">Definition</th><th scope="col">Regime</th><th scope="col">Examples</th></tr></thead><tbody><tr><td class="cell-key">Prohibited</td><td class="cell-note">Unacceptable risk to EU fundamental values</td><td class="cell-note">Absolute prohibition (art. 5)</td><td class="cell-note">Social scoring, biometric categorisation, subliminal manipulation, individual predictive policing</td></tr><tr><td class="cell-key">High risk</td><td class="cell-note">Significant risk to health, safety or fundamental rights</td><td class="cell-note">Ex ante and ex post obligations (arts. 8-49)</td><td class="cell-note">Medical diagnostics, personnel selection, credit scoring, biometric systems, critical infrastructure</td></tr><tr><td class="cell-key">Limited risk</td><td class="cell-note">Risk of deception about artificial origin</td><td class="cell-note">Transparency obligations (arts. 50-52)</td><td class="cell-note">Chatbots, deepfakes, synthetic content generation</td></tr><tr><td class="cell-key">Minimal</td><td class="cell-note">No specific risk identified</td><td class="cell-note">No specific obligations (voluntary codes of conduct)</td><td class="cell-note">Spam filters, AI in video games</td></tr></tbody></table></div>
+          <h3 class="d4" id="s3-3-regulation-eu-2024-1689-eu-ai-act-2">3.2 Prohibited Systems (Art. 5)</h3>
+          <p>The absolute prohibition — applicable from 2 February 2025 — targets the AI practices most harmful to fundamental rights. Among prohibited systems:</p>
+          <ul><li><strong>Social scoring</strong> systems by public authorities assessing the conduct of natural persons to penalise them in contexts unrelated to those in which the data were collected;</li><li><strong>Subliminal manipulation</strong> systems acting below the threshold of individual awareness to distort behaviour in a prejudicial manner;</li><li><strong>Real-time biometric recognition</strong> in public spaces by law enforcement authorities (with strict exceptions for terrorism, missing minors, identification of perpetrators of serious crimes);</li><li><strong>Biometric classification</strong> systems inferring protected characteristics (political opinions, sexual orientation, ethnicity, religion);</li><li><strong>Individual predictive policing</strong> systems based solely on profiling.</li></ul>
+          <h3 class="d4" id="s3-3-regulation-eu-2024-1689-eu-ai-act-3">3.3 High-Risk Systems: Compliance Obligations</h3>
+          <p>High-risk systems are listed in Annex III (seven categories, from biometric identification to education, employment, essential public services, law enforcement, migration, justice). For these, the Regulation imposes a complete system of <em>ex ante conformity assessment</em>:</p>
+          <div class="panel panel--sunken art-note"><p class="mono-label">Key Obligations — Providers of High-Risk Systems (art. 16)</p><div class="prose" style="margin-top:var(--sp-4)"><p>① Risk management system for the entire lifecycle (art. 9) — ② Governance of training, validation and test data (art. 10) — ③ Technical documentation (art. 11) — ④ Automatic logging (art. 12) — ⑤ Transparency and communication to users (art. 13) — ⑥ Human oversight (art. 14) — ⑦ Accuracy, robustness and cybersecurity (art. 15) — ⑧ Registration in EU database (art. 71) — ⑨ EU Declaration of Conformity and CE marking</p></div></div>
+          <p>The risk management system under art. 9 is a cyclical process inspired by <strong>ISO/IEC 31000</strong> and requires: identification and analysis of known and reasonably foreseeable risks; estimation and evaluation of risks for each use scenario and reasonably foreseeable misuse; adoption of adequate risk management measures; post-market monitoring.</p>
+          <h3 class="d4" id="s3-3-regulation-eu-2024-1689-eu-ai-act-4">3.4 Transparency and Explainability: The Most Challenging Technical Requirement</h3>
+          <p>Art. 13 of the EU AI Act requires that high-risk systems be designed to ensure transparency "sufficient to enable deployers to interpret the output of the system and use it appropriately". Art. 14 requires systems to permit effective human oversight, including the ability to "<em>correctly understand the relevant capacities and limitations</em>" of the system.</p>
+          <p>These requirements translate, in technical practice, into the implicit obligation to adopt <em>explainable AI</em> (XAI) methodologies. The most widely used techniques are:</p>
+          <div class="callout callout--note art-note"><svg class="callout__icon" aria-hidden="true"><use href="#i-chip"></use></svg><div><p><strong>SHAP — SHapley Additive exPlanations</strong></p><p>Based on cooperative game theory, <a href="https://arxiv.org/abs/1705.07874">SHAP (Lundberg & Lee, 2017)</a> assigns to each feature xᵢ a contribution φᵢ to the prediction f(x), calculated as a weighted average over all possible feature coalitions. The sum of SHAP values equals the difference between the model's prediction and the expected value: Σᵢ φᵢ = f(x) − E[f(X)]. It best satisfies the completeness, consistency and nullity requirements demanded by algorithmic governance guidelines.</p></div></div>
+          <div class="callout callout--note art-note"><svg class="callout__icon" aria-hidden="true"><use href="#i-chip"></use></svg><div><p><strong>LIME — Local Interpretable Model-agnostic Explanations</strong></p><p><a href="https://arxiv.org/abs/1602.04938">LIME (Ribeiro et al., 2016)</a> locally approximates any black-box model with an interpretable model (typically linear): given an instance x, it generates perturbations x' in the vicinity of x, collects predictions f(x') from the original model, and trains an interpretable model g on these proximity-weighted samples. It is model-agnostic: it works on deep neural networks, gradient boosting, and ensemble models. Its main limitation is the lack of global fidelity guarantees.</p></div></div>
+          <h3 class="d4" id="s3-3-regulation-eu-2024-1689-eu-ai-act-5">3.5 Institutional Governance and Sanctions</h3>
+          <p>The EU AI Act establishes a multi-level governance ecosystem: the <strong>AI Office</strong> of the European Commission supervises general-purpose AI (GPAI) models with training parameters exceeding 10²⁵ FLOPs; <strong>national competent authorities</strong> (designated by Member States by August 2025) supervise application in specific uses; the <strong>Advisory Forum</strong> and <strong>European AI Board</strong> (comprising representatives of national authorities) ensure coordination.</p>
+          <div class="callout callout--warn art-note"><svg class="callout__icon" aria-hidden="true"><use href="#i-alert"></use></svg><div><p><strong>Sanctions (art. 99)</strong></p><p>Violations of art. 5 (prohibited systems): up to <strong>€ 35,000,000</strong> or <strong>7%</strong> of total worldwide annual turnover of the preceding financial year. Violations of other provider obligations: up to <strong>€ 15,000,000</strong> or <strong>3%</strong>. Inaccurate or misleading statements to authorities: up to <strong>€ 7,500,000</strong> or <strong>1%</strong>. For SMEs: sanctions proportional to the lower of the cap and actual turnover.</p></div></div>
+          <h2 class="d3" id="s4-4-the-italian-regulatory-framework-l-66-2024">4. The Italian Regulatory Framework: L. 66/2024</h2>
+          <p>Italy responded to the EU AI Act with <a href="https://www.gazzettaufficiale.it/eli/id/2024/08/09/24G00130/SG">Law of 9 August 2024, no. 66</a> (<em>Provisions and delegation to the Government on artificial intelligence</em>), published in the Official Journal on 9 August 2024, in force from 24 August 2024. This is a framework law that:</p>
+          <ul><li>Establishes <strong>fundamental principles</strong> for the development and use of AI in compliance with fundamental rights, transparency and non-discrimination (art. 1);</li><li>Delegates the Government to enact legislative decrees adapting to EU law within 12 months;</li><li>Introduces specific provisions for <strong>public administration, the judiciary, the medical sector and journalism</strong>: magistrates may not use AI systems to issue jurisdictional measures; doctors retain clinical responsibility even when assisted by diagnostic AI;</li><li>Regulates <strong>copyright</strong> for works generated with AI support: absent recognition of human creative contribution, the work falls into the public domain;</li><li>Designates the <strong>National Cybersecurity Agency (ACN)</strong> and <strong>AgID</strong> as national competent authorities pending the formal designation provided for by the EU AI Act;</li><li>Entrusts <a href="https://www.agcom.it/"><strong>AGCOM</strong></a> with oversight of compliance with transparency obligations for generative AI systems in media and electronic communications.</li></ul>
+          <div class="panel panel--sunken art-note"><p class="mono-label">Transizione 5.0 Plan — Incentives for Responsible AI Adoption</p><div class="prose" style="margin-top:var(--sp-4)"><p>Legislative Decree 19/2024 (converted by Law 56/2024) established the Transizione 5.0 Plan, providing tax credits of up to 45% for investments in digital technologies — including AI systems — that generate energy savings. The link between AI adoption and environmental sustainability is today both a regulatory requirement (EU AI Act, recital 91) and a concrete tax incentive.</p></div></div>
+          <h2 class="d3" id="s5-5-algorithmic-governance-the-technical-dimension">5. Algorithmic Governance: The Technical Dimension</h2>
+          <p>Compliance with the EU AI Act is not a documentary exercise: it requires the understanding and implementation of specific technical methods in software engineering and machine learning.</p>
+          <h3 class="d4" id="s5-5-algorithmic-governance-the-technical-dimension-1">5.1 Explainability: SHAP, LIME and Beyond</h3>
+          <p>The two techniques described in §1 — SHAP and LIME — cover 70-80% of practical explainability cases required by the EU AI Act. For deep neural networks (DNN), saliency mapping techniques (Grad-CAM for CNNs; Attention Visualisation for Transformers) allow visualisation of the input regions that most influenced the output. These visualisations can be produced and attached to the technical documentation required by art. 11 of the Regulation.</p>
+          <h3 class="d4" id="s5-5-algorithmic-governance-the-technical-dimension-2">5.2 Bias Detection and Mitigation</h3>
+          <p>The algorithmic bias audit process consists of three phases: <strong>data audit</strong> (analysis of dataset distribution for protected attributes using statistical methods: χ² test, Kolmogorov-Smirnov, t-test on sub-samples); <strong>model audit</strong> (calculation of fairness metrics: equalized odds, demographic parity, individual fairness); <strong>mitigation</strong> (re-weighting of samples during training, adversarial debiasing, post-processing of predictions through group calibration).</p>
+          <h3 class="d4" id="s5-5-algorithmic-governance-the-technical-dimension-3">5.3 Adversarial Robustness and Cybersecurity</h3>
+          <p>Art. 15(1) of the EU AI Act requires that high-risk systems achieve "adequate levels of accuracy, robustness and cybersecurity". Adversarial robustness — resistance to <em>adversarial examples</em>, i.e., inputs specifically modified to deceive the model — is evaluated through standardised adversarial attack benchmarks (FGSM, PGD, AutoAttack). Defence methodologies include adversarial training, input smoothing, and certifiable defences based on convexification of the parameter space. IEEE Std 1012 (<a href="https://standards.ieee.org/ieee/1012/7324/">IEEE, 2022</a>) provides the verification and validation framework applicable to safety-critical AI systems.</p>
+          <h2 class="d3" id="s6-6-implications-for-legal-counsel">6. Implications for Legal Counsel</h2>
+          <p>The EU AI Act introduces a new category of professional liability intersecting law, engineering and statistics. Legal counsel assisting companies in achieving Regulation compliance must be able to:</p>
+          <ol><li><strong>Correctly classify the client's AI system</strong> in the risk pyramid, verifying the applicability of Annexes I and III — an operation requiring technical understanding of the system's functioning;</li><li><strong>Structure the risk management system</strong> under art. 9 so that it is genuinely operational and not merely documentary: this requires drafting technical risk identification procedures, not just corporate policies;</li><li><strong>Assess the adequacy of technical documentation</strong> under art. 11: system specifications, datasets used, performance metrics, robustness tests, bias audit — documentation that must be readable and verifiable by a technical supervisory authority;</li><li><strong>Manage contracts in the AI supply chain</strong>: the EU AI Act distinguishes the <em>provider</em> (who develops or places the AI system on the market) from the <em>deployer</em> (who uses it in a specific context). Responsibilities differ, and their contractual allocation requires specific indemnification, audit, incident notification and post-market update clauses;</li><li><strong>Preside over the intersection with the GDPR</strong>: many high-risk AI systems process personal data — the DPIA (Data Protection Impact Assessment) can be integrated with the fundamental rights impact assessment (FRIA) introduced by art. 27 of the EU AI Act for deployers of high-risk systems affecting natural persons.</li></ol>
+          <div class="callout callout--warn art-note"><svg class="callout__icon" aria-hidden="true"><use href="#i-alert"></use></svg><div><p><strong>Critical Time Window</strong></p><p>Obligations for high-risk systems (Annex III) become applicable on <strong>2 August 2026</strong>. Companies have less than 18 months to complete conformity assessment, produce technical documentation and register their systems in the EU database. The window for defining contracts, procedures and internal audits is already open.</p></div></div>
+          <h2 class="d3" id="s7-conclusions">Conclusions</h2>
+          <p>The EU AI Act marks the definitive entry of law into the internal architecture of intelligent systems. It is no longer sufficient to assess the legal consequences of an AI system's output: the Regulation requires oversight of the development, training, validation and monitoring process of the model itself. This demands genuine technical competence from legal counsel — not a superficial knowledge of AI vocabulary, but the ability to engage with data scientists, software engineers and product managers on topics such as bias detection, adversarial robustness, explainability and data governance.</p>
+          <p>The parallel with the GDPR of 2018 is instructive: professionals who truly understood the regulation — not just the text but its architectural implications for information systems — built lasting market positions. The EU AI Act offers the same opportunity. On a much larger scale.</p>
+          <h2 class="d3" id="s8-sources-and-references">Sources and References</h2>
+          <ol><li><strong>EU AI Act</strong> — Regulation (EU) 2024/1689: <a href="https://eur-lex.europa.eu/legal-content/IT/TXT/?uri=CELEX:32024R1689">eur-lex.europa.eu</a></li><li><strong>EU AI Office</strong> — Regulatory framework on AI: <a href="https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai">digital-strategy.ec.europa.eu</a></li><li><strong>NIST AI RMF 1.0</strong> & Executive Order 14110: <a href="https://www.nist.gov/artificial-intelligence/executive-order-safe-secure-and-trustworthy-artificial-intelligence">nist.gov/artificial-intelligence</a></li><li><strong>UNESCO</strong> — Recommendation on the Ethics of AI (2021): <a href="https://unesdoc.unesco.org/ark:/48223/pf0000385082">unesdoc.unesco.org</a></li><li><strong>OECD</strong> — AI Principles (2019, updated 2024): <a href="https://oecd.ai/en/ai-principles">oecd.ai/en/ai-principles</a></li><li><strong>Law of 9 August 2024, no. 66</strong> (Italian AI Law): <a href="https://www.gazzettaufficiale.it/eli/id/2024/08/09/24G00130/SG">gazzettaufficiale.it</a></li><li><strong>AGCOM</strong>: <a href="https://www.agcom.it/">agcom.it</a></li><li><strong>IEEE Std 1012-2016/2022</strong> — System, Software, and Hardware Verification and Validation: <a href="https://standards.ieee.org/ieee/1012/7324/">standards.ieee.org</a></li><li><strong>SHAP</strong> — Lundberg, S. & Lee, S.-I. (2017). "A Unified Approach to Interpreting Model Predictions". <em>NeurIPS 2017</em>: <a href="https://arxiv.org/abs/1705.07874">arxiv.org/abs/1705.07874</a></li><li><strong>LIME</strong> — Ribeiro, M.T., Singh, S., & Guestrin, C. (2016). "'Why Should I Trust You?': Explaining the Predictions of Any Classifier". <em>KDD 2016</em>: <a href="https://arxiv.org/abs/1602.04938">arxiv.org/abs/1602.04938</a></li><li><strong>Shannon, C.E.</strong> (1948). "A Mathematical Theory of Communication". <em>Bell System Technical Journal</em>, 27(3), 379–423.</li></ol>
+        </div>
+
+        <div class="callout callout--note" style="margin-top:var(--sp-16)">
+          <svg class="callout__icon" aria-hidden="true"><use href="#i-alert"></use></svg>
+          <p><strong>Note.</strong> This paper is intended for study and technical-legal discussion. It is not legal advice on any specific matter and reflects the regulatory framework as of the revision date shown.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band closing" id="contatto" style="background:var(--paper-inset)">
+  <div class="shell">
+    <p class="eyebrow">Publication</p>
+    <h2 class="d3" style="margin-top:var(--sp-5);max-width:20ch">Working on something in this field?</h2>
+    <p class="h-lede" style="margin-top:var(--sp-6);max-width:56ch">If you are assessing a transaction, a contract or a compliance obligation in this area, the firm will review the case and set out the duties that actually apply, the timeline and the risk points.</p>
+    <div class="row" style="margin-top:var(--sp-8)">
+      <a class="btn btn--ink" href="/#contatti">Contact the firm <svg class="icon-arrow" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
+      <a class="btn btn--outline" href="technology-ai-en.html">Technology &amp; AI practice</a>
+      <a class="btn btn--outline mono" href="tel:+393476457593">
+        <svg aria-hidden="true"><use href="#i-phone"></use></svg> +39 347 645 7593
+      </a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-foot reg-dark">
+  <div class="shell">
+    <div class="site-foot__top">
+      <div>
+        <a href="/" aria-label="Studio Legale Lizzani — home" style="display:inline-block">
+          <img class="brand-full" src="logo-lizzani-reversed.svg?v=20260824-1" width="1200" height="340" alt="Studio Legale Lizzani — Law Firm" loading="lazy" decoding="async">
+        </a>
+        <p style="margin-top:var(--sp-6);max-width:36ch;font-size:var(--t-md);color:var(--chalk-400);line-height:var(--lh-relaxed)">
+          Law, science and innovation in the service of your project. Verona, Italy — practising throughout Italy and the European Union.
+        </p>
+        <div class="row" style="margin-top:var(--sp-6);gap:var(--sp-4)">
+          <a class="link-arrow" href="https://www.linkedin.com/in/francesco-lizzani-73433a231" target="_blank" rel="noopener me">LinkedIn <svg aria-hidden="true"><use href="#i-arrow-ne"></use></svg></a>
+        </div>
+      </div>
+      <div class="foot-group">
+        <div class="mono-label foot-group__h">This page</div>
+        <a href="#s1-1-ai-risk-mathematical-foundations-and">1. AI Risk: Mathematical Foundatio</a><a href="#s2-2-the-international-regulatory-framework">2. The International Regulatory Fr</a><a href="#s3-3-regulation-eu-2024-1689-eu-ai-act">3. Regulation (EU) 2024/1689 — EU </a><a href="#s4-4-the-italian-regulatory-framework-l-66-2024">4. The Italian Regulatory Framewor</a><a href="#s5-5-algorithmic-governance-the-technical-dimension">5. Algorithmic Governance: The Tec</a><a href="#s6-6-implications-for-legal-counsel">6. Implications for Legal Counsel</a><a href="#s7-conclusions">Conclusions</a>
+      </div>
+      <div class="foot-group">
+        <div class="mono-label foot-group__h">Individuals &amp; assets</div>
+        <a href="pianificazione-successoria.html">Pianificazione patrimoniale</a><a href="diritto-successorio.html">Diritto successorio</a><a href="separazioni-patrimoniali.html">Separazioni patrimoniali</a><a href="responsabilita-medica.html">Responsabilità medica</a><a href="cittadinanza-iure-sanguinis.html">Cittadinanza iure sanguinis</a><a href="edilizia-e-proprieta.html">Edilizia &amp; proprietà</a><a href="immobiliare-pregio.html">Immobiliare di pregio</a>
+      </div>
+      <div class="foot-group">
+        <div class="mono-label foot-group__h">Business &amp; digital</div>
+        <a href="accertamenti-fiscali.html">Accertamenti fiscali</a><a href="contenzioso-rd.html">Contenzioso R&amp;S</a><a href="fondo-nuove-competenze.html">Fondo nuove competenze</a><a href="accise-gas-naturale.html">Energia &amp; accise</a><a href="reputazione-digitale.html">Reputazione digitale</a><a href="truffe-online.html">Truffe online &amp; finanziarie</a>
+      </div>
+      <div class="foot-group">
+        <div class="mono-label foot-group__h">Products &amp; publications</div>
+        <a href="lex-risk-intelligence.html">LexRisk AI</a><a href="smart-platform.html">Smart Legal Platform</a><a href="ai-governance-legal-tech.html">AI governance &amp; legal tech</a><a href="space-law.html">Diritto dello spazio</a>
+      </div>
+      <div class="foot-group">
+        <div class="mono-label foot-group__h">Contact</div>
+        <a class="mono" href="tel:+393476457593">+39 347 645 7593</a>
+        <a href="mailto:avvfrancescolizzani@studiolegalelizzani.com">Email</a>
+        <a href="mailto:francescolizzani@ordineavvocativrpec.it">PEC</a>
+        <a href="https://maps.google.com/?q=Via+Milone+6+Verona" target="_blank" rel="noopener">Via Milone n. 6, Verona</a>
+      </div>
+    </div>
+    <div class="site-foot__bottom">
+      <p class="site-foot__legal">
+        © <span data-year>2026</span> Studio Legale Lizzani · P.IVA 03984840235 · C.F. LZZFNC79B17D086U<br>
+        Avv. Francesco Lizzani — admitted to the Ordine degli Avvocati di Verona. Information provided pursuant to arts. 17 and 35 of the Italian Code of Conduct for Lawyers.
+      </p>
+      <p class="site-foot__legal">
+        <a href="privacy-policy.html">Privacy policy</a> · <a href="cookie-policy.html">Cookie policy</a> ·
+        <a href="note-legali.html">Legal notices</a> · <a href="#" data-cookie-open>Cookie preferences</a>
+      </p>
+    </div>
+  </div>
+</footer>
+
+<button class="to-top" type="button" aria-label="Back to the top of the page">
+  <svg aria-hidden="true"><use href="#i-arrow-up"></use></svg>
+</button>
+
+<div class="cc" id="cookie-consent" hidden role="dialog" aria-modal="false"
+     aria-labelledby="cc-title" aria-describedby="cc-body">
+  <div class="cc__panel">
+    <div class="cc__main">
+      <p class="mono-label" id="cc-title">Cookies and measurement</p>
+      <p class="cc__text" id="cc-body">This site uses technical cookies, which are necessary for it to work. With your consent it also uses a Meta advertising-measurement cookie, which shows which content leads to an enquiry. You can accept, decline or choose: without your consent nothing beyond the necessary is activated. Details in the <a href="cookie-policy.html">cookie policy</a> (Italian).</p>
+      <div class="cc__choices" id="cc-choices" hidden>
+        <label class="cc__choice">
+          <input type="checkbox" checked disabled>
+          <span><strong>Necessary</strong> — site operation, language preference and a record of this choice. Always on; they do not profile you.</span>
+        </label>
+        <label class="cc__choice">
+          <input type="checkbox" id="cc-marketing">
+          <span><strong>Advertising measurement</strong> — Meta Pixel (<span class="mono">_fbp</span>, 3 months). Records pages viewed and enquiries sent. Joint controller: Meta Platforms Ireland Ltd.</span>
+        </label>
+      </div>
+    </div>
+    <div class="cc__actions">
+      <button class="btn btn--ink btn--sm" type="button" data-cc="all">Accept all</button>
+      <button class="btn btn--outline btn--sm" type="button" data-cc="none">Decline</button>
+      <button class="btn btn--ghost btn--sm" type="button" data-cc="choose">Choose</button>
+      <button class="btn btn--ink btn--sm" type="button" data-cc="save" hidden>Save choices</button>
+    </div>
+  </div>
+</div>
+
+<script src="assets/site.js?v=20260824-3" defer></script>
+
+<script>
+/* ── Consenso preventivo ───────────────────────────────────────────────────
+   Nessuno script di terze parti è presente nel documento: viene creato solo
+   dopo un consenso esplicito. Rifiuto e chiusura sono equivalenti e nessuna
+   delle due attiva alcunché. La scelta è revocabile dal piè di pagina. */
+(function () {
+  var CHIAVE = 'slz-consenso-v1', PIXEL = '2816065722067998';
+  var box = document.getElementById('cookie-consent');
+  if (!box) return;
+  var scelte = document.getElementById('cc-choices');
+  var marketing = document.getElementById('cc-marketing');
+  var salva = box.querySelector('[data-cc="save"]');
+
+  function leggi() {
+    try { return JSON.parse(localStorage.getItem(CHIAVE) || 'null'); } catch (e) { return null; }
+  }
+  function scrivi(v) {
+    try { localStorage.setItem(CHIAVE, JSON.stringify(v)); } catch (e) {}
+  }
+  function attivaPixel() {
+    if (window.fbq) return;
+    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+    n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}
+    (window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+    window.fbq('init', PIXEL); window.fbq('track', 'PageView');
+  }
+  function applica(c) { if (c && c.marketing) attivaPixel(); }
+  function chiudi() { box.hidden = true; }
+  function apri() {
+    box.hidden = false;
+    var c = leggi();
+    if (c && marketing) marketing.checked = !!c.marketing;
+  }
+
+  var corrente = leggi();
+  if (corrente) { applica(corrente); } else { apri(); }
+
+  box.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-cc]');
+    if (!b) return;
+    var a = b.getAttribute('data-cc');
+    if (a === 'choose') {
+      scelte.hidden = false;
+      salva.hidden = false;
+      b.hidden = true;
+      return;
+    }
+    var c = { necessari: true, marketing: false, data: new Date().toISOString() };
+    if (a === 'all') c.marketing = true;
+    if (a === 'save') c.marketing = !!(marketing && marketing.checked);
+    scrivi(c); applica(c); chiudi();
+  });
+
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest('[data-cookie-open]');
+    if (!t) return;
+    e.preventDefault();
+    if (scelte) scelte.hidden = false;
+    if (salva) salva.hidden = false;
+    var ch = box.querySelector('[data-cc="choose"]'); if (ch) ch.hidden = true;
+    apri();
+  });
+})();
+</script>
+
+</body>
+</html>

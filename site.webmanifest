@@ -1,0 +1,22 @@
+{
+  "name": "Studio Legale Lizzani",
+  "short_name": "Lizzani",
+  "description": "Studio Legale Lizzani — Verona. Diritto, scienza e innovazione.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#F7F6F3",
+  "theme_color": "#F7F6F3",
+  "lang": "it",
+  "icons": [
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    },
+    {
+      "src": "apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    }
+  ]
+}

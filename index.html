@@ -1,2273 +1,341 @@
 <!DOCTYPE html>
 <html lang="it">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Studio Legale Lizzani — Diritto e Innovazione Tecnologica. AI, Spazio, Energia, Ricerca Scientifica. Verona.">
-  <title>Studio Legale Lizzani | Diritto & Innovazione</title>
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Space+Mono:ital,wght@0,400;0,700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-  <style>
-    /* ═══════════════════════════════════════════════════
-       VARIABLES & RESET
-    ═══════════════════════════════════════════════════ */
-    *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
-
-    :root {
-      --void:       #020408;
-      --abyss:      #040E1C;
-      --deep:       #071626;
-      --surface:    #0C1E30;
-      --cyan:       #00D4FF;
-      --cyan-soft:  #00AACC;
-      --purple:     #7B61FF;
-      --teal:       #00BFA5;
-      --text:       #E8F4FA;
-      --text-dim:   rgba(210,235,248,0.82);
-      --text-muted: rgba(180,215,235,0.58);
-      --glass:      rgba(7,20,36,0.68);
-      --glass-h:    rgba(7,20,36,0.85);
-      --border:     rgba(0,212,255,0.13);
-      --border-h:   rgba(0,212,255,0.35);
-      --glow-sm:    0 0 24px rgba(0,212,255,0.25);
-      --glow-md:    0 0 48px rgba(0,212,255,0.2);
-      --nav-h:      72px;
-      --serif:      'Crimson Pro', Georgia, serif;
-      --sans:       'Space Grotesk', system-ui, sans-serif;
-      --mono:       'Space Mono', monospace;
-    }
-
-    html { scroll-behavior: smooth; }
-
-    body {
-      font-family: var(--serif);
-      background: var(--void);
-      color: var(--text);
-      overflow-x: hidden;
-      font-size: 1.15rem;
-      line-height: 1.8;
-    }
-
-    h1,h2,h3,h4,h5 { font-family: var(--sans); font-weight: 700; }
-    a { text-decoration: none; }
-    img { max-width: 100%; }
-
-    /* ── UTILITY ── */
-    .grad-text {
-      background: linear-gradient(135deg, var(--cyan) 0%, var(--purple) 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-    }
-    .mono { font-family: var(--mono); }
-    .glass-card {
-      background: var(--glass);
-      backdrop-filter: blur(24px);
-      -webkit-backdrop-filter: blur(24px);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-    }
-    .glass-card:hover {
-      border-color: var(--border-h);
-      box-shadow: var(--glow-sm);
-    }
-
-    /* ═══════════════════════════════════════════════════
-       SCROLLBAR
-    ═══════════════════════════════════════════════════ */
-    ::-webkit-scrollbar { width: 6px; }
-    ::-webkit-scrollbar-track { background: var(--void); }
-    ::-webkit-scrollbar-thumb { background: rgba(0,212,255,0.3); border-radius: 3px; }
-
-    /* ═══════════════════════════════════════════════════
-       CANVAS PARTICLES
-    ═══════════════════════════════════════════════════ */
-    #particleCanvas {
-      position: fixed;
-      inset: 0;
-      z-index: 0;
-      pointer-events: none;
-      opacity: 0.55;
-    }
-
-    /* ═══════════════════════════════════════════════════
-       NAVIGATION
-    ═══════════════════════════════════════════════════ */
-    nav {
-      position: fixed;
-      top: 0; left: 0; right: 0;
-      height: var(--nav-h);
-      z-index: 1000;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0 5%;
-      background: rgba(2,4,8,0.75);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      border-bottom: 1px solid var(--border);
-      transition: all 0.4s ease;
-    }
-
-    nav.scrolled {
-      background: rgba(4,14,28,0.92);
-      border-bottom-color: rgba(0,212,255,0.22);
-    }
-
-    .nav-logo {
-      font-family: var(--sans);
-      font-size: 1rem;
-      font-weight: 700;
-      color: var(--text);
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      display: flex;
-      flex-direction: column;
-    }
-
-    .nav-logo .logo-super {
-      font-size: 0.58rem;
-      letter-spacing: 0.3em;
-      color: var(--cyan);
-      font-weight: 400;
-      margin-bottom: 1px;
-      font-family: var(--mono);
-    }
-
-    .nav-right {
-      display: flex;
-      align-items: center;
-      gap: 2.5rem;
-    }
-
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 2rem;
-      list-style: none;
-    }
-
-    .nav-links a {
-      color: var(--text-dim);
-      font-family: var(--sans);
-      font-size: 0.82rem;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      transition: color 0.2s;
-      position: relative;
-    }
-
-    .nav-links a::after {
-      content: '';
-      position: absolute;
-      left: 0; bottom: -3px;
-      width: 0; height: 1px;
-      background: var(--cyan);
-      transition: width 0.3s ease;
-    }
-
-    .nav-links a:hover { color: var(--text); }
-    .nav-links a:hover::after { width: 100%; }
-
-    .lang-toggle {
-      display: flex;
-      align-items: center;
-      border: 1px solid var(--border);
-      border-radius: 4px;
-      overflow: hidden;
-    }
-
-    .lang-btn {
-      background: transparent;
-      color: var(--text-dim);
-      border: none;
-      padding: 0.32rem 0.8rem;
-      font-family: var(--mono);
-      font-size: 0.72rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: all 0.2s;
-      letter-spacing: 0.06em;
-    }
-
-    .lang-btn.active {
-      background: var(--cyan);
-      color: var(--void);
-    }
-
-    .lang-btn:not(.active):hover {
-      color: var(--text);
-      background: rgba(0,212,255,0.08);
-    }
-
-    .nav-mobile-toggle {
-      display: none;
-      background: none;
-      border: none;
-      color: var(--text);
-      font-size: 1.3rem;
-      cursor: pointer;
-    }
-
-    /* ═══════════════════════════════════════════════════
-       HERO
-    ═══════════════════════════════════════════════════ */
-    .hero {
-      position: relative;
-      min-height: 100vh;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      align-items: center;
-      padding: 0 5%;
-      padding-top: var(--nav-h);
-      z-index: 1;
-      gap: 4rem;
-    }
-
-    .hero-left { position: relative; }
-
-    .hero-label {
-      display: flex;
-      align-items: center;
-      gap: 1rem;
-      margin-bottom: 2rem;
-    }
-
-    .hero-num {
-      font-family: var(--mono);
-      font-size: 0.72rem;
-      color: var(--cyan);
-      letter-spacing: 0.1em;
-    }
-
-    .hero-label-text {
-      font-family: var(--mono);
-      font-size: 0.68rem;
-      letter-spacing: 0.3em;
-      text-transform: uppercase;
-      color: var(--text-muted);
-    }
-
-    .hero-label-line {
-      flex: 1;
-      height: 1px;
-      background: linear-gradient(90deg, var(--border-h), transparent);
-    }
-
-    .hero h1 {
-      font-size: clamp(3.2rem, 6vw, 6.5rem);
-      line-height: 1.0;
-      letter-spacing: -0.02em;
-      margin-bottom: 2rem;
-      font-weight: 700;
-    }
-
-    .hero-line1 { display: block; color: var(--text); }
-    .hero-line2 { display: block; }
-    .hero-line3 { display: block; color: rgba(212,235,245,0.7); font-weight: 300; }
-
-    .hero-divider {
-      width: 48px;
-      height: 2px;
-      background: var(--cyan);
-      margin-bottom: 1.8rem;
-      box-shadow: 0 0 12px var(--cyan);
-    }
-
-    .hero-sub {
-      font-family: var(--serif);
-      font-size: 1.25rem;
-      color: var(--text-dim);
-      line-height: 1.85;
-      max-width: 540px;
-      margin-bottom: 3rem;
-    }
-
-    .hero-ctas {
-      display: flex;
-      gap: 1rem;
-      flex-wrap: wrap;
-    }
-
-    .btn-primary {
-      font-family: var(--sans);
-      font-size: 0.82rem;
-      font-weight: 600;
-      letter-spacing: 0.15em;
-      text-transform: uppercase;
-      padding: 0.9rem 2.2rem;
-      background: var(--cyan);
-      color: var(--void);
-      border: 1px solid var(--cyan);
-      border-radius: 4px;
-      cursor: pointer;
-      transition: all 0.3s ease;
-      display: inline-block;
-    }
-
-    .btn-primary:hover {
-      background: transparent;
-      color: var(--cyan);
-      box-shadow: var(--glow-sm);
-    }
-
-    .btn-ghost {
-      font-family: var(--sans);
-      font-size: 0.82rem;
-      font-weight: 600;
-      letter-spacing: 0.15em;
-      text-transform: uppercase;
-      padding: 0.9rem 2.2rem;
-      background: transparent;
-      color: var(--text-dim);
-      border: 1px solid var(--border);
-      border-radius: 4px;
-      cursor: pointer;
-      transition: all 0.3s ease;
-      display: inline-block;
-    }
-
-    .btn-ghost:hover {
-      border-color: var(--border-h);
-      color: var(--text);
-    }
-
-    /* Quantum Orb */
-    .hero-right {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      position: relative;
-    }
-
-    .quantum-orb {
-      position: relative;
-      width: 400px;
-      height: 400px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .orb-ring {
-      position: absolute;
-      border-radius: 50%;
-      border: 1px solid rgba(0,212,255,0.25);
-    }
-
-    .orb-ring-1 {
-      width: 380px; height: 380px;
-      animation: spin1 18s linear infinite;
-      border-color: rgba(0,212,255,0.2);
-      border-top-color: var(--cyan);
-    }
-
-    .orb-ring-2 {
-      width: 290px; height: 290px;
-      animation: spin2 12s linear infinite;
-      border-color: rgba(123,97,255,0.2);
-      border-right-color: var(--purple);
-    }
-
-    .orb-ring-3 {
-      width: 200px; height: 200px;
-      animation: spin1 8s linear infinite;
-      border-color: rgba(0,191,165,0.2);
-      border-bottom-color: var(--teal);
-    }
-
-    .orb-core {
-      width: 80px; height: 80px;
-      border-radius: 50%;
-      background: radial-gradient(circle at 35% 35%, rgba(0,212,255,0.6), rgba(123,97,255,0.4) 60%, transparent 80%);
-      box-shadow: 0 0 40px rgba(0,212,255,0.4), 0 0 80px rgba(0,212,255,0.15), inset 0 0 30px rgba(255,255,255,0.05);
-      animation: pulse 4s ease-in-out infinite;
-    }
-
-    .orb-dot {
-      position: absolute;
-      width: 6px; height: 6px;
-      border-radius: 50%;
-      background: var(--cyan);
-      box-shadow: 0 0 10px var(--cyan);
-    }
-
-    .orb-ring-1 .orb-dot { top: -3px; left: 50%; transform: translateX(-50%); }
-    .orb-ring-2 .orb-dot { right: -3px; top: 50%; transform: translateY(-50%); background: var(--purple); box-shadow: 0 0 10px var(--purple); }
-    .orb-ring-3 .orb-dot { bottom: -3px; left: 50%; transform: translateX(-50%); background: var(--teal); box-shadow: 0 0 10px var(--teal); }
-
-    .orb-label {
-      position: absolute;
-      font-family: var(--mono);
-      font-size: 0.6rem;
-      letter-spacing: 0.2em;
-      color: var(--text-muted);
-    }
-
-    .orb-label-1 { top: 10px; left: 50%; transform: translateX(-50%); }
-    .orb-label-2 { bottom: 10px; left: 50%; transform: translateX(-50%); }
-
-    @keyframes spin1 {
-      from { transform: rotate(0deg); }
-      to   { transform: rotate(360deg); }
-    }
-
-    @keyframes spin2 {
-      from { transform: rotate(0deg); }
-      to   { transform: rotate(-360deg); }
-    }
-
-    @keyframes pulse {
-      0%,100% { transform: scale(1); box-shadow: 0 0 40px rgba(0,212,255,0.4), 0 0 80px rgba(0,212,255,0.15); }
-      50% { transform: scale(1.1); box-shadow: 0 0 60px rgba(0,212,255,0.6), 0 0 120px rgba(0,212,255,0.25); }
-    }
-
-    /* Hero scroll indicator */
-    .hero-scroll {
-      position: absolute;
-      bottom: 3rem;
-      left: 5%;
-      display: flex;
-      align-items: center;
-      gap: 0.8rem;
-      color: var(--text-muted);
-      font-family: var(--mono);
-      font-size: 0.62rem;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      animation: fadeFloat 2s ease-in-out infinite;
-    }
-
-    .hero-scroll-line {
-      width: 30px; height: 1px;
-      background: rgba(0,212,255,0.4);
-    }
-
-    @keyframes fadeFloat {
-      0%,100% { opacity: 0.5; transform: translateY(0); }
-      50% { opacity: 1; transform: translateY(4px); }
-    }
-
-    /* ═══════════════════════════════════════════════════
-       SIGNAL BAR
-    ═══════════════════════════════════════════════════ */
-    .signal-bar {
-      position: relative;
-      z-index: 1;
-      background: rgba(0,212,255,0.04);
-      border-top: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
-      overflow: hidden;
-      padding: 0;
-    }
-
-    .signal-track {
-      display: flex;
-      align-items: center;
-      gap: 3.5rem;
-      padding: 1rem 5%;
-      animation: marquee 30s linear infinite;
-      white-space: nowrap;
-      width: max-content;
-    }
-
-    @keyframes marquee {
-      from { transform: translateX(0); }
-      to   { transform: translateX(-50%); }
-    }
-
-    .signal-item {
-      display: flex;
-      align-items: center;
-      gap: 0.6rem;
-      font-family: var(--mono);
-      font-size: 0.72rem;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      color: var(--text-dim);
-    }
-
-    .signal-item i {
-      color: var(--cyan);
-      font-size: 0.8rem;
-    }
-
-    .signal-sep {
-      width: 4px; height: 4px;
-      background: rgba(0,212,255,0.3);
-      border-radius: 50%;
-    }
-
-    /* ═══════════════════════════════════════════════════
-       SECTION COMMONS
-    ═══════════════════════════════════════════════════ */
-    section { position: relative; z-index: 1; padding: 7rem 5%; }
-
-    .section-tag {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.6rem;
-      font-family: var(--mono);
-      font-size: 0.65rem;
-      letter-spacing: 0.3em;
-      text-transform: uppercase;
-      color: var(--cyan);
-      margin-bottom: 1.2rem;
-    }
-
-    .section-tag::before {
-      content: '';
-      width: 20px; height: 1px;
-      background: var(--cyan);
-      box-shadow: 0 0 6px var(--cyan);
-    }
-
-    .section-title {
-      font-size: clamp(2rem, 4vw, 3.8rem);
-      line-height: 1.05;
-      letter-spacing: -0.02em;
-      margin-bottom: 1.2rem;
-    }
-
-    .section-sub {
-      font-family: var(--serif);
-      font-size: 1.2rem;
-      color: var(--text-dim);
-      line-height: 1.85;
-      max-width: 620px;
-    }
-
-    .section-head { margin-bottom: 4.5rem; }
-
-    /* ═══════════════════════════════════════════════════
-       PRACTICE AREAS
-    ═══════════════════════════════════════════════════ */
-    #practice-areas { background: var(--abyss); }
-
-    .practice-grid {
-      display: grid;
-      grid-template-columns: repeat(6, 1fr);
-      grid-template-rows: auto auto;
-      gap: 1.5rem;
-    }
-
-    .practice-card {
-      padding: 2.2rem 1.8rem;
-      transition: all 0.35s ease;
-      cursor: default;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .practice-card::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(135deg, rgba(0,212,255,0.05) 0%, transparent 60%);
-      opacity: 0;
-      transition: opacity 0.35s ease;
-    }
-
-    .practice-card:hover::before { opacity: 1; }
-    .practice-card:hover { transform: translateY(-6px); }
-
-    .practice-card:nth-child(1) { grid-column: span 2; }
-    .practice-card:nth-child(2) { grid-column: span 2; }
-    .practice-card:nth-child(3) { grid-column: span 2; }
-    .practice-card:nth-child(4) { grid-column: span 3; }
-    .practice-card:nth-child(5) { grid-column: span 3; }
-
-    .practice-num {
-      font-family: var(--mono);
-      font-size: 0.65rem;
-      color: var(--cyan);
-      letter-spacing: 0.15em;
-      margin-bottom: 1.2rem;
-      opacity: 0.7;
-    }
-
-    .practice-icon {
-      width: 48px; height: 48px;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin-bottom: 1.4rem;
-      transition: all 0.3s ease;
-    }
-
-    .practice-card:hover .practice-icon {
-      border-color: var(--cyan);
-      box-shadow: var(--glow-sm);
-      background: rgba(0,212,255,0.08);
-    }
-
-    .practice-icon i { font-size: 1.2rem; color: var(--cyan); }
-
-    .practice-card h3 {
-      font-family: var(--sans);
-      font-size: 1.1rem;
-      font-weight: 600;
-      color: var(--text);
-      margin-bottom: 0.9rem;
-      letter-spacing: 0.01em;
-    }
-
-    .practice-card p {
-      font-family: var(--serif);
-      font-size: 1.05rem;
-      color: var(--text-dim);
-      line-height: 1.8;
-    }
-
-    /* ═══════════════════════════════════════════════════
-       ABOUT
-    ═══════════════════════════════════════════════════ */
-    #about { background: var(--void); }
-
-    .about-grid {
-      display: grid;
-      grid-template-columns: 5fr 7fr;
-      gap: 6rem;
-      align-items: start;
-    }
-
-    .about-photo-wrap {
-      position: relative;
-    }
-
-    .about-photo-frame {
-      position: relative;
-      aspect-ratio: 3/4;
-      border-radius: 12px;
-      overflow: hidden;
-      border: 1px solid var(--border);
-    }
-
-    .about-photo-inner {
-      width: 100%;
-      height: 100%;
-      display: block;
-    }
-
-    .about-photo-glow {
-      position: absolute;
-      bottom: 0; left: 0; right: 0;
-      height: 40%;
-      background: linear-gradient(transparent, rgba(0,212,255,0.04));
-      pointer-events: none;
-    }
-
-    .about-photo-bar {
-      position: absolute;
-      bottom: 0; left: 0;
-      width: 60%;
-      height: 2px;
-      background: linear-gradient(90deg, var(--cyan), transparent);
-    }
-
-    .about-accent {
-      position: absolute;
-      top: -1rem; right: -1rem;
-      width: 80px; height: 80px;
-      border: 1px solid rgba(0,212,255,0.2);
-      border-radius: 50%;
-      animation: spin1 20s linear infinite;
-    }
-
-    .about-accent::after {
-      content: '';
-      position: absolute;
-      top: 50%; left: -4px;
-      width: 8px; height: 8px;
-      border-radius: 50%;
-      background: var(--cyan);
-      box-shadow: 0 0 8px var(--cyan);
-      transform: translateY(-50%);
-    }
-
-    .about-name {
-      font-family: var(--sans);
-      font-size: clamp(1.6rem, 2.5vw, 2.2rem);
-      font-weight: 700;
-      letter-spacing: -0.01em;
-      color: var(--text);
-      margin-bottom: 0.3rem;
-    }
-
-    .about-role {
-      font-family: var(--mono);
-      font-size: 0.72rem;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      color: var(--cyan);
-      margin-bottom: 2rem;
-    }
-
-    .about-text {
-      font-family: var(--serif);
-      font-size: 1.2rem;
-      color: var(--text-dim);
-      line-height: 1.9;
-      margin-bottom: 1.1rem;
-    }
-
-    .about-text strong { color: var(--text); font-weight: 600; }
-
-    .about-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-      margin: 2rem 0 2.5rem;
-    }
-
-    .about-tag {
-      font-family: var(--mono);
-      font-size: 0.65rem;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      padding: 0.3rem 0.8rem;
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      color: var(--text-dim);
-      transition: all 0.2s ease;
-    }
-
-    .about-tag:hover {
-      border-color: var(--cyan);
-      color: var(--cyan);
-      background: rgba(0,212,255,0.05);
-    }
-
-    /* ═══════════════════════════════════════════════════
-       PUBLICATIONS
-    ═══════════════════════════════════════════════════ */
-    #publications { background: var(--abyss); }
-
-    .articles-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-      gap: 1.5rem;
-    }
-
-    .article-card {
-      display: block;
-      text-decoration: none;
-      overflow: hidden;
-      transition: all 0.35s ease;
-      background: var(--glass);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-    }
-
-    .article-card:hover {
-      transform: translateY(-8px);
-      border-color: var(--border-h);
-      box-shadow: 0 24px 60px rgba(0,0,0,0.4), var(--glow-sm);
-    }
-
-    .article-image {
-      width: 100%;
-      aspect-ratio: 16/9;
-      overflow: hidden;
-      background: linear-gradient(135deg, var(--deep) 0%, var(--surface) 100%);
-      position: relative;
-    }
-
-    .article-image img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      transition: transform 0.5s ease;
-    }
-
-    .article-card:hover .article-image img { transform: scale(1.05); }
-
-    .article-img-placeholder {
-      width: 100%;
-      height: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 2.5rem;
-      color: rgba(0,212,255,0.12);
-    }
-
-    .article-img-bar {
-      position: absolute;
-      bottom: 0; left: 0;
-      width: 100%; height: 2px;
-      background: linear-gradient(90deg, var(--cyan), var(--purple));
-    }
-
-    .article-body { padding: 1.5rem 1.6rem 1.8rem; }
-
-    .article-meta {
-      display: flex;
-      align-items: center;
-      gap: 0.8rem;
-      margin-bottom: 0.9rem;
-    }
-
-    .article-tag {
-      font-family: var(--mono);
-      font-size: 0.6rem;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      padding: 0.22rem 0.65rem;
-      background: rgba(0,212,255,0.1);
-      border: 1px solid rgba(0,212,255,0.3);
-      border-radius: 3px;
-      color: var(--cyan);
-    }
-
-    .article-date {
-      font-family: var(--mono);
-      font-size: 0.68rem;
-      color: var(--text-muted);
-    }
-
-    .article-title {
-      font-family: var(--sans);
-      font-size: 1.15rem;
-      font-weight: 600;
-      color: var(--text);
-      line-height: 1.4;
-      margin-bottom: 0.85rem;
-      letter-spacing: -0.01em;
-    }
-
-    .article-excerpt {
-      font-family: var(--serif);
-      font-size: 1.05rem;
-      color: var(--text-dim);
-      line-height: 1.78;
-      margin-bottom: 1.3rem;
-    }
-
-    .article-link {
-      font-family: var(--mono);
-      font-size: 0.7rem;
-      letter-spacing: 0.15em;
-      text-transform: uppercase;
-      color: var(--cyan);
-      display: flex;
-      align-items: center;
-      gap: 0.4rem;
-      transition: gap 0.2s;
-    }
-
-    .article-card:hover .article-link { gap: 0.8rem; }
-
-    .pubs-footer {
-      text-align: center;
-      margin-top: 3.5rem;
-    }
-
-    /* ═══════════════════════════════════════════════════
-       CONTACT
-    ═══════════════════════════════════════════════════ */
-    #contact { background: var(--void); }
-
-    .contact-grid {
-      display: grid;
-      grid-template-columns: 1fr 1.15fr;
-      gap: 6rem;
-      align-items: start;
-    }
-
-    .contact-info-list {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 1.4rem;
-    }
-
-    .contact-info-item {
-      display: flex;
-      align-items: flex-start;
-      gap: 1rem;
-      padding: 1.2rem 1.4rem;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      background: rgba(0,212,255,0.02);
-      transition: all 0.2s;
-    }
-
-    .contact-info-item:hover {
-      border-color: var(--border-h);
-      background: rgba(0,212,255,0.04);
-    }
-
-    .contact-ico {
-      width: 38px; height: 38px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      background: rgba(0,212,255,0.06);
-    }
-
-    .contact-ico i { font-size: 0.95rem; color: var(--cyan); }
-
-    .contact-lbl {
-      font-family: var(--mono);
-      font-size: 0.6rem;
-      letter-spacing: 0.22em;
-      text-transform: uppercase;
-      color: var(--text-muted);
-      margin-bottom: 0.2rem;
-    }
-
-    .contact-val {
-      font-family: var(--serif);
-      font-size: 1.05rem;
-      color: var(--text-dim);
-      text-decoration: none;
-      transition: color 0.2s;
-      word-break: break-all;
-      line-height: 1.5;
-    }
-
-    .contact-val:hover { color: var(--text); }
-
-    .contact-form-title {
-      font-family: var(--sans);
-      font-size: 1.5rem;
-      color: var(--text);
-      margin-bottom: 0.3rem;
-      letter-spacing: -0.01em;
-    }
-
-    .contact-form-sub {
-      font-family: var(--serif);
-      color: var(--text-dim);
-      font-size: 1rem;
-      margin-bottom: 2rem;
-    }
-
-    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
-    .form-group { margin-bottom: 1rem; }
-
-    .form-group label {
-      display: block;
-      font-family: var(--mono);
-      font-size: 0.62rem;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      color: var(--text-muted);
-      margin-bottom: 0.4rem;
-    }
-
-    .form-group input,
-    .form-group textarea,
-    .form-group select {
-      width: 100%;
-      background: rgba(255,255,255,0.04);
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      color: var(--text);
-      padding: 0.75rem 1rem;
-      font-family: var(--serif);
-      font-size: 1rem;
-      outline: none;
-      transition: all 0.25s;
-      appearance: none;
-    }
-
-    .form-group input:focus,
-    .form-group textarea:focus,
-    .form-group select:focus {
-      border-color: var(--cyan);
-      background: rgba(0,212,255,0.04);
-      box-shadow: 0 0 0 3px rgba(0,212,255,0.08);
-    }
-
-    .form-group select option { background: var(--abyss); }
-    .form-group textarea { min-height: 120px; resize: vertical; }
-    .form-group input::placeholder,
-    .form-group textarea::placeholder { color: var(--text-muted); }
-
-    .btn-submit {
-      width: 100%;
-      font-family: var(--sans);
-      font-size: 0.85rem;
-      font-weight: 600;
-      letter-spacing: 0.15em;
-      text-transform: uppercase;
-      padding: 1rem;
-      background: var(--cyan);
-      color: var(--void);
-      border: 1px solid var(--cyan);
-      border-radius: 6px;
-      cursor: pointer;
-      transition: all 0.3s ease;
-      margin-top: 0.5rem;
-    }
-
-    .btn-submit:hover {
-      background: transparent;
-      color: var(--cyan);
-      box-shadow: var(--glow-sm);
-    }
-
-    /* ═══════════════════════════════════════════════════
-       FOOTER
-    ═══════════════════════════════════════════════════ */
-    footer {
-      position: relative;
-      z-index: 1;
-      background: rgba(2,4,8,0.95);
-      border-top: 1px solid var(--border);
-      padding: 1.8rem 5%;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 1rem;
-    }
-
-    .footer-logo {
-      font-family: var(--sans);
-      font-size: 0.88rem;
-      font-weight: 700;
-      color: var(--text);
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-    }
-
-    .footer-logo .foot-sup {
-      display: block;
-      font-family: var(--mono);
-      font-size: 0.55rem;
-      letter-spacing: 0.3em;
-      color: var(--cyan);
-      margin-bottom: 2px;
-    }
-
-    .footer-copy {
-      font-family: var(--mono);
-      font-size: 0.7rem;
-      color: var(--text-muted);
-    }
-
-    .footer-links {
-      display: flex;
-      gap: 1.5rem;
-      list-style: none;
-    }
-
-    .footer-links a {
-      font-family: var(--mono);
-      font-size: 0.68rem;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--text-muted);
-      transition: color 0.2s;
-    }
-
-    .footer-links a:hover { color: var(--cyan); }
-
-    /* ═══════════════════════════════════════════════════
-       CHATBOT
-    ═══════════════════════════════════════════════════ */
-    .chat-widget {
-      position: fixed;
-      bottom: 2rem;
-      right: 2rem;
-      z-index: 9999;
-    }
-
-    .chat-toggle {
-      width: 60px; height: 60px;
-      background: var(--cyan);
-      border: none;
-      border-radius: 50%;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 8px 30px rgba(0,212,255,0.4);
-      transition: all 0.3s ease;
-      margin-left: auto;
-      position: relative;
-    }
-
-    .chat-toggle:hover {
-      box-shadow: 0 8px 40px rgba(0,212,255,0.6);
-      transform: scale(1.06);
-    }
-
-    .chat-toggle i { font-size: 1.4rem; color: var(--void); }
-    .chat-toggle .chat-close { display: none; }
-    .chat-toggle .chat-open { display: block; }
-    .chat-toggle.open .chat-close { display: block; }
-    .chat-toggle.open .chat-open { display: none; }
-
-    .chat-badge {
-      position: absolute;
-      top: -3px; right: -3px;
-      width: 18px; height: 18px;
-      background: var(--purple);
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 0.6rem;
-      font-weight: 700;
-      color: white;
-      font-family: var(--sans);
-    }
-
-    .chat-badge.hidden { display: none; }
-
-    .chat-window {
-      position: absolute;
-      bottom: 76px; right: 0;
-      width: 360px; height: 520px;
-      display: flex;
-      flex-direction: column;
-      overflow: hidden;
-      border-radius: 16px 16px 0 16px;
-      box-shadow: 0 30px 80px rgba(0,0,0,0.5);
-      border: 1px solid var(--border);
-      background: var(--abyss);
-      opacity: 0;
-      pointer-events: none;
-      transform: translateY(14px) scale(0.96);
-      transition: all 0.3s cubic-bezier(0.34,1.56,0.64,1);
-    }
-
-    .chat-window.open {
-      opacity: 1;
-      pointer-events: all;
-      transform: translateY(0) scale(1);
-    }
-
-    .chat-header {
-      background: var(--deep);
-      padding: 1rem 1.2rem;
-      display: flex;
-      align-items: center;
-      gap: 0.8rem;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .chat-avatar {
-      width: 36px; height: 36px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, var(--cyan), var(--purple));
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-family: var(--mono);
-      font-size: 0.68rem;
-      color: var(--void);
-      font-weight: 700;
-      flex-shrink: 0;
-    }
-
-    .chat-hname {
-      font-family: var(--sans);
-      font-size: 0.88rem;
-      color: var(--text);
-      font-weight: 600;
-    }
-
-    .chat-hstatus {
-      font-family: var(--mono);
-      font-size: 0.62rem;
-      color: #4CAF50;
-      display: flex;
-      align-items: center;
-      gap: 0.3rem;
-      margin-top: 1px;
-    }
-
-    .chat-hstatus::before {
-      content: '';
-      width: 5px; height: 5px;
-      background: #4CAF50;
-      border-radius: 50%;
-    }
-
-    .chat-messages {
-      flex: 1;
-      overflow-y: auto;
-      padding: 1rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.6rem;
-    }
-
-    .chat-messages::-webkit-scrollbar { width: 3px; }
-    .chat-messages::-webkit-scrollbar-track { background: transparent; }
-    .chat-messages::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
-
-    .chat-message {
-      max-width: 88%;
-      padding: 0.75rem 1rem;
-      font-family: var(--serif);
-      font-size: 1rem;
-      line-height: 1.6;
-      animation: fadeInMsg 0.3s ease;
-      border-radius: 12px;
-    }
-
-    @keyframes fadeInMsg {
-      from { opacity:0; transform: translateY(5px); }
-      to   { opacity:1; transform: translateY(0); }
-    }
-
-    .chat-message.bot {
-      background: rgba(255,255,255,0.05);
-      border: 1px solid var(--border);
-      color: var(--text-dim);
-      align-self: flex-start;
-      border-radius: 0 12px 12px 12px;
-    }
-
-    .chat-message.user {
-      background: linear-gradient(135deg, rgba(0,212,255,0.2), rgba(123,97,255,0.2));
-      border: 1px solid rgba(0,212,255,0.25);
-      color: var(--text);
-      align-self: flex-end;
-      border-radius: 12px 0 12px 12px;
-    }
-
-    .chat-quick-replies {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.4rem;
-      padding: 0.5rem 0.9rem 0.5rem;
-    }
-
-    .quick-reply-btn {
-      background: transparent;
-      border: 1px solid var(--border);
-      color: var(--text-dim);
-      font-family: var(--mono);
-      font-size: 0.65rem;
-      letter-spacing: 0.06em;
-      padding: 0.25rem 0.6rem;
-      border-radius: 20px;
-      cursor: pointer;
-      transition: all 0.2s;
-      white-space: nowrap;
-    }
-
-    .quick-reply-btn:hover {
-      border-color: var(--cyan);
-      color: var(--cyan);
-      background: rgba(0,212,255,0.06);
-    }
-
-    .chat-input-area {
-      display: flex;
-      border-top: 1px solid var(--border);
-      padding: 0.65rem;
-      gap: 0.5rem;
-      background: var(--deep);
-    }
-
-    .chat-input {
-      flex: 1;
-      background: rgba(255,255,255,0.04);
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      padding: 0.55rem 0.9rem;
-      font-family: var(--serif);
-      font-size: 0.9rem;
-      color: var(--text);
-      outline: none;
-      transition: border-color 0.2s;
-    }
-
-    .chat-input:focus { border-color: var(--cyan); }
-    .chat-input::placeholder { color: var(--text-muted); }
-
-    .chat-send {
-      background: var(--cyan);
-      border: none;
-      border-radius: 6px;
-      color: var(--void);
-      width: 36px; height: 36px;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      transition: all 0.2s;
-    }
-
-    .chat-send:hover { box-shadow: 0 0 16px rgba(0,212,255,0.5); }
-
-    .typing-indicator {
-      display: flex;
-      gap: 4px;
-      padding: 0.7rem 0.95rem;
-      background: rgba(255,255,255,0.05);
-      border: 1px solid var(--border);
-      border-radius: 0 12px 12px 12px;
-      align-self: flex-start;
-    }
-
-    .typing-indicator span {
-      width: 6px; height: 6px;
-      background: var(--cyan);
-      border-radius: 50%;
-      opacity: 0.4;
-      animation: typeBounce 1.2s infinite;
-    }
-
-    .typing-indicator span:nth-child(2) { animation-delay: 0.2s; }
-    .typing-indicator span:nth-child(3) { animation-delay: 0.4s; }
-
-    @keyframes typeBounce {
-      0%,60%,100% { transform: translateY(0); opacity: 0.4; }
-      30% { transform: translateY(-5px); opacity: 1; }
-    }
-
-    /* ═══════════════════════════════════════════════════
-       SCROLL ANIMATIONS
-    ═══════════════════════════════════════════════════ */
-    .fade-up {
-      opacity: 0;
-      transform: translateY(32px);
-      transition: opacity 0.7s ease, transform 0.7s ease;
-    }
-
-    .fade-up.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    .fade-left {
-      opacity: 0;
-      transform: translateX(-32px);
-      transition: opacity 0.7s ease, transform 0.7s ease;
-    }
-
-    .fade-left.visible { opacity: 1; transform: translateX(0); }
-
-    .fade-right {
-      opacity: 0;
-      transform: translateX(32px);
-      transition: opacity 0.7s ease, transform 0.7s ease;
-    }
-
-    .fade-right.visible { opacity: 1; transform: translateX(0); }
-
-    .fade-up:nth-child(2) { transition-delay: 0.1s; }
-    .fade-up:nth-child(3) { transition-delay: 0.2s; }
-    .fade-up:nth-child(4) { transition-delay: 0.3s; }
-    .fade-up:nth-child(5) { transition-delay: 0.4s; }
-
-    /* ═══════════════════════════════════════════════════
-       RESPONSIVE
-    ═══════════════════════════════════════════════════ */
-    @media (max-width: 1100px) {
-      .hero { grid-template-columns: 1fr; gap: 0; padding-top: calc(var(--nav-h) + 3rem); }
-      .hero-right { display: none; }
-      .quantum-orb { width: 280px; height: 280px; }
-      .about-grid { grid-template-columns: 1fr; gap: 3rem; }
-      .about-photo-frame { aspect-ratio: 16/9; max-height: 300px; }
-    }
-
-    @media (max-width: 900px) {
-      .practice-grid { grid-template-columns: 1fr 1fr; }
-      .practice-card:nth-child(n) { grid-column: span 1; }
-      .contact-grid { grid-template-columns: 1fr; gap: 3rem; }
-    }
-
-    @media (max-width: 768px) {
-      .nav-right { display: none; }
-      .nav-right.mobile-open {
-        display: flex;
-        flex-direction: column;
-        align-items: flex-start;
-        position: fixed;
-        top: var(--nav-h); left: 0; right: 0;
-        background: rgba(4,14,28,0.97);
-        padding: 2rem 5%;
-        gap: 1.5rem;
-        border-top: 1px solid var(--border);
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Studio Legale per imprese innovative | Lizzani, Verona</title>
+  <meta name="description" content="Assistenza legale multidisciplinare per imprese innovative in Italia e nell'UE: tecnologia e AI, corporate, cybersecurity, spazio, energia e contenzioso.">
+  <meta name="author" content="Studio Legale Lizzani">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+  <meta name="theme-color" content="#07182b">
+  <link rel="canonical" href="https://studiolegalelizzani.com/">
+  <link rel="alternate" hreflang="it" href="https://studiolegalelizzani.com/">
+  <link rel="alternate" hreflang="en" href="https://studiolegalelizzani.com/index-en.html">
+  <link rel="alternate" hreflang="x-default" href="https://studiolegalelizzani.com/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://studiolegalelizzani.com/">
+  <meta property="og:site_name" content="Studio Legale Lizzani">
+  <meta property="og:title" content="Studio Legale Lizzani | Imprese, tecnologia e mercati regolati">
+  <meta property="og:description" content="Assistenza legale multidisciplinare per imprese innovative in Italia e nell'Unione europea.">
+  <meta property="og:locale" content="it_IT">
+  <meta property="og:locale:alternate" content="en_GB">
+  <meta property="og:image" content="https://studiolegalelizzani.com/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Studio Legale Lizzani">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Studio Legale Lizzani | Imprese innovative">
+  <meta name="twitter:description" content="Diritto per imprese innovative, tecnologie e mercati regolati in Italia e nell'UE.">
+  <meta name="twitter:image" content="https://studiolegalelizzani.com/og-image.png">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,300..600&family=Instrument+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/tokens.css?v=20260824-3">
+  <link rel="stylesheet" href="assets/base.css?v=20260825-1">
+  <link rel="stylesheet" href="assets/components.css?v=20260824-6">
+  <link rel="stylesheet" href="assets/home.css?v=20260826-1">
+  <script>document.documentElement.classList.add('js')</script>
+    <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://studiolegalelizzani.com/#website",
+        "url": "https://studiolegalelizzani.com/",
+        "name": "Studio Legale Lizzani",
+        "inLanguage": "it",
+        "publisher": {"@id": "https://studiolegalelizzani.com/#studio"}
+      },
+      {
+        "@type": ["LegalService", "Organization"],
+        "@id": "https://studiolegalelizzani.com/#studio",
+        "name": "Studio Legale Lizzani",
+        "url": "https://studiolegalelizzani.com/",
+        "description": "Studio legale con sede a Verona che assiste imprese innovative in Italia e nell'Unione europea.",
+        "telephone": "+393476457593",
+        "email": "avvfrancescolizzani@studiolegalelizzani.com",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Via Milone 6",
+          "postalCode": "37139",
+          "addressLocality": "Verona",
+          "addressRegion": "VR",
+          "addressCountry": "IT"
+        },
+        "areaServed": ["IT", "EU"],
+        "founder": {"@id": "https://studiolegalelizzani.com/#avvocato"},
+        "employee": {"@id": "https://studiolegalelizzani.com/#avvocato"},
+        "sameAs": ["https://www.linkedin.com/in/francesco-lizzani-73433a231"]
+      },
+      {
+        "@type": "Person",
+        "@id": "https://studiolegalelizzani.com/#avvocato",
+        "name": "Francesco Lizzani",
+        "jobTitle": "Avvocato",
+        "url": "https://studiolegalelizzani.com/",
+        "worksFor": {"@id": "https://studiolegalelizzani.com/#studio"}
       }
-      .nav-links { flex-direction: column; align-items: flex-start; }
-      .nav-mobile-toggle { display: block; }
-      .practice-grid { grid-template-columns: 1fr; }
-      .form-row { grid-template-columns: 1fr; }
-      .chat-window { width: calc(100vw - 3rem); }
-      section { padding: 5rem 5%; }
-      .hero-scroll { display: none; }
-    }
-  </style>
+    ]
+  }
+  </script>
 </head>
-<body>
+<body class="home-page">
+  <a class="skip-link" href="#main">Vai al contenuto principale</a>
 
-<!-- PARTICLE CANVAS -->
-<canvas id="particleCanvas"></canvas>
+  <svg width="0" height="0" aria-hidden="true" focusable="false" class="sr-only">
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M3 12h17M13.5 5.5 20 12l-6.5 6.5" stroke="currentColor" stroke-width="1.5" fill="none"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="1.5" fill="none"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19" stroke="currentColor" stroke-width="1.5" fill="none"/></symbol>
+    <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 20V4M5 11l7-7 7 7" stroke="currentColor" stroke-width="1.5" fill="none"/></symbol>
+  </svg>
 
-<!-- ══════════════════ NAV ══════════════════ -->
-<nav id="navbar">
-  <a href="#home" class="nav-logo">
-    <span class="logo-super" data-i18n="nav.firm_label">Studio Legale</span>
-    Lizzani
-  </a>
-  <div class="nav-right" id="navRight">
-    <ul class="nav-links">
-      <li><a href="#practice-areas" data-i18n="nav.practice">Aree di Pratica</a></li>
-      <li><a href="#about" data-i18n="nav.about">Chi Siamo</a></li>
-      <li><a href="#publications" data-i18n="nav.publications">Articoli</a></li>
-      <li><a href="#contact" data-i18n="nav.contact">Contatti</a></li>
-    </ul>
-    <div class="lang-toggle">
-      <button class="lang-btn active" id="btnIT" onclick="setLang('it')">IT</button>
-      <button class="lang-btn" id="btnEN" onclick="setLang('en')">EN</button>
-    </div>
-  </div>
-  <button class="nav-mobile-toggle" id="mobileToggle" onclick="toggleMobileNav()" aria-label="Menu">
-    <i class="fas fa-bars"></i>
-  </button>
-</nav>
-
-<!-- ══════════════════ HERO ══════════════════ -->
-<section class="hero" id="home">
-  <div class="hero-left">
-    <div class="hero-label">
-      <span class="hero-label-text" data-i18n="hero.eyebrow">Studio Legale · Verona · Italia</span>
-      <span class="hero-label-line"></span>
-    </div>
-    <h1>
-      <span class="hero-line1" data-i18n="hero.line1">Per te.</span>
-      <span class="hero-line2 grad-text" data-i18n="hero.line2">Per l'innovazione.</span>
-      <span class="hero-line3" data-i18n="hero.line3">Per il futuro.</span>
-    </h1>
-    <div class="hero-divider"></div>
-    <p class="hero-sub" data-i18n="hero.subtitle">
-      Il primo studio legale in Italia che fonde competenze giuridiche con solide basi scientifiche in AI, fisica quantistica e nuove tecnologie — per proteggere le frontiere del domani.
-    </p>
-    <div class="hero-ctas">
-      <a href="#contact" class="btn-primary" data-i18n="hero.cta1">Richiedi una consulenza</a>
-      <a href="#practice-areas" class="btn-ghost" data-i18n="hero.cta2">Le nostre aree</a>
-    </div>
-  </div>
-  <div class="hero-right">
-    <div class="quantum-orb">
-      <div class="orb-ring orb-ring-1"><span class="orb-dot"></span></div>
-      <div class="orb-ring orb-ring-2"><span class="orb-dot"></span></div>
-      <div class="orb-ring orb-ring-3"><span class="orb-dot"></span></div>
-      <div class="orb-core"></div>
-      <span class="orb-label orb-label-1 mono">QUANTUM FIELD</span>
-      <span class="orb-label orb-label-2 mono">LEX · SCI · TECH</span>
-    </div>
-  </div>
-  <div class="hero-scroll">
-    <span class="hero-scroll-line"></span>
-    <span>Scroll</span>
-  </div>
-</section>
-
-<!-- ══════════════════ SIGNAL BAR ══════════════════ -->
-<div class="signal-bar">
-  <div class="signal-track" id="signalTrack">
-    <div class="signal-item"><i class="fas fa-balance-scale"></i> <span data-i18n="trust.bar1">Ordine Avvocati di Verona</span></div>
-    <div class="signal-sep"></div>
-    <div class="signal-item"><i class="fas fa-atom"></i> <span data-i18n="trust.bar2">Competenze Scientifiche</span></div>
-    <div class="signal-sep"></div>
-    <div class="signal-item"><i class="fas fa-rocket"></i> <span data-i18n="trust.bar3">AI · Spazio · Energia</span></div>
-    <div class="signal-sep"></div>
-    <div class="signal-item"><i class="fas fa-building"></i> <span data-i18n="trust.bar4">Startup &amp; Corporate</span></div>
-    <div class="signal-sep"></div>
-    <div class="signal-item"><i class="fas fa-brain"></i> <span>EU AI Act</span></div>
-    <div class="signal-sep"></div>
-    <div class="signal-item"><i class="fas fa-satellite"></i> <span>Space Law</span></div>
-    <div class="signal-sep"></div>
-    <div class="signal-item"><i class="fas fa-flask"></i> <span>Deep Tech IP</span></div>
-    <div class="signal-sep"></div>
-    <!-- duplicate for seamless loop -->
-    <div class="signal-item"><i class="fas fa-balance-scale"></i> <span data-i18n="trust.bar1">Ordine Avvocati di Verona</span></div>
-    <div class="signal-sep"></div>
-    <div class="signal-item"><i class="fas fa-atom"></i> <span data-i18n="trust.bar2">Competenze Scientifiche</span></div>
-    <div class="signal-sep"></div>
-    <div class="signal-item"><i class="fas fa-rocket"></i> <span data-i18n="trust.bar3">AI · Spazio · Energia</span></div>
-    <div class="signal-sep"></div>
-    <div class="signal-item"><i class="fas fa-building"></i> <span data-i18n="trust.bar4">Startup &amp; Corporate</span></div>
-    <div class="signal-sep"></div>
-    <div class="signal-item"><i class="fas fa-brain"></i> <span>EU AI Act</span></div>
-    <div class="signal-sep"></div>
-    <div class="signal-item"><i class="fas fa-satellite"></i> <span>Space Law</span></div>
-    <div class="signal-sep"></div>
-    <div class="signal-item"><i class="fas fa-flask"></i> <span>Deep Tech IP</span></div>
-    <div class="signal-sep"></div>
-  </div>
-</div>
-
-<!-- ══════════════════ PRACTICE AREAS ══════════════════ -->
-<section id="practice-areas">
-  <div class="section-head">
-    <div class="fade-up">
-      <p class="section-tag" data-i18n="practice.eyebrow">Specializzazioni</p>
-      <h2 class="section-title" data-i18n="practice.title">Le nostre aree di pratica</h2>
-      <p class="section-sub" data-i18n="practice.subtitle">
-        Assistiamo società e startup che operano nelle frontiere tecnologiche, con una consulenza che comprende davvero la scienza dietro ogni progetto.
-      </p>
-    </div>
-  </div>
-  <div class="practice-grid">
-    <div class="practice-card glass-card fade-up">
-      <div class="practice-icon"><i class="fas fa-brain"></i></div>
-      <h3 data-i18n="pa.ai.title">Intelligenza Artificiale</h3>
-      <p data-i18n="pa.ai.desc">Compliance EU AI Act, governance algoritmica, responsabilità dei sistemi AI, contratti per sviluppo e deploy di modelli ML e Deep Learning.</p>
-    </div>
-    <div class="practice-card glass-card fade-up">
-      <div class="practice-icon"><i class="fas fa-rocket"></i></div>
-      <h3 data-i18n="pa.space.title">Diritto dello Spazio</h3>
-      <p data-i18n="pa.space.desc">Contratti satellitari, space debris, frequency allocation, space tourism, normativa internazionale sulla commercializzazione dello spazio.</p>
-    </div>
-    <div class="practice-card glass-card fade-up">
-      <div class="practice-icon"><i class="fas fa-bolt"></i></div>
-      <h3 data-i18n="pa.energy.title">Energia del Futuro</h3>
-      <p data-i18n="pa.energy.desc">Energie rinnovabili, fusione nucleare, regolamentazione energetica, contratti per infrastrutture e progetti di ricerca nel settore energetico.</p>
-    </div>
-    <div class="practice-card glass-card fade-up">
-      <div class="practice-icon"><i class="fas fa-flask"></i></div>
-      <h3 data-i18n="pa.research.title">Ricerca Scientifica</h3>
-      <p data-i18n="pa.research.desc">Brevetti, proprietà intellettuale, contratti R&amp;D, trasferimento tecnologico università-impresa, protezione delle invenzioni deep tech.</p>
-    </div>
-    <div class="practice-card glass-card fade-up">
-      <div class="practice-icon"><i class="fas fa-microchip"></i></div>
-      <h3 data-i18n="pa.tech.title">Nuove Tecnologie</h3>
-      <p data-i18n="pa.tech.desc">Quantum computing, blockchain, cybersecurity, data protection GDPR, contratti tecnologici, governance dei dati per imprese innovative.</p>
-    </div>
-  </div>
-</section>
-
-<!-- ══════════════════ ABOUT ══════════════════ -->
-<section id="about">
-  <div class="about-grid">
-    <div class="about-photo-wrap fade-left">
-      <div class="about-photo-frame">
-        <div class="about-photo-inner">
-        <svg width="100%" height="100%" viewBox="0 0 300 400" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
-          <defs>
-            <linearGradient id="abt-bg" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="#040E1C"/>
-              <stop offset="100%" stop-color="#071626"/>
-            </linearGradient>
-            <linearGradient id="abt-grad" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="#00D4FF"/>
-              <stop offset="100%" stop-color="#7B61FF"/>
-            </linearGradient>
-            <radialGradient id="abt-glow" cx="50%" cy="43%" r="45%">
-              <stop offset="0%" stop-color="rgba(0,212,255,0.14)"/>
-              <stop offset="100%" stop-color="transparent"/>
-            </radialGradient>
-          </defs>
-
-          <!-- Background -->
-          <rect width="300" height="400" fill="url(#abt-bg)"/>
-          <rect width="300" height="400" fill="url(#abt-glow)"/>
-
-          <!-- Subtle grid -->
-          <g opacity="0.055" stroke="#00D4FF" stroke-width="0.5">
-            <line x1="0" y1="50" x2="300" y2="50"/><line x1="0" y1="100" x2="300" y2="100"/>
-            <line x1="0" y1="150" x2="300" y2="150"/><line x1="0" y1="200" x2="300" y2="200"/>
-            <line x1="0" y1="250" x2="300" y2="250"/><line x1="0" y1="300" x2="300" y2="300"/>
-            <line x1="0" y1="350" x2="300" y2="350"/>
-            <line x1="50" y1="0" x2="50" y2="400"/><line x1="100" y1="0" x2="100" y2="400"/>
-            <line x1="150" y1="0" x2="150" y2="400"/><line x1="200" y1="0" x2="200" y2="400"/>
-            <line x1="250" y1="0" x2="250" y2="400"/>
-          </g>
-
-          <!-- Decorative rings -->
-          <circle cx="150" cy="168" r="118" fill="none" stroke="rgba(0,212,255,0.13)" stroke-width="1"/>
-          <circle cx="150" cy="168" r="93" fill="none" stroke="rgba(123,97,255,0.14)" stroke-width="0.8" stroke-dasharray="6,9"/>
-          <circle cx="150" cy="168" r="68" fill="none" stroke="rgba(0,212,255,0.09)" stroke-width="0.8"/>
-
-          <!-- Glow dots at cardinal points of outer ring -->
-          <circle cx="150" cy="50" r="4.5" fill="#00D4FF" opacity="0.9"/>
-          <circle cx="268" cy="168" r="3.5" fill="#7B61FF" opacity="0.85"/>
-          <circle cx="150" cy="286" r="3.5" fill="#00BFA5" opacity="0.75"/>
-          <circle cx="32"  cy="168" r="3"   fill="#00D4FF" opacity="0.6"/>
-
-          <!-- Short connector lines -->
-          <line x1="150" y1="54.5" x2="150" y2="100" stroke="rgba(0,212,255,0.22)" stroke-width="0.8"/>
-          <line x1="264.5" y1="168" x2="218" y2="168" stroke="rgba(123,97,255,0.2)" stroke-width="0.8"/>
-          <line x1="35.5" y1="168" x2="82" y2="168" stroke="rgba(0,212,255,0.15)" stroke-width="0.8"/>
-
-          <!-- FL Monogram -->
-          <text x="150" y="203"
-                font-family="Space Grotesk, system-ui, sans-serif"
-                font-size="96" font-weight="700"
-                text-anchor="middle" dominant-baseline="middle"
-                fill="url(#abt-grad)" letter-spacing="-5" opacity="0.95">FL</text>
-
-          <!-- Horizontal separator -->
-          <line x1="70" y1="298" x2="230" y2="298" stroke="rgba(0,212,255,0.18)" stroke-width="0.8"/>
-
-          <!-- Name inscription -->
-          <text x="150" y="323"
-                font-family="Space Mono, monospace"
-                font-size="8.5" font-weight="700"
-                text-anchor="middle" fill="#00D4FF" letter-spacing="3.5">AVV. FRANCESCO</text>
-
-          <text x="150" y="351"
-                font-family="Space Grotesk, system-ui, sans-serif"
-                font-size="23" font-weight="700"
-                text-anchor="middle" fill="rgba(212,235,245,0.93)" letter-spacing="5.5">LIZZANI</text>
-
-          <text x="150" y="373"
-                font-family="Space Mono, monospace"
-                font-size="7" text-anchor="middle"
-                fill="rgba(150,195,215,0.36)" letter-spacing="2.5">DIRITTO · AI · SPAZIO</text>
-
-          <!-- Bottom gradient bar -->
-          <rect x="0" y="397" width="300" height="3" fill="url(#abt-grad)" opacity="0.55"/>
-        </svg>
+  <header class="site-nav" id="site-nav">
+    <div class="shell site-nav__in">
+      <a class="brand" href="/" aria-label="Studio Legale Lizzani, home"><img class="brand-logo" src="logo-lizzani.svg?v=20260824-1" width="1200" height="340" alt="Studio Legale Lizzani · Law Firm" decoding="async"></a>
+      <nav class="site-nav__links" aria-label="Navigazione principale">
+        <a class="nav-link" href="#competenze">Competenze</a>
+        <a class="nav-link" href="#metodo">Metodo</a>
+        <a class="nav-link" href="#studio">Studio</a>
+        <a class="nav-link" href="#insights">Insights</a>
+      </nav>
+      <div class="site-nav__side">
+        <div class="lang-links" aria-label="Lingua"><a href="/" lang="it" aria-current="page">IT</a><a href="index-en.html" lang="en">EN</a></div>
+        <a class="btn btn--ink btn--sm" href="#contatti">Contatti</a>
+        <button class="nav-toggle" type="button" data-drawer-toggle aria-expanded="false" aria-controls="site-drawer" aria-label="Apri il menu">
+          <svg class="ico-menu" aria-hidden="true"><use href="#i-menu"/></svg>
+          <svg class="ico-close" aria-hidden="true" hidden><use href="#i-close"/></svg>
+        </button>
       </div>
-        <div class="about-photo-glow"></div>
-        <div class="about-photo-bar"></div>
-      </div>
-      <div class="about-accent"></div>
     </div>
-    <div class="about-content fade-right">
-      <p class="section-tag" data-i18n="about.eyebrow">Chi siamo</p>
-      <p class="about-name">Avv. Francesco Lizzani</p>
-      <p class="about-role" data-i18n="about.role">Avvocato · Diritto &amp; Innovazione Tecnologica</p>
-      <p class="about-text" data-i18n="about.text1">
-        Lo Studio Legale Lizzani si distingue per un approccio unico nel panorama legale italiano: la <strong>fusione tra competenze giuridiche e una solida formazione scientifica</strong>, coltivata nel tempo con studio e pratica.
-      </p>
-      <p class="about-text" data-i18n="about.text2">
-        Questa combinazione ci permette di assistere <strong>società e startup d'avanguardia</strong> non solo sul piano normativo, ma con una comprensione profonda della tecnologia al cuore di ogni progetto. Non traduciamo la scienza in diritto — la viviamo.
-      </p>
-      <div class="about-tags">
-        <span class="about-tag">Algebra Lineare</span>
-        <span class="about-tag">Quantum Computing</span>
-        <span class="about-tag">Fisica Classica</span>
-        <span class="about-tag">Meccanica Quantistica</span>
-        <span class="about-tag">AI / ML</span>
-        <span class="about-tag">Deep Learning</span>
-      </div>
-      <a href="#contact" class="btn-primary" data-i18n="about.cta">Parla con noi</a>
-    </div>
-  </div>
-</section>
+  </header>
 
-<!-- ══════════════════ PUBLICATIONS ══════════════════ -->
-<section id="publications">
-  <div class="section-head">
-    <div class="fade-up">
-      <p class="section-tag" data-i18n="pub.eyebrow">Pubblicazioni</p>
-      <h2 class="section-title" data-i18n="pub.title">Articoli &amp; Approfondimenti</h2>
-      <p class="section-sub" data-i18n="pub.subtitle">
-        Riflessioni all'intersezione tra diritto, scienza e tecnologia. Aggiornato settimanalmente.
-      </p>
+  <div class="site-drawer" id="site-drawer">
+    <div class="shell">
+      <div class="drawer-group">
+        <a href="#competenze"><span>Competenze</span><span>→</span></a>
+        <a href="#metodo"><span>Metodo</span><span>→</span></a>
+        <a href="#studio"><span>Lo Studio</span><span>→</span></a>
+        <a href="#insights"><span>Insights</span><span>→</span></a>
+        <a href="#contatti"><span>Contatti</span><span>→</span></a>
+      </div>
+      <div class="drawer-group">
+        <div class="mono-label drawer-group__h">Lingua</div>
+        <a href="index-en.html" lang="en"><span>English edition</span><span>EN</span></a>
+      </div>
     </div>
   </div>
-  <div id="articlesGrid" class="articles-grid"></div>
-  <div class="pubs-footer fade-up">
-    <a href="https://www.linkedin.com/in/francesco-lizzani-73433a231" target="_blank" rel="noopener" class="btn-ghost" data-i18n="pub.all">
-      Leggi tutti gli articoli su LinkedIn
-    </a>
-  </div>
-</section>
 
-<!-- ══════════════════ CONTACT ══════════════════ -->
-<section id="contact">
-  <div class="section-head">
-    <div class="fade-up">
-      <p class="section-tag" data-i18n="contact.eyebrow">Contatti</p>
-      <h2 class="section-title" data-i18n="contact.title">Siamo qui per te</h2>
-      <p class="section-sub" data-i18n="contact.subtitle">
-        Hai un progetto innovativo e hai bisogno di assistenza legale specializzata? Contattaci per un primo colloquio.
-      </p>
-    </div>
-  </div>
-  <div class="contact-grid">
-    <ul class="contact-info-list fade-left">
-      <li class="contact-info-item">
-        <div class="contact-ico"><i class="fas fa-map-marker-alt"></i></div>
-        <div>
-          <p class="contact-lbl" data-i18n="contact.address_label">Studio</p>
-          <p class="contact-val">Via Milone n. 6, Verona</p>
-        </div>
-      </li>
-      <li class="contact-info-item">
-        <div class="contact-ico"><i class="fas fa-phone"></i></div>
-        <div>
-          <p class="contact-lbl" data-i18n="contact.phone_label">Telefono</p>
-          <a href="tel:+393476457593" class="contact-val">+39 347 645 7593</a>
-        </div>
-      </li>
-      <li class="contact-info-item">
-        <div class="contact-ico"><i class="fas fa-envelope"></i></div>
-        <div>
-          <p class="contact-lbl">Email</p>
-          <a href="mailto:avvfrancescolizzani@studiolegalelizzani.com" class="contact-val">avvfrancescolizzani@studiolegalelizzani.com</a>
-        </div>
-      </li>
-      <li class="contact-info-item">
-        <div class="contact-ico"><i class="fas fa-certificate"></i></div>
-        <div>
-          <p class="contact-lbl">PEC</p>
-          <a href="mailto:francescolizzani@ordineavvocativrpec.it" class="contact-val">francescolizzani@ordineavvocativrpec.it</a>
-        </div>
-      </li>
-      <li class="contact-info-item">
-        <div class="contact-ico"><i class="fab fa-linkedin-in"></i></div>
-        <div>
-          <p class="contact-lbl">LinkedIn</p>
-          <a href="https://www.linkedin.com/in/francesco-lizzani-73433a231" target="_blank" rel="noopener" class="contact-val">Francesco Lizzani</a>
-        </div>
-      </li>
-    </ul>
-    <div class="fade-right">
-      <h3 class="contact-form-title" data-i18n="contact.form_title">Invia un messaggio</h3>
-      <p class="contact-form-sub" data-i18n="contact.subtitle2">Risponderemo entro 24 ore.</p>
-      <form id="contactForm" onsubmit="handleFormSubmit(event)">
-        <div class="form-row">
-          <div class="form-group">
-            <label data-i18n="form.name">Nome e Cognome</label>
-            <input type="text" data-ph-it="Mario Rossi" data-ph-en="John Smith">
-          </div>
-          <div class="form-group">
-            <label>Email</label>
-            <input type="email" placeholder="email@esempio.com">
+  <main id="main">
+    <section class="home-hero" aria-labelledby="hero-title">
+      <div class="home-hero__grid">
+        <div class="home-hero__copy">
+          <p class="home-kicker">Legal counsel · Italy &amp; EU</p>
+          <h1 id="hero-title">Diritto per imprese <em>che innovano.</em></h1>
+          <p class="home-hero__lede">Assistenza legale multidisciplinare per società che sviluppano tecnologie, operano in mercati regolati o affrontano progetti ad alta complessità.</p>
+          <div class="home-actions">
+            <a class="btn btn--light" href="#contatti">Parliamo del progetto <svg class="icon-arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            <a class="btn btn--line-light" href="#competenze">Esplora le competenze</a>
           </div>
         </div>
-        <div class="form-group">
-          <label data-i18n="form.area">Area di interesse</label>
-          <select id="areaSelect">
-            <option value="" data-i18n="form.area_default">Seleziona un'area</option>
-            <option data-i18n="pa.ai.title">Intelligenza Artificiale</option>
-            <option data-i18n="pa.space.title">Diritto dello Spazio</option>
-            <option data-i18n="pa.energy.title">Energia del Futuro</option>
-            <option data-i18n="pa.research.title">Ricerca Scientifica</option>
-            <option data-i18n="pa.tech.title">Nuove Tecnologie</option>
-          </select>
-        </div>
-        <div class="form-group">
-          <label data-i18n="form.message">Messaggio</label>
-          <textarea data-ph-it="Descrivi brevemente la tua esigenza..." data-ph-en="Briefly describe your need..."></textarea>
-        </div>
-        <button type="submit" class="btn-submit" id="submitBtn" data-i18n="form.submit">Invia richiesta</button>
-      </form>
-    </div>
-  </div>
-</section>
+        <figure class="home-hero__media">
+          <img src="assets/images/hero-architecture.webp" width="1536" height="1024" alt="Geometrie di un'architettura contemporanea" decoding="async" fetchpriority="high">
+          <figcaption class="home-hero__caption">Struttura · precisione · prospettiva</figcaption>
+        </figure>
+      </div>
+    </section>
 
-<!-- ══════════════════ FOOTER ══════════════════ -->
-<footer>
-  <div class="footer-logo">
-    <span class="foot-sup" data-i18n="nav.firm_label">Studio Legale</span>
-    Lizzani
-  </div>
-  <p class="footer-copy" id="footerCopy">© 2026 Studio Legale Lizzani · Verona</p>
-  <ul class="footer-links">
-    <li><a href="#home">Home</a></li>
-    <li><a href="#practice-areas" data-i18n="nav.practice_short">Aree</a></li>
-    <li><a href="#contact" data-i18n="nav.contact">Contatti</a></li>
-  </ul>
-</footer>
+    <section class="home-section" aria-labelledby="positioning-title">
+      <div class="shell home-intro">
+        <p class="section-index">01 / Posizionamento</p>
+        <div>
+          <h2 id="positioning-title">Il diritto come infrastruttura della crescita.</h2>
+          <div class="home-intro__body">
+            <p>Lo Studio affianca <strong>imprese innovative italiane e internazionali</strong> nelle decisioni in cui strategia societaria, tecnologia, dati e regolazione devono procedere insieme.</p>
+            <p>L'assistenza copre operazioni e contratti, governance della tecnologia, compliance europea, rapporti con autorità e gestione del contenzioso, con un referente diretto e un perimetro di lavoro definito.</p>
+          </div>
+        </div>
+      </div>
+    </section>
 
-<!-- ══════════════════ CHATBOT ══════════════════ -->
-<div class="chat-widget">
-  <div class="chat-window" id="chatWindow">
-    <div class="chat-header">
-      <div class="chat-avatar">SL</div>
-      <div>
-        <p class="chat-hname" data-i18n="chat.name">Studio Lizzani</p>
-        <p class="chat-hstatus" data-i18n="chat.status">Online</p>
+    <section class="home-section home-section--ivory" id="competenze" aria-labelledby="practice-title">
+      <span id="aree" class="sr-only" aria-hidden="true">Aree di pratica</span>
+      <div class="shell">
+        <div class="section-head">
+          <p class="section-index">02 / Practice groups</p>
+          <div class="section-head__main">
+            <h2 id="practice-title">Competenze integrate, visione unitaria.</h2>
+            <p class="section-head__note">Sei aree focalizzate sulle esigenze di società innovative e progetti cross-border.</p>
+          </div>
+        </div>
+        <div class="practice-list">
+          <a class="practice" href="tecnologia-ai.html"><span class="practice__num">01</span><h3>Technology &amp; AI</h3><p>EU AI Act, contratti di sviluppo e licensing, governance dei sistemi, responsabilità e proprietà intellettuale.</p><span class="practice__arrow" aria-hidden="true">→</span></a>
+          <a class="practice" href="corporate-commercial.html"><span class="practice__num">02</span><h3>Corporate &amp; Commercial</h3><p>Assetti societari, accordi tra soci, contratti B2B, partnership industriali e supporto alle operazioni di crescita.</p><span class="practice__arrow" aria-hidden="true">→</span></a>
+          <a class="practice" href="cybersecurity-data.html"><span class="practice__num">03</span><h3>Cyber &amp; Data</h3><p>GDPR, NIS2, data governance, incident response e allocazione contrattuale del rischio digitale.</p><span class="practice__arrow" aria-hidden="true">→</span></a>
+          <a class="practice" href="spazio-deep-tech.html"><span class="practice__num">04</span><h3>Space &amp; Deep Tech</h3><p>Contratti e regolazione per attività spaziali, ricerca, tecnologie dual use e progetti scientifici avanzati.</p><span class="practice__arrow" aria-hidden="true">→</span></a>
+          <a class="practice" href="energia-infrastrutture.html"><span class="practice__num">05</span><h3>Energy &amp; Infrastructure</h3><p>Regolazione, contratti e profili amministrativi per energia, infrastrutture e transizione industriale.</p><span class="practice__arrow" aria-hidden="true">→</span></a>
+          <a class="practice" href="contenzioso-regolatorio.html"><span class="practice__num">06</span><h3>Disputes &amp; Regulatory</h3><p>Contenzioso civile, tributario e amministrativo, procedimenti regolatori e gestione preventiva delle controversie.</p><span class="practice__arrow" aria-hidden="true">→</span></a>
+        </div>
+        <div class="legacy-areas" aria-labelledby="legacy-title">
+          <div class="legacy-areas__head">
+            <h3 id="legacy-title">Aree di pratica</h3>
+            <p>Oltre ai sei practice group per imprese innovative, lo Studio assiste persone, famiglie, patrimoni, immobili, fisco, energia e tutela digitale. LexRisk e Smart Legal Platform restano strumenti distinti dall'assistenza professionale.</p>
+          </div>
+          <div class="legacy-groups">
+            <section class="legacy-group" aria-labelledby="legacy-persona"><h4 id="legacy-persona">Persona, famiglia e patrimonio</h4><ul>
+              <li><a href="pianificazione-successoria.html">Pianificazione patrimoniale e successoria</a></li><li><a href="diritto-successorio.html">Diritto successorio</a></li><li><a href="separazioni-patrimoniali.html">Separazioni patrimoniali</a></li><li><a href="cittadinanza-iure-sanguinis.html">Cittadinanza iure sanguinis</a></li>
+            </ul></section>
+            <section class="legacy-group" aria-labelledby="legacy-health"><h4 id="legacy-health">Responsabilità sanitaria</h4><ul>
+              <li><a href="responsabilita-medica.html">Responsabilità medica</a></li>
+            </ul></section>
+            <section class="legacy-group" aria-labelledby="legacy-digital"><h4 id="legacy-digital">Reputazione e frodi digitali</h4><ul>
+              <li><a href="reputazione-digitale.html">Reputazione digitale</a></li><li><a href="truffe-online.html">Truffe online e finanziarie</a></li>
+            </ul></section>
+            <section class="legacy-group" aria-labelledby="legacy-property"><h4 id="legacy-property">Immobili e proprietà</h4><ul>
+              <li><a href="edilizia-e-proprieta.html">Edilizia e proprietà</a></li><li><a href="immobiliare-pregio.html">Immobiliare di pregio</a></li>
+            </ul></section>
+            <section class="legacy-group" aria-labelledby="legacy-tax"><h4 id="legacy-tax">Contenzioso tributario e incentivi</h4><ul>
+              <li><a href="accertamenti-fiscali.html">Accertamenti fiscali</a></li><li><a href="contenzioso-rd.html">Contenzioso crediti R&amp;S</a></li><li><a href="fondo-nuove-competenze.html">Fondo Nuove Competenze</a></li>
+            </ul></section>
+            <section class="legacy-group" aria-labelledby="legacy-energy"><h4 id="legacy-energy">Energia e accise</h4><ul>
+              <li><a href="accise-gas-naturale.html">Energia e accise gas</a></li>
+            </ul></section>
+            <section class="legacy-group legacy-group--innovation" aria-labelledby="legacy-innovation"><h4 id="legacy-innovation">Legal innovation e prodotti</h4><ul>
+              <li><a href="lex-risk-intelligence.html">LexRisk</a></li><li><a href="smart-platform.html">Smart Legal Platform</a></li>
+            </ul></section>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="home-section" aria-label="Ambiti editoriali">
+      <div class="shell editorial-grid">
+        <figure class="editorial-figure reveal">
+          <img src="assets/images/innovation-research.webp" width="1536" height="1024" loading="lazy" decoding="async" alt="Ricercatore al lavoro in un laboratorio tecnologico">
+          <figcaption><span>A / Innovation</span><span>La tecnologia viene letta nel suo contesto operativo, prima di tradurla in obblighi, contratti e responsabilità.</span></figcaption>
+        </figure>
+        <figure class="editorial-figure reveal">
+          <img src="assets/images/space-energy-infrastructure.webp" width="1536" height="1024" loading="lazy" decoding="async" alt="Infrastruttura scientifica dedicata a spazio ed energia">
+          <figcaption><span>B / Regulated markets</span><span>Nei mercati regolati, la strategia legale deve considerare norme, autorità, tempi industriali e relazioni internazionali.</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="home-section home-section--navy" id="metodo" aria-labelledby="method-title">
+      <div class="shell method-grid">
+        <div>
+          <p class="section-index">03 / Metodo</p>
+          <h2 id="method-title">Un solo quadro per decisioni complesse.</h2>
+          <p class="method-grid__lead">Il lavoro è organizzato attorno al progetto dell'impresa, non alla singola etichetta giuridica.</p>
+        </div>
+        <div class="method-list">
+          <div class="method-item"><span class="method-item__num">01</span><div><h3>Comprendere il modello operativo</h3><p>Prodotto, filiera, dati, mercati e interlocutori vengono ricostruiti prima di definire il percorso legale.</p></div></div>
+          <div class="method-item"><span class="method-item__num">02</span><div><h3>Integrare le discipline</h3><p>Profili societari, contrattuali, tecnologici e regolatori confluiscono in un'unica analisi coordinata.</p></div></div>
+          <div class="method-item"><span class="method-item__num">03</span><div><h3>Tradurre il rischio in scelte</h3><p>Le opzioni sono esposte con priorità, dipendenze e conseguenze, per supportare decisioni informate.</p></div></div>
+          <div class="method-item"><span class="method-item__num">04</span><div><h3>Accompagnare l'esecuzione</h3><p>Contratti, policy, negoziazioni e interlocuzioni istituzionali sono seguiti fino all'attuazione.</p></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="home-section" id="studio" aria-labelledby="profile-title">
+      <span id="lexrisk" class="sr-only" aria-hidden="true">LexRisk</span>
+      <div class="shell profile-grid">
+        <div>
+          <p class="section-index">04 / Lo Studio</p>
+          <h2 id="profile-title">Rigore giuridico, interlocuzione diretta.</h2>
+        </div>
+        <div class="profile-copy">
+          <p>Lo Studio Legale Lizzani ha sede a Verona ed è guidato dall'Avv. Francesco Lizzani, iscritto all'Ordine degli Avvocati di Verona.</p>
+          <p>L'attività è rivolta a imprese e organizzazioni che operano in Italia e nell'Unione europea. Quando il progetto richiede competenze ulteriori, il lavoro viene coordinato con consulenti selezionati, mantenendo chiarezza su responsabilità e flussi decisionali.</p>
+          <div class="profile-facts">
+            <div class="profile-fact"><span>Sede</span><strong>Verona, Italia</strong></div>
+            <div class="profile-fact"><span>Operatività</span><strong>Italia · Unione europea</strong></div>
+            <div class="profile-fact"><span>Lingue</span><strong>Italiano · Inglese</strong></div>
+            <div class="profile-fact"><span>Ordine</span><strong>Avvocati di Verona</strong></div>
+          </div>
+          <p class="innovation-note"><strong>Legal innovation.</strong> Lo Studio esplora strumenti proprietari, tra cui LexRisk, per organizzare fonti e processi di analisi. La valutazione professionale e la responsabilità dell'avvocato restano centrali. <a href="lex-risk-intelligence.html">Approfondisci</a>.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="home-section home-section--ivory" id="insights" aria-labelledby="insights-title">
+      <span id="pubblicazioni" class="sr-only" aria-hidden="true">Pubblicazioni</span>
+      <div class="shell">
+        <div class="section-head">
+          <p class="section-index">05 / Insights</p>
+          <div class="section-head__main"><h2 id="insights-title">Analisi per mercati in evoluzione.</h2></div>
+        </div>
+        <div class="insight-grid">
+          <article class="insight"><p class="insight__meta">Data protection · IT</p><h3>Protezione dati: obblighi e sanzioni 2026</h3><p>GDPR, NIS2, DORA, AI Act e regole settoriali tradotti in responsabilità, controlli e una checklist operativa.</p><a href="protezione-dati-2026-obblighi-sanzioni-plicum.html">Leggi l'approfondimento →</a></article>
+          <article class="insight"><p class="insight__meta">AI governance · IT / EN</p><h3>EU AI Act e governance algoritmica</h3><p>Un'analisi del Regolamento (UE) 2024/1689, dagli obblighi di conformità alla spiegabilità dei modelli.</p><a href="ai-governance-legal-tech.html">Leggi in italiano →</a><a href="ai-governance-legal-tech-en.html" lang="en">Read in English →</a></article>
+          <article class="insight"><p class="insight__meta">Space law · IT / EN</p><h3>Diritto dello spazio nell'era commerciale</h3><p>Responsabilità internazionale, detriti orbitali, spettro radio e quadro italiano delle attività spaziali.</p><a href="space-law.html">Leggi in italiano →</a><a href="space-law-en.html" lang="en">Read in English →</a></article>
+          <article class="insight"><p class="insight__meta">Tutela digitale · IT</p><h3>Truffe crypto e falsi investimenti</h3><p>APP fraud, asset tracing, cooperazione internazionale e responsabilità bancaria nelle frodi finanziarie online.</p><a href="truffe-finanziarie-online-crypto-asset-recovery.html">Leggi l'approfondimento →</a></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="home-section home-section--line" id="contatti" aria-labelledby="contact-title">
+      <div class="shell contact-grid">
+        <div class="contact-copy">
+          <p class="section-index">06 / Contatti</p>
+          <h2 id="contact-title">Inquadriamo la questione.</h2>
+          <p>Descrivi brevemente il progetto, la decisione da prendere e le eventuali scadenze. L'invio non costituisce conferimento dell'incarico.</p>
+          <div class="contact-details">
+            <address>Via Milone 6 · 37139 Verona</address>
+            <a href="tel:+393476457593">+39 347 645 7593</a>
+            <a href="mailto:avvfrancescolizzani@studiolegalelizzani.com">avvfrancescolizzani@studiolegalelizzani.com</a>
+          </div>
+        </div>
+        <form class="form home-form" action="send-mail.php" method="post" data-contact-form>
+          <input type="hidden" name="source" value="home-it">
+          <div class="hp-field" aria-hidden="true"><label for="company-it">Azienda</label><input id="company-it" type="text" name="_hp" tabindex="-1" autocomplete="off"></div>
+          <div class="form__row">
+            <div class="field"><label class="field__label" for="name-it">Nome e cognome *</label><input class="field__input" id="name-it" name="name" type="text" required maxlength="120" autocomplete="name"></div>
+            <div class="field"><label class="field__label" for="email-it">Email *</label><input class="field__input" id="email-it" name="email" type="email" required maxlength="200" autocomplete="email"></div>
+          </div>
+          <div class="form__row">
+            <div class="field"><label class="field__label" for="phone-it">Telefono</label><input class="field__input" id="phone-it" name="phone" type="tel" maxlength="40" autocomplete="tel"></div>
+            <div class="field"><label class="field__label" for="area-it">Area *</label><select class="field__select" id="area-it" name="area" required><option value="">Seleziona</option><option value="technology-ai">Technology &amp; AI</option><option value="corporate-commercial">Corporate &amp; Commercial</option><option value="cyber-data">Cyber &amp; Data</option><option value="space-deep-tech">Space &amp; Deep Tech</option><option value="energy-infrastructure">Energy &amp; Infrastructure</option><option value="disputes-regulatory">Disputes &amp; Regulatory</option><option value="altro">Altro</option></select></div>
+          </div>
+          <div class="field"><label class="field__label" for="message-it">Messaggio *</label><textarea class="field__area" id="message-it" name="message" required maxlength="4000"></textarea></div>
+          <label class="check"><input type="checkbox" name="privacy" value="1" required><span class="check__text">Ho letto la <a href="privacy-policy.html">Privacy Policy</a> e acconsento al trattamento dei dati necessario a gestire la richiesta.</span></label>
+          <button class="btn btn--ink btn--block" type="submit">Invia la richiesta <svg class="icon-arrow" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+          <p class="form-status" role="status" aria-live="polite" data-form-status></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-foot reg-dark">
+    <div class="shell">
+      <div class="site-foot__top">
+        <div><img class="brand-full footer-logo" src="logo-lizzani-reversed.svg?v=20260824-1" width="1200" height="340" alt="Studio Legale Lizzani"><p class="footer-blurb">Assistenza legale per imprese innovative, tecnologie e mercati regolati.</p></div>
+        <div class="foot-group"><p class="mono-label foot-group__h">Studio</p><a href="#competenze">Competenze</a><a href="#metodo">Metodo</a><a href="#insights">Insights</a><a href="#contatti">Contatti</a></div>
+        <div class="foot-group"><p class="mono-label foot-group__h">Competenze</p><a href="tecnologia-ai.html">Tecnologia e AI</a><a href="corporate-commercial.html">Corporate</a><a href="cybersecurity-data.html">Cyber e dati</a><a href="spazio-deep-tech.html">Spazio e deep tech</a><a href="energia-infrastrutture.html">Energia</a><a href="contenzioso-regolatorio.html">Contenzioso</a></div>
+        <div class="foot-group"><p class="mono-label foot-group__h">Recapiti</p><a href="tel:+393476457593">+39 347 645 7593</a><a href="mailto:avvfrancescolizzani@studiolegalelizzani.com">Email</a><a href="https://www.linkedin.com/in/francesco-lizzani-73433a231" target="_blank" rel="noopener">LinkedIn</a><a href="index-en.html" lang="en">English</a></div>
+      </div>
+      <div class="site-foot__bottom">
+        <p class="site-foot__legal">© <span data-year>2026</span> Studio Legale Lizzani · P.IVA 03984840235 · C.F. LZZFNC79B17D086U<br>Avv. Francesco Lizzani, iscritto all'Ordine degli Avvocati di Verona. Informazione ai sensi degli artt. 17 e 35 CDF.</p>
+        <p class="site-foot__legal"><a href="privacy-policy.html">Privacy</a> · <a href="cookie-policy.html">Cookie</a> · <a href="note-legali.html">Note legali</a> · <a href="#" data-cookie-open>Preferenze cookie</a></p>
       </div>
     </div>
-    <div class="chat-messages" id="chatMessages"></div>
-    <div class="chat-quick-replies" id="quickReplies"></div>
-    <div class="chat-input-area">
-      <input type="text" class="chat-input" id="chatInput" placeholder="Scrivi un messaggio..." onkeypress="handleChatKey(event)">
-      <button class="chat-send" onclick="sendChatMessage()">
-        <i class="fas fa-paper-plane"></i>
-      </button>
+  </footer>
+
+  <button class="to-top" type="button" aria-label="Torna all'inizio"><svg aria-hidden="true"><use href="#i-up"/></svg></button>
+
+  <div class="cc" id="cookie-consent" hidden role="dialog" aria-labelledby="cc-title" aria-describedby="cc-body">
+    <div class="cc__panel">
+      <div class="cc__main">
+        <p class="mono-label" id="cc-title">Cookie e misurazione</p>
+        <p class="cc__text" id="cc-body">Sono sempre attivi soltanto gli strumenti tecnici necessari. Con il tuo consenso può essere attivato Meta Pixel per misurare le visite e le richieste di contatto. Prima del consenso non viene caricato. Consulta la <a href="cookie-policy.html">Cookie Policy</a>.</p>
+        <div class="cc__choices" id="cc-choices" hidden><label class="cc__choice"><input type="checkbox" checked disabled><span><strong>Necessari</strong> — funzionamento e memoria della scelta.</span></label><label class="cc__choice"><input type="checkbox" id="cc-marketing"><span><strong>Misurazione pubblicitaria</strong> — Meta Pixel (<span class="mono">_fbp</span>).</span></label></div>
+      </div>
+      <div class="cc__actions"><button class="btn btn--ink btn--sm" type="button" data-cc="all">Accetta</button><button class="btn btn--outline btn--sm" type="button" data-cc="none">Rifiuta</button><button class="btn btn--ghost btn--sm" type="button" data-cc="choose">Scegli</button><button class="btn btn--ink btn--sm" type="button" data-cc="save" hidden>Salva</button></div>
     </div>
   </div>
-  <button class="chat-toggle" id="chatToggle" onclick="toggleChat()" aria-label="Chat">
-    <i class="fas fa-comments chat-open"></i>
-    <i class="fas fa-times chat-close"></i>
-    <span class="chat-badge" id="chatBadge">1</span>
-  </button>
-</div>
-
-<!-- ══════════════════ SCRIPTS ══════════════════ -->
-<script>
-'use strict';
-
-/* ── PARTICLE SYSTEM ── */
-(function() {
-  const canvas = document.getElementById('particleCanvas');
-  const ctx = canvas.getContext('2d');
-  let W, H, particles = [], animId;
-  const COUNT = 80, MAX_DIST = 140;
-  const COLORS = ['rgba(0,212,255,', 'rgba(123,97,255,', 'rgba(0,191,165,'];
-
-  function resize() {
-    W = canvas.width  = window.innerWidth;
-    H = canvas.height = window.innerHeight;
-  }
-
-  function Particle() {
-    this.x  = Math.random() * W;
-    this.y  = Math.random() * H;
-    this.vx = (Math.random() - 0.5) * 0.4;
-    this.vy = (Math.random() - 0.5) * 0.4;
-    this.r  = Math.random() * 1.8 + 0.5;
-    this.c  = COLORS[Math.floor(Math.random() * COLORS.length)];
-    this.a  = Math.random() * 0.6 + 0.2;
-  }
-
-  function init() {
-    particles = [];
-    for (let i = 0; i < COUNT; i++) particles.push(new Particle());
-  }
-
-  function draw() {
-    ctx.clearRect(0, 0, W, H);
-    for (let i = 0; i < particles.length; i++) {
-      const p = particles[i];
-      p.x += p.vx; p.y += p.vy;
-      if (p.x < 0 || p.x > W) p.vx *= -1;
-      if (p.y < 0 || p.y > H) p.vy *= -1;
-
-      ctx.beginPath();
-      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-      ctx.fillStyle = p.c + p.a + ')';
-      ctx.fill();
-
-      for (let j = i + 1; j < particles.length; j++) {
-        const q = particles[j];
-        const dx = p.x - q.x, dy = p.y - q.y;
-        const dist = Math.sqrt(dx * dx + dy * dy);
-        if (dist < MAX_DIST) {
-          const alpha = (1 - dist / MAX_DIST) * 0.18;
-          ctx.beginPath();
-          ctx.moveTo(p.x, p.y);
-          ctx.lineTo(q.x, q.y);
-          ctx.strokeStyle = p.c + alpha + ')';
-          ctx.lineWidth = 0.6;
-          ctx.stroke();
-        }
-      }
-    }
-    animId = requestAnimationFrame(draw);
-  }
-
-  window.addEventListener('resize', () => { resize(); });
-  resize(); init(); draw();
-})();
-
-/* ── TRANSLATIONS ── */
-const T = {
-  it: {
-    'nav.firm_label': 'Studio Legale',
-    'nav.home_short': 'Home',
-    'nav.practice': 'Aree di Pratica',
-    'nav.practice_short': 'Aree',
-    'nav.about': 'Chi Siamo',
-    'nav.contact': 'Contatti',
-    'nav.publications': 'Articoli',
-    'hero.eyebrow': 'Studio Legale · Verona · Italia',
-    'hero.line1': 'Per te.',
-    'hero.line2': 'Per l\'innovazione.',
-    'hero.line3': 'Per il futuro.',
-    'hero.subtitle': 'Il primo studio legale in Italia che fonde competenze giuridiche con solide basi scientifiche in AI, fisica quantistica e nuove tecnologie — per proteggere le frontiere del domani.',
-    'hero.cta1': 'Richiedi una consulenza',
-    'hero.cta2': 'Le nostre aree',
-    'trust.bar1': 'Ordine Avvocati di Verona',
-    'trust.bar2': 'Competenze Scientifiche',
-    'trust.bar3': 'AI · Spazio · Energia',
-    'trust.bar4': 'Startup & Corporate',
-    'practice.eyebrow': 'Specializzazioni',
-    'practice.title': 'Le nostre aree di pratica',
-    'practice.subtitle': 'Assistiamo società e startup che operano nelle frontiere tecnologiche, con una consulenza che comprende davvero la scienza dietro ogni progetto.',
-    'pa.ai.title': 'Intelligenza Artificiale',
-    'pa.ai.desc': 'Compliance EU AI Act, governance algoritmica, responsabilità dei sistemi AI, contratti per sviluppo e deploy di modelli ML e Deep Learning.',
-    'pa.space.title': 'Diritto dello Spazio',
-    'pa.space.desc': 'Contratti satellitari, space debris, frequency allocation, space tourism, normativa internazionale sulla commercializzazione dello spazio.',
-    'pa.energy.title': 'Energia del Futuro',
-    'pa.energy.desc': 'Energie rinnovabili, fusione nucleare, regolamentazione energetica, contratti per infrastrutture e progetti di ricerca nel settore energetico.',
-    'pa.research.title': 'Ricerca Scientifica',
-    'pa.research.desc': 'Brevetti, proprietà intellettuale, contratti R&D, trasferimento tecnologico università-impresa, protezione delle invenzioni deep tech.',
-    'pa.tech.title': 'Nuove Tecnologie',
-    'pa.tech.desc': 'Quantum computing, blockchain, cybersecurity, data protection GDPR, contratti tecnologici, governance dei dati per imprese innovative.',
-    'about.eyebrow': 'Chi siamo',
-    'about.photo_label': 'Avv. Francesco Lizzani',
-    'about.role': 'Avvocato · Diritto & Innovazione Tecnologica',
-    'about.text1': 'Lo Studio Legale Lizzani si distingue per un approccio unico nel panorama legale italiano: la <strong>fusione tra competenze giuridiche e una solida formazione scientifica</strong>, coltivata nel tempo con studio e pratica.',
-    'about.text2': 'Questa combinazione ci permette di assistere <strong>società e startup d\'avanguardia</strong> non solo sul piano normativo, ma con una comprensione profonda della tecnologia al cuore di ogni progetto. Non traduciamo la scienza in diritto — la viviamo.',
-    'about.cta': 'Parla con noi',
-    'pub.eyebrow': 'Pubblicazioni',
-    'pub.title': 'Articoli & Approfondimenti',
-    'pub.subtitle': 'Riflessioni all\'intersezione tra diritto, scienza e tecnologia. Aggiornato settimanalmente.',
-    'pub.all': 'Leggi tutti gli articoli su LinkedIn →',
-    'pub.read_more': 'Leggi su LinkedIn',
-    'contact.eyebrow': 'Contatti',
-    'contact.title': 'Siamo qui per te',
-    'contact.subtitle': 'Hai un progetto innovativo e hai bisogno di assistenza legale specializzata? Contattaci per un primo colloquio.',
-    'contact.subtitle2': 'Risponderemo entro 24 ore.',
-    'contact.address_label': 'Studio',
-    'contact.phone_label': 'Telefono',
-    'contact.form_title': 'Invia un messaggio',
-    'form.name': 'Nome e Cognome',
-    'form.area': 'Area di interesse',
-    'form.area_default': 'Seleziona un\'area',
-    'form.message': 'Messaggio',
-    'form.submit': 'Invia richiesta',
-    'form.success': '✓ Messaggio inviato!',
-    'chat.name': 'Studio Lizzani',
-    'chat.status': 'Online',
-    'chat.placeholder': 'Scrivi un messaggio...',
-    'chat.welcome': 'Benvenuto nello Studio Legale Lizzani 👋\n\nSono qui per fornirti informazioni preliminari sulle nostre specializzazioni. Come posso aiutarti?',
-    'qr.studio': '📋 Lo Studio',
-    'qr.ai': '🤖 AI & Machine Learning',
-    'qr.space': '🚀 Diritto dello Spazio',
-    'qr.energy': '⚡ Energia',
-    'qr.research': '🔬 Ricerca & Brevetti',
-    'qr.contact': '📞 Contatti',
-  },
-  en: {
-    'nav.firm_label': 'Law Firm',
-    'nav.home_short': 'Home',
-    'nav.practice': 'Practice Areas',
-    'nav.practice_short': 'Areas',
-    'nav.about': 'About Us',
-    'nav.contact': 'Contact',
-    'nav.publications': 'Articles',
-    'hero.eyebrow': 'Law Firm · Verona, Italy',
-    'hero.line1': 'For you.',
-    'hero.line2': 'For innovation.',
-    'hero.line3': 'For the future.',
-    'hero.subtitle': 'The first Italian law firm merging legal expertise with deep scientific knowledge in AI, quantum physics, and emerging technologies — to protect tomorrow\'s frontiers.',
-    'hero.cta1': 'Request a consultation',
-    'hero.cta2': 'Our practice areas',
-    'trust.bar1': 'Verona Bar Association',
-    'trust.bar2': 'Scientific Expertise',
-    'trust.bar3': 'AI · Space · Energy',
-    'trust.bar4': 'Startups & Corporate',
-    'practice.eyebrow': 'Specializations',
-    'practice.title': 'Our Practice Areas',
-    'practice.subtitle': 'We assist companies and startups operating at the technological frontier, with advice that truly understands the science behind every project.',
-    'pa.ai.title': 'Artificial Intelligence',
-    'pa.ai.desc': 'EU AI Act compliance, algorithmic governance, AI system liability, contracts for development and deployment of ML and Deep Learning models.',
-    'pa.space.title': 'Space Law',
-    'pa.space.desc': 'Satellite contracts, space debris liability, frequency allocation, space tourism, international regulations on the commercialization of space.',
-    'pa.energy.title': 'Future Energy',
-    'pa.energy.desc': 'Renewable energy, nuclear fusion, energy regulation, infrastructure contracts and research projects in the energy sector.',
-    'pa.research.title': 'Scientific Research',
-    'pa.research.desc': 'Patents, intellectual property, R&D contracts, university-industry technology transfer, deep tech invention protection.',
-    'pa.tech.title': 'New Technologies',
-    'pa.tech.desc': 'Quantum computing, blockchain, cybersecurity, GDPR data protection, technology contracts, data governance for innovative companies.',
-    'about.eyebrow': 'About Us',
-    'about.photo_label': 'Avv. Francesco Lizzani',
-    'about.role': 'Attorney · Law & Technology Innovation',
-    'about.text1': 'Studio Legale Lizzani stands out for a unique approach in the Italian legal landscape: the <strong>fusion of legal expertise with a solid scientific background</strong>, cultivated through dedicated study and practice.',
-    'about.text2': 'This combination allows us to support <strong>cutting-edge companies and startups</strong> not just on the regulatory side, but with a deep understanding of the technology at the heart of every project. We don\'t translate science into law — we live it.',
-    'about.cta': 'Talk to us',
-    'pub.eyebrow': 'Publications',
-    'pub.title': 'Articles & Insights',
-    'pub.subtitle': 'Reflections at the intersection of law, science, and technology. Updated weekly.',
-    'pub.all': 'Read all articles on LinkedIn →',
-    'pub.read_more': 'Read on LinkedIn',
-    'contact.eyebrow': 'Contact',
-    'contact.title': 'We are here for you',
-    'contact.subtitle': 'Do you have an innovative project and need specialized legal assistance? Contact us for an initial consultation.',
-    'contact.subtitle2': 'We\'ll respond within 24 hours.',
-    'contact.address_label': 'Office',
-    'contact.phone_label': 'Phone',
-    'contact.form_title': 'Send a message',
-    'form.name': 'Full Name',
-    'form.area': 'Area of interest',
-    'form.area_default': 'Select an area',
-    'form.message': 'Message',
-    'form.submit': 'Send request',
-    'form.success': '✓ Message sent!',
-    'chat.name': 'Studio Lizzani',
-    'chat.status': 'Online',
-    'chat.placeholder': 'Type a message...',
-    'chat.welcome': 'Welcome to Studio Legale Lizzani 👋\n\nI\'m here to provide preliminary information about our specializations. How can I help you?',
-    'qr.studio': '📋 The Firm',
-    'qr.ai': '🤖 AI & Machine Learning',
-    'qr.space': '🚀 Space Law',
-    'qr.energy': '⚡ Energy',
-    'qr.research': '🔬 Research & Patents',
-    'qr.contact': '📞 Contact',
-  }
-};
-
-/* ── CHATBOT KNOWLEDGE BASE ── */
-const KB = {
-  it: {
-    studio: 'Lo Studio Legale Lizzani si distingue nel panorama italiano per la sua caratteristica unica: affiancare alla tradizionale expertise giuridica una <strong>profonda formazione scientifica</strong>. L\'avv. Francesco Lizzani ha sviluppato competenze in algebra lineare, fisica classica e quantistica, AI, machine learning e deep learning.\n\nQuesto consente allo studio di comprendere davvero le tecnologie dei clienti — non solo di tutelarle legalmente.',
-    ai: 'Nel campo dell\'<strong>Intelligenza Artificiale</strong>, lo studio offre:\n\n✦ Compliance EU AI Act e audit dei sistemi\n✦ Governance algoritmica e responsabilità AI\n✦ Contratti per sviluppo e licensing di modelli ML/DL\n✦ Data governance e protezione dei dati di training\n✦ IP sulle creazioni generate da AI\n✦ Consulenza per startup AI nel percorso regolatorio',
-    spazio: 'Il <strong>diritto dello spazio</strong> è una delle specializzazioni più innovative dello studio:\n\n✦ Contratti per operatori satellitari e launch providers\n✦ Frequenze radio e orbital slots (ITU)\n✦ Space debris liability e assicurazioni\n✦ Legislazione space tourism\n✦ Space resources e diritti di estrazione\n✦ Trattati internazionali e regolazione nazionale',
-    energia: 'Nel settore <strong>energetico</strong>, lo studio assiste:\n\n✦ Progetti di energia rinnovabile (solare, eolico, idroelettrico)\n✦ Ricerca sulla fusione nucleare (ITER e startup private)\n✦ Smart grid e infrastrutture energetiche\n✦ Power Purchase Agreement (PPA)\n✦ Regulatory compliance e autorizzazioni\n✦ Startup deep tech nel settore clean energy',
-    ricerca: 'Per la <strong>ricerca scientifica</strong> e il trasferimento tecnologico:\n\n✦ Brevettazione di invenzioni tecnologiche e scientifiche\n✦ Contratti R&D e collaborazioni università-impresa\n✦ Protezione del know-how scientifico e segreti industriali\n✦ Licensing di tecnologie e spin-off universitari\n✦ Finanziamenti europei (Horizon Europe)\n✦ IP per progetti di ricerca internazionali',
-    quantum: 'Il <strong>quantum computing</strong> è una frontiera che lo studio segue con particolare attenzione:\n\n✦ IP e brevetti nel settore quantum\n✦ Contratti per collaborazioni in quantum research\n✦ Post-quantum cryptography: impatti normativi\n✦ Startup quantum hardware e software',
-    tecnologia: 'Nel campo delle <strong>nuove tecnologie</strong>:\n\n✦ Blockchain e smart contracts\n✦ Cybersecurity e responsabilità degli operatori\n✦ GDPR e data protection avanzata\n✦ Contratti SaaS, cloud e piattaforme digitali\n✦ Quantum computing e crittografia post-quantum\n✦ IoT, connected devices e responsabilità del prodotto',
-    startup: 'Per le <strong>startup tecnologiche</strong>:\n\n✦ Strutturazione societaria (SRL, startup innovativa)\n✦ Contratti con investitori (term sheet, SAFE, convertibili)\n✦ Protezione IP del prodotto tecnologico\n✦ Compliance regolatoria settoriale (AI Act, GDPR)\n✦ Contratti commerciali e partnership strategiche\n✦ Internazionalizzazione e accesso a mercati esteri',
-    contatto: '📍 <strong>Studio:</strong> Via Milone n. 6, Verona\n📞 <strong>Tel:</strong> +39 347 645 7593\n✉️ <strong>Email:</strong> avvfrancescolizzani@studiolegalelizzani.com\n🔒 <strong>PEC:</strong> francescolizzani@ordineavvocativrpec.it\n💼 <strong>LinkedIn:</strong> Francesco Lizzani\n\nSiamo disponibili per un primo colloquio conoscitivo senza impegno.',
-    default: 'Grazie per la tua domanda. Lo Studio Legale Lizzani si specializza in:\n\n🤖 AI & Machine Learning\n🚀 Diritto dello Spazio\n⚡ Energia del Futuro\n🔬 Ricerca Scientifica\n💻 Nuove Tecnologie\n\nCon la caratteristica unica di combinare competenze legali e scientifiche. Come posso aiutarti?'
-  },
-  en: {
-    studio: 'Studio Legale Lizzani stands out in the Italian legal landscape for its unique characteristic: combining traditional legal expertise with <strong>deep scientific knowledge</strong>. Avv. Francesco Lizzani has developed competencies in linear algebra, classical and quantum physics, AI, machine learning, and deep learning.',
-    ai: 'In the field of <strong>Artificial Intelligence</strong>, the firm offers:\n\n✦ EU AI Act compliance and system audits\n✦ Algorithmic governance and AI liability\n✦ Contracts for ML/DL model development and licensing\n✦ Data governance and training data protection\n✦ IP for AI-generated creations\n✦ Advisory for AI startups on regulatory pathways',
-    space: 'Space law is one of the firm\'s most innovative specializations:\n\n✦ Contracts for satellite operators and launch providers\n✦ Radio frequencies and orbital slots (ITU)\n✦ Space debris liability and insurance\n✦ Space tourism legislation\n✦ Space resource rights and extraction\n✦ International treaties and national regulation',
-    energy: 'In the <strong>energy sector</strong>, the firm assists:\n\n✦ Renewable energy projects (solar, wind, hydro)\n✦ Nuclear fusion research (ITER and private startups)\n✦ Smart grids and energy infrastructure\n✦ Power Purchase Agreements (PPAs)\n✦ Regulatory compliance and permits\n✦ Clean energy deep tech startups',
-    research: 'For <strong>scientific research</strong> and technology transfer:\n\n✦ Patenting of technological and scientific inventions\n✦ R&D contracts and university-industry collaboration\n✦ Scientific know-how and trade secret protection\n✦ Technology licensing and university spin-offs\n✦ European funding (Horizon Europe)\n✦ IP protection for international research projects',
-    quantum: 'Quantum computing is a frontier we follow with particular attention:\n\n✦ IP and patents in the quantum sector\n✦ Contracts for quantum research collaborations\n✦ Post-quantum cryptography: regulatory impacts\n✦ Quantum hardware and software startups',
-    technology: 'In the field of <strong>new technologies</strong>:\n\n✦ Blockchain and smart contracts\n✦ Cybersecurity and operator liability\n✦ GDPR and advanced data protection\n✦ SaaS, cloud and digital platform contracts\n✦ Quantum computing and post-quantum cryptography\n✦ IoT, connected devices and product liability',
-    startup: 'For <strong>tech startups and scaleups</strong>:\n\n✦ Corporate structuring (innovative startup status in Italy)\n✦ Investor contracts (term sheets, SAFEs, convertibles)\n✦ Tech product IP protection\n✦ Sector regulatory compliance (AI Act, GDPR)\n✦ Commercial contracts and strategic partnerships\n✦ Internationalization and market access',
-    contact: '📍 <strong>Office:</strong> Via Milone 6, Verona, Italy\n📞 <strong>Tel:</strong> +39 347 645 7593\n✉️ <strong>Email:</strong> avvfrancescolizzani@studiolegalelizzani.com\n🔒 <strong>PEC:</strong> francescolizzani@ordineavvocativrpec.it\n💼 <strong>LinkedIn:</strong> Francesco Lizzani',
-    default: 'Thank you for your question. Studio Legale Lizzani specializes in:\n\n🤖 AI & Machine Learning\n🚀 Space Law\n⚡ Future Energy\n🔬 Scientific Research\n💻 New Technologies\n\nHow can I assist you?'
-  }
-};
-
-const KW = {
-  it: [
-    { keys: ['chi sei','chi siete','studio legale','di cosa','cosa fate','presentati','presentazione'], r: 'studio' },
-    { keys: ['ai','intelligenza artificiale','machine learning','deep learning','modello','algoritm','llm','gpt','neural','rete neurale','eu ai act','compliance ai'], r: 'ai' },
-    { keys: ['spazio','satellite','satelliti','launch','razzo','debris','orbital','frequenz','space tourism'], r: 'spazio' },
-    { keys: ['energia','rinnovab','solare','eolico','fusione nucleare','nucleare','ppa','smart grid','clean energy','idroelettric'], r: 'energia' },
-    { keys: ['ricerca','brevett','ip','proprietà intellettuale','r&d','università','spin-off','horizon','know-how'], r: 'ricerca' },
-    { keys: ['quantum','qubit','meccanica quantistica','post-quantum','crittografia'], r: 'quantum' },
-    { keys: ['blockchain','cybersecurity','gdpr','dati','saas','cloud','iot','nuove tecnologie'], r: 'tecnologia' },
-    { keys: ['startup','scaleup','investitor','term sheet','safe','convertibile','societar'], r: 'startup' },
-    { keys: ['contatto','contattare','dove siete','indirizzo','telefono','email','pec','linkedin'], r: 'contatto' },
-  ],
-  en: [
-    { keys: ['who are you','about the firm','what do you do','introduce','law firm'], r: 'studio' },
-    { keys: ['ai','artificial intelligence','machine learning','deep learning','model','algorithm','llm','neural','eu ai act'], r: 'ai' },
-    { keys: ['space','satellite','launch','debris','orbital','frequency','space tourism'], r: 'space' },
-    { keys: ['energy','renewable','solar','wind','nuclear fusion','fusion','ppa','smart grid'], r: 'energy' },
-    { keys: ['research','patent','ip','intellectual property','r&d','university','spin-off','horizon'], r: 'research' },
-    { keys: ['quantum','qubit','quantum mechanics','post-quantum','cryptography'], r: 'quantum' },
-    { keys: ['blockchain','cybersecurity','gdpr','data','saas','cloud','iot'], r: 'technology' },
-    { keys: ['startup','scaleup','investor','term sheet','safe','convertible'], r: 'startup' },
-    { keys: ['contact','where','address','phone','email','pec','linkedin','reach'], r: 'contact' },
-  ]
-};
-
-/* ── STATE ── */
-let lang = 'it';
-let chatReady = false;
-let chatIsOpen = false;
-
-/* ── LANGUAGE ── */
-function setLang(l) {
-  lang = l;
-  document.documentElement.lang = l;
-
-  document.querySelectorAll('[data-i18n]').forEach(el => {
-    const v = T[l][el.dataset.i18n];
-    if (v !== undefined) el.innerHTML = v;
-  });
-
-  document.querySelectorAll('[data-ph-it]').forEach(el => {
-    el.placeholder = el.getAttribute('data-ph-' + l) || '';
-  });
-
-  document.getElementById('btnIT').classList.toggle('active', l === 'it');
-  document.getElementById('btnEN').classList.toggle('active', l === 'en');
-  document.getElementById('footerCopy').textContent =
-    '© ' + new Date().getFullYear() + ' Studio Legale Lizzani · Verona';
-
-  if (ARTICLES.length > 0) renderArticles();
-
-  if (chatReady) {
-    document.getElementById('chatInput').placeholder = T[l]['chat.placeholder'];
-    renderQuickReplies();
-  }
-}
-
-/* ── MOBILE NAV ── */
-function toggleMobileNav() {
-  document.getElementById('navRight').classList.toggle('mobile-open');
-}
-
-document.querySelectorAll('.nav-links a').forEach(a =>
-  a.addEventListener('click', () =>
-    document.getElementById('navRight').classList.remove('mobile-open'))
-);
-
-/* ── NAV SCROLL ── */
-window.addEventListener('scroll', () => {
-  document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 50);
-});
-
-/* ── SCROLL ANIMATIONS ── */
-const scrollObs = new IntersectionObserver((entries) => {
-  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
-}, { threshold: 0.1, rootMargin: '0px 0px -30px 0px' });
-
-document.querySelectorAll('.fade-up, .fade-left, .fade-right').forEach(el => scrollObs.observe(el));
-
-/* ── FORM ── */
-function handleFormSubmit(e) {
-  e.preventDefault();
-  const btn = document.getElementById('submitBtn');
-  btn.textContent = T[lang]['form.success'];
-  btn.style.background = 'rgba(0,191,165,0.2)';
-  btn.style.color = '#00BFA5';
-  btn.style.borderColor = '#00BFA5';
-  setTimeout(() => {
-    btn.textContent = T[lang]['form.submit'];
-    btn.style.background = '';
-    btn.style.color = '';
-    btn.style.borderColor = '';
-    e.target.reset();
-  }, 3500);
-}
-
-/* ── CHAT ── */
-function toggleChat() {
-  chatIsOpen = !chatIsOpen;
-  document.getElementById('chatWindow').classList.toggle('open', chatIsOpen);
-  document.getElementById('chatToggle').classList.toggle('open', chatIsOpen);
-  document.getElementById('chatBadge').classList.add('hidden');
-
-  if (!chatReady) {
-    chatReady = true;
-    setTimeout(() => {
-      addBotMsg(T[lang]['chat.welcome']);
-      setTimeout(renderQuickReplies, 600);
-    }, 300);
-  }
-}
-
-function renderQuickReplies() {
-  const c = document.getElementById('quickReplies');
-  c.innerHTML = '';
-  const keys = ['qr.studio','qr.ai','qr.space','qr.energy','qr.research','qr.contact'];
-  const qrMap = {
-    'qr.studio': 'studio',
-    'qr.ai': 'ai',
-    'qr.space': lang === 'it' ? 'spazio' : 'space',
-    'qr.energy': lang === 'it' ? 'energia' : 'energy',
-    'qr.research': lang === 'it' ? 'ricerca' : 'research',
-    'qr.contact': lang === 'it' ? 'contatto' : 'contact'
-  };
-  keys.forEach(k => {
-    const b = document.createElement('button');
-    b.className = 'quick-reply-btn';
-    b.textContent = T[lang][k];
-    b.onclick = () => { addUserMsg(T[lang][k]); c.innerHTML = ''; respond(KB[lang][qrMap[k]]); };
-    c.appendChild(b);
-  });
-}
-
-function sendChatMessage() {
-  const inp = document.getElementById('chatInput');
-  const txt = inp.value.trim();
-  if (!txt) return;
-  inp.value = '';
-  addUserMsg(txt);
-  document.getElementById('quickReplies').innerHTML = '';
-  respond(getResponse(txt));
-}
-
-function handleChatKey(e) { if (e.key === 'Enter') sendChatMessage(); }
-
-function getResponse(txt) {
-  const lo = txt.toLowerCase();
-  for (const rule of KW[lang]) {
-    if (rule.keys.some(k => lo.includes(k))) return KB[lang][rule.r];
-  }
-  return KB[lang].default;
-}
-
-function addUserMsg(txt) {
-  const el = document.createElement('div');
-  el.className = 'chat-message user';
-  el.textContent = txt;
-  document.getElementById('chatMessages').appendChild(el);
-  scrollChat();
-}
-
-function addBotMsg(txt) {
-  const el = document.createElement('div');
-  el.className = 'chat-message bot';
-  el.innerHTML = txt.replace(/\n/g, '<br>');
-  document.getElementById('chatMessages').appendChild(el);
-  scrollChat();
-}
-
-function respond(text) {
-  const msgs = document.getElementById('chatMessages');
-  const t = document.createElement('div');
-  t.className = 'typing-indicator';
-  t.innerHTML = '<span></span><span></span><span></span>';
-  msgs.appendChild(t);
-  scrollChat();
-  setTimeout(() => {
-    t.remove();
-    addBotMsg(text);
-  }, 900 + Math.random() * 600);
-}
-
-function scrollChat() {
-  const m = document.getElementById('chatMessages');
-  m.scrollTop = m.scrollHeight;
-}
-
-/* ── ARTICLES ── */
-let ARTICLES = [];
-
-async function loadArticles() {
-  try {
-    const res = await fetch('https://script.google.com/macros/s/AKfycbw0pu1bV5M6ChQLr3qWlPmmE5wvi3ERaysrZeoSfVuW4rHm8Ug7emArekRrkKOPG1m8_Q/exec?t=' + Date.now());
-    ARTICLES = await res.json();
-  } catch(e) {
-    ARTICLES = [];
-  }
-  renderArticles();
-}
-
-function renderArticles() {
-  const grid = document.getElementById('articlesGrid');
-  if (!grid) return;
-  grid.innerHTML = ARTICLES.map(a => {
-    const title = lang === 'it' ? a.title_it : a.title_en;
-    const imgHtml = a.image
-      ? `<img src="${a.image}" alt="${title}" loading="lazy" onerror="this.parentElement.innerHTML='<div class=\\'article-img-placeholder\\'><i class=\\'fas fa-satellite-dish\\'></i></div><div class=\\'article-img-bar\\'></div>'">`
-      : `<div class="article-img-placeholder"><i class="fas fa-satellite-dish"></i></div>`;
-    return `
-    <a class="article-card fade-up" href="${a.url}" target="_blank" rel="noopener">
-      <div class="article-image">
-        ${imgHtml}
-        <div class="article-img-bar"></div>
-      </div>
-      <div class="article-body">
-        <div class="article-meta">
-          <span class="article-tag">${lang === 'it' ? a.tag_it : a.tag_en}</span>
-          <span class="article-date">${lang === 'it' ? a.date : a.date_en}</span>
-        </div>
-        <p class="article-title">${title}</p>
-        <p class="article-excerpt">${lang === 'it' ? a.excerpt_it : a.excerpt_en}</p>
-        <span class="article-link">${T[lang]['pub.read_more']} <i class="fas fa-arrow-right"></i></span>
-      </div>
-    </a>`;
-  }).join('');
-  grid.querySelectorAll('.fade-up').forEach(el => scrollObs.observe(el));
-}
-
-/* ── INIT ── */
-document.addEventListener('DOMContentLoaded', () => {
-  setLang('it');
-  loadArticles();
-});
-</script>
+  <script src="assets/site.js?v=20260824-3" defer></script>
 </body>
 </html>

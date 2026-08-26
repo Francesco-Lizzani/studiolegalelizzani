@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Protezione dati 2026: obblighi e sanzioni | Lizzani</title>
+<meta name="description" content="Guida aggiornata al 25 agosto 2026 su GDPR, NIS2, DORA, Data Act, AI Act, settori coinvolti, sanzioni e un'analisi critica di Plicum.">
+<meta name="author" content="Avv. Francesco Lizzani">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+<meta name="theme-color" content="#F7F6F3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#12161A" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://studiolegalelizzani.com/protezione-dati-2026-obblighi-sanzioni-plicum.html">
+<link rel="alternate" hreflang="it" href="https://studiolegalelizzani.com/protezione-dati-2026-obblighi-sanzioni-plicum.html">
+<link rel="alternate" hreflang="x-default" href="https://studiolegalelizzani.com/protezione-dati-2026-obblighi-sanzioni-plicum.html">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://studiolegalelizzani.com/protezione-dati-2026-obblighi-sanzioni-plicum.html">
+<meta property="og:site_name" content="Studio Legale Lizzani">
+<meta property="og:title" content="Protezione dei dati nel 2026: obblighi, sanzioni e nuovi standard operativi">
+<meta property="og:description" content="Una mappa operativa di GDPR, regole settoriali, sanzioni e scelte tecnologiche privacy-first.">
+<meta property="og:locale" content="it_IT">
+<meta property="og:image" content="https://studiolegalelizzani.com/assets/images/data-protection-governance-2026.webp">
+<meta property="og:image:width" content="1536">
+<meta property="og:image:height" content="864">
+<meta property="og:image:alt" content="Laptop e fascicolo per la governance della protezione dei dati">
+<meta property="article:published_time" content="2026-08-25">
+<meta property="article:modified_time" content="2026-08-25">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Protezione dati 2026: obblighi e sanzioni">
+<meta name="twitter:description" content="GDPR, NIS2, DORA, Data Act, AI Act e standard operativi per organizzazioni e professionisti.">
+<meta name="twitter:image" content="https://studiolegalelizzani.com/assets/images/data-protection-governance-2026.webp">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..500&family=Instrument+Sans:ital,wght@0,400..700;1,400..600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/tokens.css?v=20260824-3">
+<link rel="stylesheet" href="assets/base.css?v=20260825-1">
+<link rel="stylesheet" href="assets/components.css?v=20260824-6">
+<style>
+  .art { padding-top:calc(var(--nav-h) + var(--sp-12)); padding-bottom:var(--sp-10); }
+  .art__title { max-width:28ch; hyphens:none; -webkit-hyphens:none; overflow-wrap:normal; word-break:normal; }
+  .art__sub { margin-top:var(--sp-6); max-width:64ch; font-family:var(--font-display); font-size:var(--t-lg); font-style:italic; line-height:var(--lh-relaxed); color:var(--ink-600); }
+  .art__meta { display:flex; flex-wrap:wrap; gap:var(--sp-3) var(--sp-6); margin-top:var(--sp-8); padding-top:var(--sp-4); border-top:var(--bw) solid var(--rule); font-family:var(--font-mono); font-size:var(--t-2xs); letter-spacing:var(--tr-mono); text-transform:uppercase; color:var(--ink-600); }
+  .article-hero { margin-top:var(--sp-10); }
+  .article-hero img { display:block; width:100%; height:auto; aspect-ratio:16/9; object-fit:cover; }
+  .article-hero figcaption { margin-top:var(--sp-3); font-family:var(--font-mono); font-size:var(--t-2xs); color:var(--ink-600); }
+  .toc { display:grid; gap:var(--sp-1); font-size:var(--t-sm); line-height:var(--lh-snug); }
+  .toc a { display:block; padding:var(--sp-1) 0; color:var(--ink-700); }
+  .toc a:hover { color:var(--accent-text); }
+  .art-body { max-width:var(--measure); }
+  .art-body > * + * { margin-top:var(--sp-6); }
+  .art-body h2 { margin-top:var(--sp-16); padding-top:var(--sp-5); border-top:var(--bw-2) solid var(--rule-strong); scroll-margin-top:calc(var(--nav-h) + var(--sp-6)); }
+  .art-body h3 { margin-top:var(--sp-10); scroll-margin-top:calc(var(--nav-h) + var(--sp-6)); }
+  .art-body h2,.art-body h3 { hyphens:none; -webkit-hyphens:none; overflow-wrap:normal; word-break:normal; }
+  .art-body p { font-size:var(--t-lg); line-height:var(--lh-prose); color:var(--fg-body); text-wrap:pretty; }
+  .art-body a { color:var(--accent-text); text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:.18em; text-decoration-color:var(--accent-line); }
+  .art-body ul,.art-body ol { padding-left:var(--sp-6); display:grid; gap:var(--sp-3); }
+  .art-body li { font-size:var(--t-md); line-height:var(--lh-relaxed); color:var(--fg-body); }
+  .art-body ul li { list-style:disc; }
+  .art-body ol { list-style:decimal; }
+  .legal-cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr)); gap:var(--sp-5); }
+  .legal-card { padding:var(--sp-6); background:var(--paper-inset); border-top:var(--bw-2) solid var(--rule-strong); }
+  .legal-card > * + * { margin-top:var(--sp-3); }
+  .legal-card p,.legal-card li { font-size:var(--t-md); }
+  .source-list li { padding-bottom:var(--sp-3); border-bottom:var(--bw) solid var(--rule); }
+  .plicum-box { padding:var(--sp-8); background:var(--paper-inset); border-left:var(--bw-2) solid var(--accent); }
+  .plicum-box > * + * { margin-top:var(--sp-5); }
+  .closing { background:var(--paper-inset); }
+  @media (max-width:900px) { .art__title,.art-body h2,.art-body h3 { hyphens:none; -webkit-hyphens:none; overflow-wrap:normal; word-break:normal; } .toc { max-height:20rem; overflow:auto; } }
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://studiolegalelizzani.com/"},{"@type":"ListItem","position":2,"name":"Pubblicazioni","item":"https://studiolegalelizzani.com/#pubblicazioni"},{"@type":"ListItem","position":3,"name":"Protezione dei dati nel 2026","item":"https://studiolegalelizzani.com/protezione-dati-2026-obblighi-sanzioni-plicum.html"}]}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Article","headline":"Protezione dei dati nel 2026: obblighi, sanzioni e nuovi standard operativi","description":"Guida aggiornata al 25 agosto 2026 su GDPR, NIS2, DORA, Data Act, AI Act, settori coinvolti, sanzioni e un'analisi critica di Plicum.","inLanguage":"it","author":{"@type":"Person","@id":"https://studiolegalelizzani.com/#avvocato","name":"Francesco Lizzani","jobTitle":"Avvocato"},"publisher":{"@type":"LegalService","@id":"https://studiolegalelizzani.com/#studio","name":"Studio Legale Lizzani","url":"https://studiolegalelizzani.com/"},"image":{"@type":"ImageObject","url":"https://studiolegalelizzani.com/assets/images/data-protection-governance-2026.webp","width":1536,"height":864},"datePublished":"2026-08-25","dateModified":"2026-08-25","mainEntityOfPage":"https://studiolegalelizzani.com/protezione-dati-2026-obblighi-sanzioni-plicum.html","isAccessibleForFree":true,"about":["protezione dei dati","GDPR","Codice Privacy","NIS2","DORA","Data Act","AI Act","whistleblowing","sanità digitale","Plicum"]}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Vai al contenuto principale</a>
+<svg width="0" height="0" style="position:absolute;overflow:hidden" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><defs>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M3 12h17M13.5 5.5 20 12l-6.5 6.5" stroke="currentColor" stroke-width="1.5" fill="none"/></symbol>
+<symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="M12 20V4M5 11l7-7 7 7" stroke="currentColor" stroke-width="1.5" fill="none"/></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="1.5" fill="none"/></symbol>
+<symbol id="i-close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19" stroke="currentColor" stroke-width="1.5" fill="none"/></symbol>
+<symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3.2 21.8 20.5H2.2z" stroke="currentColor" stroke-width="1.5" fill="none"/><path d="M12 10v4.6" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="17.6" r=".95" fill="currentColor"/></symbol>
+</defs></svg>
+<header class="site-nav"><div class="shell site-nav__in">
+  <a class="brand" href="/" aria-label="Studio Legale Lizzani — home"><img class="brand-logo" src="logo-lizzani.svg?v=20260824-1" width="1200" height="340" alt="Studio Legale Lizzani · Law Firm" decoding="async"></a>
+  <nav class="site-nav__links" aria-label="Navigazione principale"><a class="nav-link" href="/#studio">Lo Studio</a><a class="nav-link" href="/#competenze">Aree di pratica</a><a class="nav-link" href="/#pubblicazioni">Pubblicazioni</a><a class="nav-link" href="cybersecurity-data.html">Cyber &amp; Data</a></nav>
+  <div class="site-nav__side"><a class="btn btn--ink btn--sm" href="#contatto">Richiedi consulenza</a><button class="nav-toggle" type="button" data-drawer-toggle aria-expanded="false" aria-controls="site-drawer" aria-label="Apri il menu"><svg class="ico-menu" aria-hidden="true"><use href="#i-menu"></use></svg><svg class="ico-close" aria-hidden="true" hidden><use href="#i-close"></use></svg></button></div>
+</div></header>
+<div class="site-drawer" id="site-drawer"><div class="shell"><div class="drawer-group"><a href="#premessa"><span>Premessa</span><span>→</span></a><a href="#nucleo"><span>GDPR e Codice Privacy</span><span>→</span></a><a href="#settori"><span>Obblighi per settore</span><span>→</span></a><a href="#connesse"><span>Normative connesse</span><span>→</span></a><a href="#sanzioni"><span>Sanzioni</span><span>→</span></a><a href="#plicum"><span>Analisi Plicum</span><span>→</span></a><a href="#fonti"><span>Fonti</span><span>→</span></a></div></div></div>
+<main id="main">
+<section class="band art blueprint-field"><div class="shell">
+  <nav class="crumbs" aria-label="Percorso"><a href="/">Home</a><span class="crumbs__sep" aria-hidden="true">/</span><a href="/#pubblicazioni">Pubblicazioni</a><span class="crumbs__sep" aria-hidden="true">/</span><span aria-current="page">Protezione dei dati 2026</span></nav>
+  <p class="eyebrow" style="margin-top:var(--sp-10)">Data protection · Pubblicazione</p>
+  <h1 class="d2 art__title" style="margin-top:var(--sp-5)">Protezione dei dati nel 2026: obblighi, sanzioni e nuovi standard operativi</h1>
+  <p class="art__sub">Dalla base giuridica alla risposta agli incidenti: una mappa ragionata degli obblighi applicabili oggi, delle discipline settoriali e delle scelte tecnologiche che rendono verificabile l'accountability.</p>
+  <div class="art__meta"><span>Avv. Francesco Lizzani</span><span>Pubblicato e aggiornato: 25 agosto 2026</span><span>Tempo di lettura: 18 minuti</span></div>
+  <figure class="article-hero"><img src="assets/images/data-protection-governance-2026.webp" width="1536" height="864" alt="Laptop e fascicolo utilizzati per organizzare la governance dei dati" loading="eager" fetchpriority="high" decoding="async"><figcaption>Protezione dei dati come sistema di decisioni, controlli e responsabilità documentate.</figcaption></figure>
+</div></section>
+<section class="band" style="padding-top:0"><div class="shell"><div class="rails">
+<aside class="rails__rail"><span class="rail-num">Indice</span><nav class="toc" aria-label="Indice dell'articolo"><a href="#premessa">1. Premessa</a><a href="#nucleo">2. GDPR e Codice Privacy</a><a href="#settori">3. Chi deve fare cosa</a><a href="#connesse">4. Normative connesse</a><a href="#sanzioni">5. Sanzioni</a><a href="#checklist">6. Checklist 2026</a><a href="#plicum">7. Analisi Plicum</a><a href="#fonti">8. Fonti ufficiali</a></nav></aside>
+<div class="rails__main"><article class="art-body">
+  <h2 class="d3" id="premessa">Accountability, non mera modulistica</h2>
+  <p>La protezione dei dati non coincide con informative, consensi e registri conservati in un fascicolo. Il principio di <strong>accountability</strong> richiede che il titolare scelga misure adeguate al rischio, le attui e sappia dimostrarne l'efficacia. La documentazione è necessaria, ma deve descrivere processi reali: chi accede ai dati, perché, per quanto tempo, attraverso quali fornitori e con quale risposta in caso di errore o attacco.</p>
+  <p>La mappa delle fonti parte dal GDPR e dal Codice Privacy italiano. Può poi estendersi, secondo attività e qualificazione del soggetto, a NIS2, DORA, Data Act, AI Act, whistleblowing, CAD, regole sanitarie ed EHDS. <strong>Non tutte queste norme si applicano a tutti</strong>: sovrapporle senza un'analisi di perimetro produce costi e una falsa sensazione di conformità.</p>
+
+  <h2 class="d3" id="nucleo">Il nucleo: GDPR e Codice Privacy</h2>
+  <p>Ogni trattamento deve rispettare liceità, correttezza, trasparenza, limitazione della finalità, minimizzazione, esattezza, limitazione della conservazione, integrità e riservatezza. La base dell'art. 6 GDPR va individuata per ciascuna finalità; per categorie particolari di dati occorre anche una condizione dell'art. 9. Il consenso non è una base universale e, quando esiste uno squilibrio o un obbligo legale, può essere inappropriato.</p>
+  <div class="legal-cards">
+    <section class="legal-card"><h3 class="h-sub">Trasparenza e inventario</h3><p>Informative degli artt. 13-14 coerenti con i flussi effettivi; inventario di sistemi, destinatari e conservazione; procedure per diritti e cancellazione.</p></section>
+    <section class="legal-card"><h3 class="h-sub">Registro art. 30</h3><p>L'eccezione per organizzazioni con meno di 250 addetti è stretta: non opera se il trattamento non è occasionale, può presentare rischio o riguarda dati degli artt. 9 o 10. Nella pratica il registro resta spesso necessario.</p></section>
+    <section class="legal-card"><h3 class="h-sub">Fornitori e sicurezza</h3><p>Il responsabile va scelto e regolato ai sensi dell'art. 28. Le misure dell'art. 32 devono essere proporzionate: controllo accessi, MFA, cifratura ove pertinente, log, backup, patching e test.</p></section>
+    <section class="legal-card"><h3 class="h-sub">Rischio e governance</h3><p>Privacy by design e by default dall'art. 25; DPIA per trattamenti probabilmente ad alto rischio; DPO nei casi dell'art. 37, con indipendenza, risorse e accesso alla direzione.</p></section>
+  </div>
+  <p>Una violazione dei dati personali va valutata e documentata. Se presenta rischio per le persone, il titolare notifica il Garante senza ingiustificato ritardo e, ove possibile, entro <strong>72 ore</strong>; se il rischio è elevato può essere necessaria anche la comunicazione agli interessati. Per trasferimenti fuori dallo SEE occorre verificare decisione di adeguatezza o garanzie dell'art. 46, svolgere le valutazioni necessarie e controllare la catena dei subfornitori.</p>
+  <p>Cookie e tecnologie equivalenti restano disciplinati dall'art. 122 del Codice Privacy e dalla direttiva ePrivacy: quelli non tecnici richiedono normalmente consenso preventivo, scelta granulare e possibilità di revoca. Un banner non corregge tracciamenti già attivati prima della scelta.</p>
+
+  <h2 class="d3" id="settori">Chi deve fare cosa</h2>
+  <h3 class="d4">Professionisti e imprese</h3>
+  <p>Devono distinguere dati di clienti, dipendenti, contatti e utenti; definire basi e tempi; governare collaboratori, cloud, software e marketing; verificare trasferimenti e sicurezza. Dimensioni ridotte non eliminano gli obblighi quando i trattamenti sono continuativi, sensibili o rischiosi. L'uso di AI generativa aggiunge la necessità di controllare input, addestramento, conservazione, riuso e localizzazione dei provider.</p>
+  <h3 class="d4">Pubbliche amministrazioni</h3>
+  <p>Le PA designano il DPO e devono coordinare GDPR, Codice dell'amministrazione digitale, indicazioni AgID e requisiti ACN. Trasparenza amministrativa non significa pubblicazione indiscriminata: base normativa, pertinenza, minimizzazione, indicizzazione e durata online vanno valutate. La NIS2 si aggiunge soltanto per le amministrazioni incluse nel perimetro nazionale.</p>
+  <h3 class="d4">Strutture sanitarie</h3>
+  <p>I dati sanitari sono categorie particolari ex art. 9. Cura, obblighi sanitari e interesse pubblico possono fornire condizioni diverse dal consenso, ma non eliminano trasparenza e sicurezza. Registro, DPO nei casi previsti, DPIA, profilazione degli accessi, autenticazione, segregazione dei ruoli, log e controlli periodici sono centrali; il Fascicolo sanitario elettronico segue inoltre la disciplina nazionale dedicata.</p>
+  <p>L'EHDS è entrato in vigore, ma la sua applicazione generale inizia il <strong>26 marzo 2027</strong>, con ulteriori fasi successive: non va presentato come obbligo pienamente operativo oggi.</p>
+  <h3 class="d4">Enti religiosi</h3>
+  <p>L'art. 9, par. 2, lett. d), consente a fondazioni, associazioni o organismi senza scopo di lucro con finalità religiose di trattare, con adeguate garanzie e nei limiti interni previsti, dati di membri, ex membri e contatti regolari. Non è un'esenzione generale. L'art. 91 preserva regole confessionali complete già esistenti, purché rese conformi al GDPR e soggette a un'autorità di controllo indipendente. Attività sanitarie, scolastiche, assistenziali o commerciali ricadono nei regimi ordinari pertinenti.</p>
+  <h3 class="d4">Finanza e assicurazioni</h3>
+  <p>Per le entità finanziarie incluse, DORA è applicabile dal 17 gennaio 2025 e impone governance del rischio ICT, gestione e reporting degli incidenti, test di resilienza e presidio dei fornitori ICT. Il GDPR continua a operare sui dati personali: resilienza operativa e protezione dati sono coordinate, non alternative.</p>
+
+  <h2 class="d3" id="connesse">Normative connesse applicabili oggi</h2>
+  <h3 class="d4">NIS2 e decreto legislativo 138/2024</h3>
+  <p>La NIS2 non è universale: settore, dimensione, tipologia e inserimento nell'elenco ACN determinano la qualifica di soggetto essenziale o importante. Il decreto richiede governance degli organi, misure di gestione del rischio cyber, sicurezza della supply chain e flussi di incidente. Per un incidente significativo il percorso comprende pre-notifica entro <strong>24 ore</strong>, notifica entro <strong>72 ore</strong> e relazione finale; non sostituisce la distinta analisi del data breach GDPR. Le organizzazioni interessate devono presidiare anche gli adempimenti ACN e le scadenze operative 2026 comunicate nel portale NIS.</p>
+  <h3 class="d4">DORA, Data Act e whistleblowing</h3>
+  <p><strong>DORA</strong> si applica dal 17 gennaio 2025 alle entità finanziarie indicate dal regolamento. Il <strong>Data Act</strong> si applica dal 12 settembre 2025 e regola accesso e uso dei dati dei prodotti connessi, clausole contrattuali e switching cloud; al 25 agosto 2026 non risultava ancora una disciplina sanzionatoria italiana organica da descrivere come definitivamente completa.</p>
+  <p>Il d.lgs. 24/2023 sul <strong>whistleblowing</strong> richiede canali riservati, limitazione degli accessi, tempi di conservazione e informative coerenti. Registrare ogni segnalazione o ampliare i destinatari “per sicurezza” contrasta con minimizzazione e need-to-know.</p>
+  <h3 class="d4">AI Act: cosa è già applicabile</h3>
+  <p>Al 25 agosto 2026 sono applicabili, tra l'altro, divieti dell'art. 5, alfabetizzazione AI, governance e obblighi per i modelli di AI per finalità generali, nonché le disposizioni generali entrate in applicazione. Il Regolamento (UE) 2026/1744 ha rinviato le sezioni centrali sui sistemi ad alto rischio: al <strong>2 dicembre 2027</strong> per i sistemi dell'art. 6, par. 2, e Allegato III; al <strong>2 agosto 2028</strong> per quelli collegati alla normativa di prodotto dell'art. 6, par. 1. La legge italiana 132/2025 integra il quadro nazionale, ma non trasforma ogni utilizzo di AI in sistema ad alto rischio.</p>
+  <h3 class="d4">EHDS: preparazione, non piena applicazione</h3>
+  <p>Il Regolamento (UE) 2025/327 ha istituito lo spazio europeo dei dati sanitari. La prima data generale è il 26 marzo 2027, seguita da applicazioni graduali. Nel 2026 è ragionevole preparare interoperabilità, governance e tracciabilità, senza attribuire al regolamento obblighi che non sono ancora applicabili.</p>
+
+  <h2 class="d3" id="sanzioni">Sanzioni: massimali, criteri e differenze</h2>
+  <p>Gli importi seguenti sono <strong>massimali edittali, non sanzioni automatiche</strong>. Gravità, durata, dolo o colpa, danno, cooperazione, precedenti, misure correttive, vantaggio economico, dimensione e fatturato incidono sul caso concreto. Massimali di discipline diverse non si sommano meccanicamente.</p>
+  <div class="legal-cards">
+    <section class="legal-card"><h3 class="h-sub">GDPR e Codice Privacy</h3><p>Art. 83: fino a 10 milioni di euro o 2% del fatturato mondiale; per la fascia superiore, fino a 20 milioni o 4%. In Italia le PA non sono esenti. Il Codice conserva fattispecie penali specifiche: ad esempio il trattamento illecito dell'art. 167 richiede, oltre alla violazione delle disposizioni richiamate, dolo specifico e nocumento; comunicazione o acquisizione su larga scala hanno elementi propri. Non ogni violazione privacy è reato.</p></section>
+    <section class="legal-card"><h3 class="h-sub">NIS2 nazionale</h3><p>Per le violazioni principali: essenziali privati fino a 10 milioni o 2%, minimo un ventesimo del massimo; importanti fino a 7 milioni o 1,4%, minimo un trentesimo. PA essenziali: 25.000–125.000 euro; PA importanti: fascia ridotta di un terzo. Per le violazioni del comma 10 dell'art. 38: 0,1% essenziali, 0,07% importanti; PA essenziali 10.000–50.000 euro, PA importanti con riduzione di un terzo.</p></section>
+    <section class="legal-card"><h3 class="h-sub">Whistleblowing</h3><p>ANAC può applicare 10.000–50.000 euro per ritorsioni, ostacolo, violazione della riservatezza o mancanza/inadeguatezza dei canali; 5.000–30.000 euro per mancata verifica e analisi delle segnalazioni; 500–2.500 euro nei casi previsti per responsabilità del segnalante.</p></section>
+    <section class="legal-card"><h3 class="h-sub">AI Act</h3><p>Art. 99: fino a 35 milioni o 7% per pratiche vietate; 15 milioni o 3% per altri obblighi indicati; 7,5 milioni o 1% per informazioni inesatte. Per le PMI vale il minore dei due massimali. I modelli GPAI hanno un regime distinto, affidato alla vigilanza dell'AI Office, con sanzioni fino al 3% del fatturato mondiale annuo.</p></section>
+    <section class="legal-card"><h3 class="h-sub">DORA</h3><p>Non esiste un unico massimo trasversale. Il d.lgs. 23/2025 differenzia autorità, soggetti e condotte: tra gli esempi ricorrono, secondo il settore, massimi fino a 5 milioni di euro per persone fisiche e fino a 5 milioni o al 10% del fatturato per persone giuridiche. Il dato non è estendibile a ogni entità: va consultata la disposizione settoriale applicabile.</p></section>
+    <section class="legal-card"><h3 class="h-sub">Data Act</h3><p>L'art. 40 richiede sanzioni effettive, proporzionate e dissuasive e prevede il coordinamento con le autorità privacy per i dati personali. In assenza, alla data di questo articolo, di un assetto italiano organico definitivamente ricostruibile, non è corretto importare automaticamente i massimali GDPR per ogni violazione del Data Act.</p></section>
+  </div>
+
+  <h2 class="d3" id="checklist">Checklist operativa 2026</h2>
+  <ol>
+    <li><strong>Inventario e registro:</strong> trattamenti, sistemi, ruoli, dati, finalità, conservazione, destinatari e trasferimenti.</li>
+    <li><strong>Basi e informative:</strong> matrice artt. 6 e 9; informative coerenti; procedure per diritti e reclami.</li>
+    <li><strong>Fornitori:</strong> due diligence, accordi art. 28, subresponsabili, localizzazione, cancellazione, audit e uscita.</li>
+    <li><strong>Accessi e sicurezza:</strong> minimo privilegio, MFA, log, patching, backup, test di ripristino e segregazione.</li>
+    <li><strong>Conservazione:</strong> tempi motivati, cancellazione verificabile e sospensioni per contenzioso documentate.</li>
+    <li><strong>Valutazioni:</strong> screening DPIA e valutazione completa ove necessaria; rischio AI e diritti fondamentali se pertinente.</li>
+    <li><strong>Incident plan:</strong> playbook coordinato per 72 ore GDPR e, se applicabile, 24/72 ore NIS2, con evidenze e responsabilità.</li>
+    <li><strong>Trasferimenti e AI:</strong> Paesi, garanzie, provider, input, output, training, retention, BYOK e opzioni locali.</li>
+    <li><strong>Persone e controllo:</strong> formazione per ruolo, simulazioni, audit periodici, azioni correttive e reporting alla direzione.</li>
+  </ol>
+
+  <h2 class="d3" id="plicum">Plicum: un approccio privacy-first verificabile nei suoi elementi pubblici</h2>
+  <div class="plicum-box">
+    <p>L'analisi della documentazione pubblica di <a href="https://smartbusinesssolutionsrl.com/smartpdf/" target="_blank" rel="noopener noreferrer">Plicum / SmartPDF</a> mostra un modello <strong>local-first</strong>: il produttore dichiara 38 strumenti, dei quali 32 eseguiti sul dispositivo. Le eccezioni descritte comprendono due operazioni sui server Plicum — Office→PDF e HTML→PDF — e due funzioni con provider AI, riassunto e traduzione, oltre ad altre funzioni opzionali.</p>
+    <p>Il server è dichiarato a Francoforte, nell'UE. Prima dell'invio all'AI l'utente può visualizzare e approvare il contenuto; la <a href="https://smartbusinesssolutionsrl.com/smartpdf/pseudonimizzazione-documenti-prima-ai/" target="_blank" rel="noopener noreferrer">pseudonimizzazione</a> avviene localmente e la mappa dei segnaposto non viene inviata. Sono dichiarate scelta del provider e opzioni BYOK. Nella sessione pubblica esaminata non sono emersi cookie di profilazione; Stripe è indicato per il pagamento. Questi elementi rendono più leggibili i flussi e valorizzano minimizzazione e privacy by design.</p>
+    <p>I limiti restano sostanziali. <strong>Pseudonimizzazione non significa anonimizzazione</strong>; il riconoscimento dei dati non è completo. Server e provider richiedono comunque base giuridica, valutazione dell'art. 28, verifica dei trasferimenti e due diligence. Non risultano pubblicati certificati ISO, report SOC 2 o audit indipendenti; l'analisi della documentazione e dell'interfaccia pubblica non è un audit del backend e non dimostra automaticamente la conformità al GDPR.</p>
+    <p>Non risultano fonti indipendenti sufficienti a documentare un primato mondiale, né quel claim compare nei materiali pubblici esaminati. Il valore verificabile non è quindi una pretesa di “prima al mondo”, ma il disegno local-first e la trasparenza dichiarata sui passaggi nei quali il documento lascia il dispositivo.</p>
+    <div class="row"><a class="btn btn--ink" href="https://smartbusinesssolutionsrl.com/smartpdf/" target="_blank" rel="noopener noreferrer">Esamina Plicum <svg class="icon-arrow" aria-hidden="true"><use href="#i-arrow"></use></svg></a><a class="btn btn--outline" href="https://smartbusinesssolutionsrl.com/wp-content/themes/smart-business-solution/smartpdf/index.html" target="_blank" rel="noopener noreferrer">Apri l'app</a></div>
+  </div>
+
+  <h2 class="d3" id="fonti">Fonti ufficiali e documentazione</h2>
+  <p class="fine-print">Link verificati il 25 agosto 2026. I primi riferimenti sono fonti istituzionali; gli ultimi tre sono documentazione del produttore Plicum e non fonti indipendenti.</p>
+  <ol class="source-list">
+    <li><a href="https://eur-lex.europa.eu/eli/reg/2016/679/oj?locale=it" target="_blank" rel="noopener noreferrer">EUR-Lex — Regolamento (UE) 2016/679 (GDPR)</a>.</li>
+    <li><a href="https://www.normattiva.it/eli/id/2003/07/29/003G0218/CONSOLIDATED" target="_blank" rel="noopener noreferrer">Normattiva — d.lgs. 196/2003, Codice Privacy</a>.</li>
+    <li><a href="https://www.garanteprivacy.it/home/docweb/-/docweb-display/docweb/9677876" target="_blank" rel="noopener noreferrer">Garante Privacy — Linee guida cookie e altri strumenti di tracciamento</a>.</li>
+    <li><a href="https://www.normattiva.it/eli/id/2024/10/01/24G00155/ORIGINAL" target="_blank" rel="noopener noreferrer">Normattiva — d.lgs. 138/2024, attuazione NIS2</a>.</li>
+    <li><a href="https://www.acn.gov.it/portale/nis" target="_blank" rel="noopener noreferrer">Agenzia per la cybersicurezza nazionale — portale NIS</a>.</li>
+    <li><a href="https://eur-lex.europa.eu/eli/reg/2022/2554/oj/ita" target="_blank" rel="noopener noreferrer">EUR-Lex — Regolamento (UE) 2022/2554, DORA</a>.</li>
+    <li><a href="https://www.normattiva.it/eli/id/2025/03/11/25G00032/ORIGINAL" target="_blank" rel="noopener noreferrer">Normattiva — d.lgs. 23/2025, adeguamento DORA</a>.</li>
+    <li><a href="https://eur-lex.europa.eu/eli/reg/2023/2854/oj/ita" target="_blank" rel="noopener noreferrer">EUR-Lex — Regolamento (UE) 2023/2854, Data Act</a>.</li>
+    <li><a href="https://eur-lex.europa.eu/eli/reg/2024/1689/oj/ita" target="_blank" rel="noopener noreferrer">EUR-Lex — Regolamento (UE) 2024/1689, AI Act</a>.</li>
+    <li><a href="https://eur-lex.europa.eu/eli/reg/2026/1744/oj" target="_blank" rel="noopener noreferrer">EUR-Lex — Regolamento (UE) 2026/1744, modifica delle scadenze AI Act</a>.</li>
+    <li><a href="https://www.normattiva.it/eli/id/2025/09/25/25G00143/ORIGINAL" target="_blank" rel="noopener noreferrer">Normattiva — legge 132/2025 sull'intelligenza artificiale</a>.</li>
+    <li><a href="https://www.normattiva.it/eli/id/2023/03/15/23G00032/ORIGINAL" target="_blank" rel="noopener noreferrer">Normattiva — d.lgs. 24/2023, whistleblowing</a>.</li>
+    <li><a href="https://www.normattiva.it/eli/id/2005/05/16/005G0104/CONSOLIDATED" target="_blank" rel="noopener noreferrer">Normattiva — d.lgs. 82/2005, Codice dell'amministrazione digitale</a>.</li>
+    <li><a href="https://eur-lex.europa.eu/eli/reg/2025/327/oj/ita" target="_blank" rel="noopener noreferrer">EUR-Lex — Regolamento (UE) 2025/327, EHDS</a>.</li>
+    <li><a href="https://smartbusinesssolutionsrl.com/smartpdf/" target="_blank" rel="noopener noreferrer">Documentazione del produttore — Plicum / SmartPDF</a>.</li>
+    <li><a href="https://smartbusinesssolutionsrl.com/wp-content/themes/smart-business-solution/smartpdf/index.html" target="_blank" rel="noopener noreferrer">Documentazione del produttore — applicazione Plicum</a>.</li>
+    <li><a href="https://smartbusinesssolutionsrl.com/smartpdf/pseudonimizzazione-documenti-prima-ai/" target="_blank" rel="noopener noreferrer">Documentazione del produttore — pseudonimizzazione prima dell'AI</a>.</li>
+  </ol>
+</article>
+<div class="callout callout--warn" style="margin-top:var(--sp-16)"><svg class="callout__icon" aria-hidden="true"><use href="#i-alert"></use></svg><p><strong>Avvertenza.</strong> Questo contenuto ha finalità informativa e non costituisce parere legale. Gli obblighi effettivi dipendono da ruoli, settore, dimensione, trattamenti, tecnologie e qualificazione NIS2 o DORA. Date, provvedimenti e perimetri devono essere verificati sul caso concreto e aggiornati nel tempo.</p></div>
+</div></div></div></section>
+<section class="band closing" id="contatto"><div class="shell"><p class="eyebrow">Valutazione del perimetro</p><h2 class="d3" style="margin-top:var(--sp-5);max-width:22ch">Dalle norme applicabili a un piano verificabile.</h2><p class="h-lede" style="margin-top:var(--sp-6);max-width:58ch">Lo Studio ricostruisce ruoli, trattamenti, fornitori e regimi settoriali per definire priorità realistiche e responsabilità chiare.</p><div class="row" style="margin-top:var(--sp-8)"><a class="btn btn--ink" href="/#contatti">Scrivi allo Studio <svg class="icon-arrow" aria-hidden="true"><use href="#i-arrow"></use></svg></a><a class="btn btn--outline" href="cybersecurity-data.html">Cyber &amp; Data</a></div></div></section>
+</main>
+<footer class="site-foot reg-dark"><div class="shell"><div class="site-foot__top">
+  <div><a href="/" aria-label="Studio Legale Lizzani — home"><img class="brand-full" src="logo-lizzani-reversed.svg?v=20260824-1" width="1200" height="340" alt="Studio Legale Lizzani — Law Firm" loading="lazy" decoding="async"></a><p style="margin-top:var(--sp-6);max-width:36ch;font-size:var(--t-md);color:var(--chalk-400);line-height:var(--lh-relaxed)">Diritto, scienza e innovazione al servizio del tuo progetto. Verona — operatività in Italia e nell'Unione europea.</p></div>
+  <div class="foot-group"><div class="mono-label foot-group__h">Articolo</div><a href="#nucleo">GDPR e Codice</a><a href="#settori">Settori</a><a href="#connesse">Normative connesse</a><a href="#sanzioni">Sanzioni</a><a href="#plicum">Plicum</a><a href="#fonti">Fonti</a></div>
+  <div class="foot-group"><div class="mono-label foot-group__h">Studio</div><a href="/#studio">Lo Studio</a><a href="/#competenze">Aree di pratica</a><a href="/#pubblicazioni">Pubblicazioni</a><a href="cybersecurity-data.html">Cyber &amp; Data</a></div>
+  <div class="foot-group"><div class="mono-label foot-group__h">Recapiti</div><a href="tel:+393476457593">+39 347 645 7593</a><a href="mailto:avvfrancescolizzani@studiolegalelizzani.com">Email</a></div>
+</div><div class="site-foot__bottom"><p class="site-foot__legal">© <span data-year>2026</span> Studio Legale Lizzani · P.IVA 03984840235 · C.F. LZZFNC79B17D086U<br>Avv. Francesco Lizzani — iscritto all'Ordine degli Avvocati di Verona. Informazione resa ai sensi degli artt. 17 e 35 del Codice Deontologico Forense.</p><p class="site-foot__legal"><a href="privacy-policy.html">Privacy policy</a> · <a href="cookie-policy.html">Cookie policy</a> · <a href="note-legali.html">Note legali</a> · <a href="#" data-cookie-open>Preferenze cookie</a></p></div></div></footer>
+<button class="to-top" type="button" aria-label="Torna all'inizio della pagina"><svg aria-hidden="true"><use href="#i-arrow-up"></use></svg></button>
+<div class="cc" id="cookie-consent" hidden role="dialog" aria-labelledby="cc-title" aria-describedby="cc-body"><div class="cc__panel"><div class="cc__main"><p class="mono-label" id="cc-title">Cookie e misurazione</p><p class="cc__text" id="cc-body">Sono sempre attivi soltanto gli strumenti tecnici necessari. Con il tuo consenso può essere attivato Meta Pixel. Consulta la <a href="cookie-policy.html">Cookie Policy</a>.</p><div class="cc__choices" id="cc-choices" hidden><label class="cc__choice"><input type="checkbox" checked disabled><span><strong>Necessari</strong> — funzionamento e memoria della scelta.</span></label><label class="cc__choice"><input type="checkbox" id="cc-marketing"><span><strong>Misurazione pubblicitaria</strong> — Meta Pixel.</span></label></div></div><div class="cc__actions"><button class="btn btn--ink btn--sm" type="button" data-cc="all">Accetta</button><button class="btn btn--outline btn--sm" type="button" data-cc="none">Rifiuta</button><button class="btn btn--ghost btn--sm" type="button" data-cc="choose">Scegli</button><button class="btn btn--ink btn--sm" type="button" data-cc="save" hidden>Salva</button></div></div></div>
+<script src="assets/site.js?v=20260824-3" defer></script>
+</body>
+</html>

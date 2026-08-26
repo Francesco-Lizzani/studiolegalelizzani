@@ -1,0 +1,7 @@
+IndexNow (Bing) — after deploy
+1. Generate a key (UUID without braces).
+2. Put that exact string in a file named {KEY}.txt at the site root.
+3. Set the same value as INDEXNOW_KEY (GitHub secret, or env var for a local run).
+4. python scripts/generate_sitemap.py
+5. python scripts/notify_indexnow.py
+Do not commit the key. Hostinger FTP deploy: run steps 4–5 after upload.

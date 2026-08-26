@@ -1,0 +1,40 @@
+STUDIO LEGALE LIZZANI — SISTEMA DI IDENTITÀ
+
+CONCETTO
+Il monogramma nasce da due lettere L interconnesse. Le forme richiamano
+struttura, relazione e precisione progettuale senza ricorrere ai simboli
+stereotipati del settore legale.
+
+VERSIONI
+- logo-lizzani-primary.svg / .png
+  Versione principale per fondi chiari.
+- logo-lizzani-reversed.svg / .png
+  Versione negativa per fondi scuri.
+- monogramma-lizzani.svg
+  Segno compatto per favicon, social avatar e spazi ridotti.
+- monogramma-lizzani-reversed.svg
+  Segno compatto per fondi scuri.
+
+COLORI
+- Grafite: #0C0F12
+- Carta: #F7F6F3
+- Blu di Prussia: #0F5468
+- Azzurro cianotipo: #7FBDD2, esclusivamente nella versione negativa.
+
+SPAZIO DI RISPETTO
+Lasciare attorno al logo uno spazio libero almeno pari all'altezza della
+lettera L del descrittore “STUDIO LEGALE”.
+
+DIMENSIONI MINIME
+- Logo completo, stampa: larghezza minima 38 mm.
+- Logo completo, schermo: larghezza minima 180 px.
+- Monogramma: dimensione minima 24 px.
+
+DIVIETI
+Non alterare proporzioni, spaziature o colori. Non applicare gradienti,
+ombre, contorni, effetti metallici o trasparenze. Non collocare il marchio
+su fotografie prive di un fondo uniforme e sufficientemente contrastato.
+
+NOTA TECNICA
+Le scritte degli SVG sono convertite in tracciati vettoriali: i file non
+dipendono da font installati e sono adatti alla produzione professionale.

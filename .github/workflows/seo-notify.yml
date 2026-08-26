@@ -1,0 +1,24 @@
+# Regenerates/checks sitemap.xml and pings IndexNow after a push.
+# Set repository secret INDEXNOW_KEY (same value as the public {KEY}.txt at the site root).
+# If the secret is missing the IndexNow step is skipped, not failed.
+name: SEO sitemap and IndexNow
+
+on:
+  push:
+    branches: [main, master]
+  workflow_dispatch:
+
+jobs:
+  seo:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Check committed sitemap against HTML pages
+        run: python scripts/generate_sitemap.py --check
+      - name: Notify IndexNow
+        env:
+          INDEXNOW_KEY: ${{ secrets.INDEXNOW_KEY }}
+        run: python scripts/notify_indexnow.py

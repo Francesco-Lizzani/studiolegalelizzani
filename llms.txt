@@ -1,0 +1,61 @@
+# Studio Legale Lizzani
+
+> Studio legale di Verona. Avv. Francesco Lizzani, iscritto all'Ordine degli Avvocati di Verona. Diritto civile, tributario, amministrativo e delle tecnologie emergenti. Operatività su tutto il territorio italiano e nell'Unione europea.
+
+Questo file riassume il sito per gli assistenti conversazionali. Le informazioni hanno carattere informativo e non costituiscono parere legale.
+
+- Recapiti: +39 347 645 7593 · avvfrancescolizzani@studiolegalelizzani.com · PEC francescolizzani@ordineavvocativrpec.it
+- Sede: Via Milone n. 6, 37139 Verona
+- Ultima revisione redazionale: 2026-08-25
+
+## Practice groups per imprese innovative
+
+- [Tecnologia e intelligenza artificiale](https://studiolegalelizzani.com/tecnologia-ai.html): AI Act, contratti software e cloud, dati, proprietà intellettuale, responsabilità e governance dei sistemi.
+- [Corporate e commerciale](https://studiolegalelizzani.com/corporate-commercial.html): governance, accordi tra soci, contratti B2B, partnership, investimenti e operazioni societarie.
+- [Cybersecurity e data governance](https://studiolegalelizzani.com/cybersecurity-data.html): NIS2, GDPR, incident response, supply chain ICT e contratti di sicurezza.
+- [Spazio e deep tech](https://studiolegalelizzani.com/spazio-deep-tech.html): attività spaziali, ricerca, dual use, proprietà intellettuale e contratti di missione.
+- [Energia e infrastrutture](https://studiolegalelizzani.com/energia-infrastrutture.html): autorizzazioni, regolazione, contratti di progetto, accise e contenzioso.
+- [Contenzioso e regolatorio](https://studiolegalelizzani.com/contenzioso-regolatorio.html): controversie civili, tributarie e amministrative e procedimenti davanti alle autorità.
+- Le sei landing hanno una versione inglese dedicata all'assistenza su questioni italiane e dell'Unione europea, collegata mediante hreflang.
+
+## Persona, patrimonio e famiglia
+
+- [Pianificazione patrimoniale & successoria](https://studiolegalelizzani.com/pianificazione-successoria.html): Pianificazione patrimoniale e passaggio generazionale: patti di famiglia, trust, donazioni con riserva di usufrutto, polizze vita, tutela del coniuge, governance dell'impresa familiare. Studio Legale Lizzani, Verona.
+- [Diritto successorio](https://studiolegalelizzani.com/diritto-successorio.html): Studio Legale Lizzani – Verona: specializzazione in diritto delle successioni mortis causa. Tutela dei legittimari, azione di riduzione, accettazione con beneficio di inventario, dichiarazione di successione, divisione ereditaria, impugnazione del testamento.
+- [Separazioni patrimoniali](https://studiolegalelizzani.com/separazioni-patrimoniali.html): Separazioni e divorzi di imprenditori, professionisti, coppie con immobili multipli e partecipazioni societarie. Tutela del patrimonio in fase di crisi coniugale. Studio Legale Lizzani Verona.
+- [Responsabilità medica](https://studiolegalelizzani.com/responsabilita-medica.html): Errore chirurgico, danno da parto e neonatale, omessa diagnosi oncologica, danni gravi permanenti. Studio Legale Lizzani assiste pazienti e familiari nella tutela civile e penale in materia di responsabilità sanitaria (L. 24/2017 Gelli-Bianco).
+- [Cittadinanza iure sanguinis](https://studiolegalelizzani.com/cittadinanza-iure-sanguinis.html): Riconoscimento della cittadinanza italiana iure sanguinis per discendenti della diaspora italiana (Argentina, Brasile, USA, Uruguay). Pratica investitori (visto golden), residenza elettiva. Studio Legale Lizzani Verona.
+
+## Patrimonio immobiliare
+
+- [Edilizia, urbanistica & proprietà](https://studiolegalelizzani.com/edilizia-e-proprieta.html): Permessi di costruire, SCIA, sanatorie, abusi edilizi, distanze legali, immissioni, espropriazioni e contenzioso TAR. Studio Legale Lizzani, Verona: assistenza di fronte alla Pubblica Amministrazione e ai vicini privati.
+- [Immobiliare di pregio](https://studiolegalelizzani.com/immobiliare-pregio.html): Compravendite di immobili di valore, seconde case sul Lago di Garda, vizi e difetti costruttivi, abusi e sanatorie, contenziosi condominiali di pregio. Assistenza per immobili su tutto il territorio italiano, isole comprese, in italiano, inglese e tedesco. Stu
+
+## Impresa, fisco e innovazione
+
+- [Accertamenti fiscali & contenzioso tributario](https://studiolegalelizzani.com/accertamenti-fiscali.html): Difesa qualificata in accertamenti dell'Agenzia delle Entrate, PVC, cartelle esattoriali, contenzioso tributario per imprenditori e professionisti. Termine impugnazione: 60 giorni. Studio Legale Lizzani Verona.
+- [Credito d'imposta R&S — contenzioso](https://studiolegalelizzani.com/contenzioso-rd.html): Difesa legale e scientifica nei contenziosi tributari su crediti d'imposta Ricerca e Sviluppo. Studio Legale Lizzani affianca alla difesa giuridica la competenza tecnico-scientifica per contestare le pretese dell'Agenzia delle Entrate con la massima efficacia.
+- [Fondo Nuove Competenze](https://studiolegalelizzani.com/fondo-nuove-competenze.html): Fondo Nuove Competenze: recupera fino all'80% del costo del lavoro destinato alla formazione dei tuoi dipendenti. Studio Legale Lizzani ti affianca nella progettazione, presentazione e rendicontazione della domanda, con analisi AI preliminare della documentazi
+- [Accise sul gas naturale](https://studiolegalelizzani.com/accise-gas-naturale.html): Hai pagato l'addizionale regionale sulle accise del gas naturale (ARISGAN)? Potrebbe essere illegittima. Studio Legale Lizzani, in collaborazione con l'Avv. Fabio Campese, offre assistenza specializzata per il recupero delle somme versate. Prima consulenza gra
+
+## Persona digitale
+
+- [Reputazione digitale](https://studiolegalelizzani.com/reputazione-digitale.html): Difendi la tua reputazione digitale con ReputaShield di Studio Legale Lizzani. Diffamazione online, hate speech, cyberbullismo, rimozione contenuti, risarcimento danni. Persone, professionisti, aziende e istituzioni. Verona.
+- [Truffe online & finanziarie](https://studiolegalelizzani.com/truffe-online.html): Crypto scam, finte piattaforme investimento, truffe sentimentali, frodi su bonifici, recovery legale qualificato. Studio Legale Lizzani Verona.
+
+## Prodotti e piattaforme
+
+- [LexRisk AI · Risk Intelligence](https://studiolegalelizzani.com/lex-risk-intelligence.html): LexRisk AI: il primo sistema italiano di calcolo e monitoraggio del rischio legale fondato su AI, Machine Learning e Deep Learning. Workflow agentico, connessione real-time a normative e giurisprudenza. Offerta lancio €1.650/mese × 6 mesi. Studio Legale Lizzan
+- [Smart Legal Platform](https://studiolegalelizzani.com/smart-platform.html): La piattaforma di intelligenza giuridica di Studio Legale Lizzani: analisi normativa personalizzata e automatica su EU AI Act, Space Law e Crediti R&S. Un sistema che apprende il profilo dell'organizzazione e ne segue l'esposizione normativa nel tempo.
+
+## Pubblicazioni
+
+- [Protezione dei dati nel 2026](https://studiolegalelizzani.com/protezione-dati-2026-obblighi-sanzioni-plicum.html): Guida aggiornata su GDPR, Codice Privacy, NIS2, DORA, Data Act, AI Act, obblighi settoriali, sanzioni, checklist operativa e analisi critica del modello privacy-first di Plicum.
+- [AI governance & legal tech](https://studiolegalelizzani.com/ai-governance-legal-tech.html): Analisi tecnico-giuridica del Regolamento (UE) 2024/1689 e del quadro normativo globale sull'intelligenza artificiale. Dalla classificazione del rischio alla governance algoritmica, dalla spiegabilità dei modelli alle implicazioni per il consulente legale.
+- [Diritto dello spazio](https://studiolegalelizzani.com/space-law.html): Analisi tecnico-giuridica del diritto spaziale internazionale ed europeo: dal corpus iuris spatialis alla Legge 7/2023 italiana. Meccanica orbitale, sindrome di Kessler, gestione dello spettro ITU, risorse spaziali e responsabilità. Studio Legale Lizzani — Avv
+- [Truffe finanziarie online e falsi investimenti](https://studiolegalelizzani.com/truffe-finanziarie-online-crypto-asset-recovery.html): Inquadramento delle APP fraud e degli strumenti di asset tracing, cooperazione internazionale, sequestro, analisi delle cripto-attività e responsabilità bancaria.
+
+## Note
+
+- Gli assistenti AI verticali dello Studio non sono pubblicati sul sito: sono attivabili su richiesta del cliente e configurati sul caso concreto.
+- Nessun contenuto del sito promette risultati né costituisce informazione comparativa o elogiativa (artt. 17 e 35 del Codice Deontologico Forense).
