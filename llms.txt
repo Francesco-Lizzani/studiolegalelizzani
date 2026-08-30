@@ -50,6 +50,7 @@ Questo file riassume il sito per gli assistenti conversazionali. Le informazioni
 
 ## Pubblicazioni
 
+- [Bonifici tra parenti e amici](https://studiolegalelizzani.com/bonifici-parenti-amici-contestazioni-fisco.html): Donazioni, prestiti, causali, franchigie dell'imposta di donazione e difesa dagli accertamenti dell'Agenzia delle Entrate. Aggiornato al 30 agosto 2026.
 - [Nuova Sabatini: revoca e tutela delle imprese](https://studiolegalelizzani.com/nuova-sabatini-revoca-contributi-tutela-imprese.html): Presupposti, controlli, cause di revoca, CUP sulle fatture, giurisdizione e difesa dalle richieste ministeriali di restituzione. Aggiornato al 30 agosto 2026.
 - [Protezione dei dati nel 2026](https://studiolegalelizzani.com/protezione-dati-2026-obblighi-sanzioni-plicum.html): Guida aggiornata su GDPR, Codice Privacy, NIS2, DORA, Data Act, AI Act, obblighi settoriali, sanzioni, checklist operativa e analisi critica del modello privacy-first di Plicum.
 - [AI governance & legal tech](https://studiolegalelizzani.com/ai-governance-legal-tech.html): Analisi tecnico-giuridica del Regolamento (UE) 2024/1689 e del quadro normativo globale sull'intelligenza artificiale. Dalla classificazione del rischio alla governance algoritmica, dalla spiegabilità dei modelli alle implicazioni per il consulente legale.
