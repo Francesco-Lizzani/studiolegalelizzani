@@ -3,7 +3,7 @@
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://studiolegalelizzani.com/</loc>
-    <lastmod>2026-08-26</lastmod>
+    <lastmod>2026-08-30</lastmod>
     <xhtml:link rel="alternate" hreflang="it" href="https://studiolegalelizzani.com/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://studiolegalelizzani.com/index-en.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://studiolegalelizzani.com/"/>
@@ -101,8 +101,14 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://studiolegalelizzani.com/contenzioso-regolatorio.html"/>
   </url>
   <url>
+    <loc>https://studiolegalelizzani.com/distanze-costruzioni-tutela-proprieta.html</loc>
+    <lastmod>2026-08-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="it" href="https://studiolegalelizzani.com/distanze-costruzioni-tutela-proprieta.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://studiolegalelizzani.com/distanze-costruzioni-tutela-proprieta.html"/>
+  </url>
+  <url>
     <loc>https://studiolegalelizzani.com/edilizia-e-proprieta.html</loc>
-    <lastmod>2026-08-26</lastmod>
+    <lastmod>2026-08-27</lastmod>
     <xhtml:link rel="alternate" hreflang="it" href="https://studiolegalelizzani.com/edilizia-e-proprieta.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://studiolegalelizzani.com/edilizia-e-proprieta.html"/>
   </url>
@@ -119,6 +125,12 @@
     <xhtml:link rel="alternate" hreflang="it" href="https://studiolegalelizzani.com/energia-infrastrutture.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://studiolegalelizzani.com/energy-infrastructure-en.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://studiolegalelizzani.com/energia-infrastrutture.html"/>
+  </url>
+  <url>
+    <loc>https://studiolegalelizzani.com/eredita-comunione-beni-debiti-figlio-esecutore-testamentario.html</loc>
+    <lastmod>2026-08-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="it" href="https://studiolegalelizzani.com/eredita-comunione-beni-debiti-figlio-esecutore-testamentario.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://studiolegalelizzani.com/eredita-comunione-beni-debiti-figlio-esecutore-testamentario.html"/>
   </url>
   <url>
     <loc>https://studiolegalelizzani.com/fondo-nuove-competenze.html</loc>
@@ -150,6 +162,12 @@
     <lastmod>2026-08-26</lastmod>
     <xhtml:link rel="alternate" hreflang="it" href="https://studiolegalelizzani.com/note-legali.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://studiolegalelizzani.com/note-legali.html"/>
+  </url>
+  <url>
+    <loc>https://studiolegalelizzani.com/nuova-sabatini-revoca-contributi-tutela-imprese.html</loc>
+    <lastmod>2026-08-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="it" href="https://studiolegalelizzani.com/nuova-sabatini-revoca-contributi-tutela-imprese.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://studiolegalelizzani.com/nuova-sabatini-revoca-contributi-tutela-imprese.html"/>
   </url>
   <url>
     <loc>https://studiolegalelizzani.com/pianificazione-successoria.html</loc>

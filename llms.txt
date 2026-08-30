@@ -6,7 +6,7 @@ Questo file riassume il sito per gli assistenti conversazionali. Le informazioni
 
 - Recapiti: +39 347 645 7593 · avvfrancescolizzani@studiolegalelizzani.com · PEC francescolizzani@ordineavvocativrpec.it
 - Sede: Via Milone n. 6, 37139 Verona
-- Ultima revisione redazionale: 2026-08-25
+- Ultima revisione redazionale: 2026-08-30
 
 ## Practice groups per imprese innovative
 
@@ -50,6 +50,7 @@ Questo file riassume il sito per gli assistenti conversazionali. Le informazioni
 
 ## Pubblicazioni
 
+- [Nuova Sabatini: revoca e tutela delle imprese](https://studiolegalelizzani.com/nuova-sabatini-revoca-contributi-tutela-imprese.html): Presupposti, controlli, cause di revoca, CUP sulle fatture, giurisdizione e difesa dalle richieste ministeriali di restituzione. Aggiornato al 30 agosto 2026.
 - [Protezione dei dati nel 2026](https://studiolegalelizzani.com/protezione-dati-2026-obblighi-sanzioni-plicum.html): Guida aggiornata su GDPR, Codice Privacy, NIS2, DORA, Data Act, AI Act, obblighi settoriali, sanzioni, checklist operativa e analisi critica del modello privacy-first di Plicum.
 - [AI governance & legal tech](https://studiolegalelizzani.com/ai-governance-legal-tech.html): Analisi tecnico-giuridica del Regolamento (UE) 2024/1689 e del quadro normativo globale sull'intelligenza artificiale. Dalla classificazione del rischio alla governance algoritmica, dalla spiegabilità dei modelli alle implicazioni per il consulente legale.
 - [Diritto dello spazio](https://studiolegalelizzani.com/space-law.html): Analisi tecnico-giuridica del diritto spaziale internazionale ed europeo: dal corpus iuris spatialis alla Legge 7/2023 italiana. Meccanica orbitale, sindrome di Kessler, gestione dello spettro ITU, risorse spaziali e responsabilità. Studio Legale Lizzani — Avv
