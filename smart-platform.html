@@ -1,608 +1,142 @@
-<!DOCTYPE html>
-<html lang="it">
+<!doctype html>
+<html lang="en" data-type="service" data-radius="soft" data-buttons="tonal" data-motion>
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Smart Legal Platform | Studio Legale Lizzani</title>
-<meta name="description" content="La piattaforma di intelligenza giuridica di Studio Legale Lizzani: analisi normativa personalizzata e automatica su EU AI Act, Space Law e Crediti R&amp;S. Un sistema che apprende il profilo dell&#x27;organizzazione e ne segue l&#x27;esposizione normativa nel tempo.">
-
-<meta name="author" content="Avv. Francesco Lizzani">
-<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
-<meta name="theme-color" content="#F7F6F3" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#12161A" media="(prefers-color-scheme: dark)">
-<meta name="google-site-verification" content="ZtZib3Q7CGODpVVkXa2s3Ij0I6o9m29-_jiM-ChpSs0">
-<link rel="canonical" href="https://studiolegalelizzani.com/smart-platform.html">
-<link rel="alternate" hreflang="it" href="https://studiolegalelizzani.com/smart-platform.html">
-<link rel="alternate" hreflang="x-default" href="https://studiolegalelizzani.com/smart-platform.html">
-
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://studiolegalelizzani.com/smart-platform.html">
-<meta property="og:site_name" content="Studio Legale Lizzani">
-<meta property="og:title" content="Smart Legal Platform | Studio Legale Lizzani">
-<meta property="og:description" content="La piattaforma di intelligenza giuridica di Studio Legale Lizzani: analisi normativa personalizzata e automatica su EU AI Act, Space Law e Crediti R&amp;S. Un sistema che apprende il profilo dell&#x27;organizzazione e ne segue l&#x27;esposizione normativa nel tempo.">
-<meta property="og:locale" content="it_IT">
-<meta property="og:image" content="https://studiolegalelizzani.com/og-image.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Studio Legale Lizzani — Verona">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Smart Legal Platform | Studio Legale Lizzani">
-<meta name="twitter:description" content="La piattaforma di intelligenza giuridica di Studio Legale Lizzani: analisi normativa personalizzata e automatica su EU AI Act, Space Law e Crediti R&amp;S. Un sistema che apprende il profilo dell&#x27;organizzazione e ne segue l&#x27;esposizione normativa nel tempo.">
-<meta name="twitter:image" content="https://studiolegalelizzani.com/og-image.png">
+<meta name="description" content="La piattaforma di intelligenza giuridica di Studio Legale Lizzani: analisi normativa personalizzata e automatica su EU AI Act, Space Law e Crediti R&S. Un sistema che apprende il profilo dell'organizzazione e ne segue l'esposizione normativa nel tempo.">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<meta name="theme-color" content="#fafbfc">
+<meta name="site-kind" content="other">
+<meta name="page-type" content="service">
+<link rel="canonical" href="#">
 
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="manifest" href="site.webmanifest">
-
-<script>document.documentElement.classList.add('js')</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..500&family=Instrument+Sans:ital,wght@0,400..700;1,400..600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-
-<link rel="stylesheet" href="assets/tokens.css?v=20260824-3">
-<link rel="stylesheet" href="assets/base.css?v=20260825-1">
-<link rel="stylesheet" href="assets/components.css?v=20260824-6">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400..700&family=Hanken+Grotesk:wght@400..600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/system.css">
+<link rel="stylesheet" href="assets/ui/cards.css">
+<link rel="stylesheet" href="assets/motion/motion.css">
+<link rel="stylesheet" href="assets/layout/layout.css">
+<link rel="stylesheet" href="assets/site.css">
 <style>
-  /* Impaginazione della pagina di area. Nessuna regola qui è specifica di una
-     materia: cambia il contenuto, non il foglio. */
-  .ph { padding-top: calc(var(--nav-h) + var(--sp-12)); padding-bottom: var(--sp-12); }
-  .ph__grid { display: grid; gap: var(--sp-10); align-items: end; }
-  @media (min-width: 62rem) { .ph__grid { grid-template-columns: minmax(0,1.5fr) minmax(0,1fr); gap: var(--sp-16); } }
-  .ph__title { max-width: 17ch; }
-  .ph__claim { margin-top: var(--sp-5); padding-left: var(--sp-4); border-left: var(--bw-2) solid var(--accent);
-               font-family: var(--font-display); font-size: var(--t-lg); font-style: italic;
-               color: var(--ink-600); max-width: 46ch; }
-  .ph__lede { margin-top: var(--sp-6); max-width: 58ch; font-size: var(--t-lg); line-height: var(--lh-relaxed); color: var(--ink-700); }
-  .ph__cta { margin-top: var(--sp-8); display: flex; flex-wrap: wrap; gap: var(--sp-3); }
-  .ph__figs { display: grid; gap: var(--sp-6); }
-  @media (min-width: 30rem) { .ph__figs { grid-template-columns: repeat(3, minmax(0,1fr)); } }
-  @media (min-width: 62rem) { .ph__figs { grid-template-columns: minmax(0,1fr); gap: var(--sp-5); } }
-
-  .terms-grid { display: grid; gap: var(--sp-4); }
-  @media (min-width: 34rem) { .terms-grid { grid-template-columns: repeat(2, minmax(0,1fr)); } }
-  @media (min-width: 56rem) { .terms-grid { grid-template-columns: repeat(4, minmax(0,1fr)); } }
-
-  .closing { background: var(--paper-inset); }
-  .closing__grid { display: grid; gap: var(--sp-10); align-items: start; }
-  @media (min-width: 60rem) { .closing__grid { grid-template-columns: minmax(0,1.3fr) minmax(0,1fr); gap: var(--sp-16); } }
+:root {
+  --p-bg: #fafbfc; --p-surface: #eef1f4; --p-ink: #0e1116; --p-muted: #5a6570;
+  --p-accent: #0f6e6a; --p-accent-ink: #ffffff; --p-action: #0e1116; --p-action-ink: #fafbfc;
+  --p-inv-bg: #0e1116; --p-inv-surface: #1a1f26; --p-inv-ink: #fafbfc; --p-inv-muted: #9aa3ad;
+  --p-inv-accent: #5ec4bf; --p-inv-accent-ink: #0e1116; --p-inv-action: #fafbfc; --p-inv-action-ink: #0e1116;
+  --font-display: "Newsreader", Georgia, serif;
+  --font-text: "Hanken Grotesk", system-ui, sans-serif;
+  --display-weight: 400;
+  --display-tracking: -0.018em;
+  --display-tracking-xl: -0.025em;
+  --ly-scale: 1.06;
+  --p-form-ok: #1f6b45;
+  --p-form-err: #a33a2c;
+}
+.article-body { max-width: 72ch; }
+.article-body img { max-width: 100%; height: auto; border-radius: 12px; margin: 1.5rem 0; }
+.rail-toc { position: sticky; top: 6rem; }
+@media (max-width: 960px) { .rail-toc { position: static; } }
 </style>
-<script type="application/ld+json">
-{
- "@context": "https://schema.org",
- "@type": "BreadcrumbList",
- "itemListElement": [
-  {
-   "@type": "ListItem",
-   "position": 1,
-   "name": "Home",
-   "item": "https://studiolegalelizzani.com/"
-  },
-  {
-   "@type": "ListItem",
-   "position": 2,
-   "name": "Aree di pratica",
-   "item": "https://studiolegalelizzani.com/#aree"
-  },
-  {
-   "@type": "ListItem",
-   "position": 3,
-   "name": "Smart Legal Platform",
-   "item": "https://studiolegalelizzani.com/smart-platform.html"
-  }
- ]
-}
-</script>
-<script type="application/ld+json">
-{
- "@context": "https://schema.org",
- "@type": "SoftwareApplication",
- "@id": "https://studiolegalelizzani.com/smart-platform.html#software",
- "name": "Smart Legal Platform",
- "applicationCategory": "BusinessApplication",
- "operatingSystem": "Web",
- "description": "La piattaforma di intelligenza giuridica di Studio Legale Lizzani: analisi normativa personalizzata e automatica su EU AI Act, Space Law e Crediti R&S. Un sistema che apprende il profilo dell'organizzazione e ne segue l'esposizione normativa nel tempo.",
- "url": "https://studiolegalelizzani.com/smart-platform.html",
- "provider": {
-  "@id": "https://studiolegalelizzani.com/#studio"
- }
-}
-</script>
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+
 </head>
 <body>
-
-<a class="skip-link" href="#main">Vai al contenuto principale</a>
-
-<svg width="0" height="0" style="position:absolute;overflow:hidden" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><defs>
-<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M3 12h17M13.5 5.5 20 12l-6.5 6.5" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="square"/></symbol>
-<symbol id="i-arrow-ne" viewBox="0 0 24 24"><path d="M6.5 17.5 17.5 6.5M8.5 6.5h9v9" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="square"/></symbol>
-<symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="M12 20V4M5 11l7-7 7 7" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="square"/></symbol>
-<symbol id="i-caret" viewBox="0 0 24 24"><path d="m4 8.5 8 8 8-8" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="square"/></symbol>
-<symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="square"/></symbol>
-<symbol id="i-close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="square"/></symbol>
-<symbol id="i-check" viewBox="0 0 24 24"><path d="m4 12.5 5.5 5.5L20 7" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="square"/></symbol>
-<symbol id="i-external" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9.5 9.5M18 14.5V20H4V6h5.5" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="square"/></symbol>
-<symbol id="i-phone" viewBox="0 0 24 24"><path d="M4 4h4.6l1.6 4-2.4 1.7a12.6 12.6 0 0 0 6.5 6.5L16 13.8l4 1.6V20h-1.6C10.4 20 4 13.6 4 5.6V4Z" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linejoin="miter"/></symbol>
-<symbol id="i-mail" viewBox="0 0 24 24"><path d="M3 5.5h18v13H3zM3 6.5l9 6.5 9-6.5" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="square"/></symbol>
-<symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21.5S19 14.8 19 10a7 7 0 1 0-14 0c0 4.8 7 11.5 7 11.5Z" stroke="currentColor" stroke-width="1.5" fill="none"/><circle cx="12" cy="10" r="2.4" stroke="currentColor" stroke-width="1.5" fill="none"/></symbol>
-<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6" stroke="currentColor" stroke-width="1.5" fill="none"/><path d="M12 6.8v5.5l3.6 2.1" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="square"/></symbol>
-<symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3.2 21.8 20.5H2.2z" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linejoin="miter"/><path d="M12 10v4.6" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/><circle cx="12" cy="17.6" r=".95" fill="currentColor" stroke="none"/></symbol>
-<symbol id="i-doc" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 15.5h6M9 8.5h2.5" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="square"/></symbol>
-<symbol id="i-lock" viewBox="0 0 24 24"><path d="M5 10.5h14V21H5zM8 10.5V7a4 4 0 0 1 8 0v3.5" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="square"/></symbol>
-<symbol id="i-gauge" viewBox="0 0 24 24"><path d="M3.5 18a9 9 0 1 1 17 0" stroke="currentColor" stroke-width="1.5" fill="none"/><path d="M12 18 16.5 9.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/><path d="M3.5 18h3M17.5 18h3" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></symbol>
-<symbol id="i-chip" viewBox="0 0 24 24"><path d="M6.5 6.5h11v11h-11zM10 2.5v4M14 2.5v4M10 17.5v4M14 17.5v4M2.5 10h4M2.5 14h4M17.5 10h4M17.5 14h4" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="square"/></symbol>
-<symbol id="a-ai" viewBox="0 0 24 24"><g stroke="currentColor" stroke-width="1.5" fill="none"><circle cx="4.8" cy="6" r="1.8"/><circle cx="4.8" cy="18" r="1.8"/><circle cx="12" cy="12" r="2.4"/><circle cx="19.2" cy="6" r="1.8"/><circle cx="19.2" cy="18" r="1.8"/><path d="m6.3 7.2 3.5 3.3M6.3 16.8l3.5-3.3M14.2 10.5l3.5-3.3M14.2 13.5l3.5 3.3" stroke-linecap="square"/></g></symbol>
-<symbol id="a-cyber" viewBox="0 0 24 24"><g stroke="currentColor" stroke-width="1.5" fill="none"><path d="M12 2.8 19.5 6v5.7c0 4.6-3.2 7.9-7.5 9.5-4.3-1.6-7.5-4.9-7.5-9.5V6z" stroke-linejoin="miter"/><path d="m8.8 12.2 2.3 2.3 4.3-4.6" stroke-linecap="square"/></g></symbol>
-<symbol id="a-space" viewBox="0 0 24 24"><g stroke="currentColor" stroke-width="1.5" fill="none"><circle cx="12" cy="12" r="3.8"/><ellipse cx="12" cy="12" rx="10.2" ry="4.6" transform="rotate(-27 12 12)"/><circle cx="20.1" cy="7.6" r="1.5" fill="currentColor" stroke="none"/></g></symbol>
-<symbol id="a-energy" viewBox="0 0 24 24"><g stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="square"><path d="M2 12.5h3.4l2.3-6.6 3.6 13 2.7-9.2 1.9 2.8H22"/><path d="M2 19.5h20" opacity=".38"/></g></symbol>
-<symbol id="a-building" viewBox="0 0 24 24"><g stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="square"><path d="M4.5 7.5h15v12h-15z"/><path d="M9.5 19.5v-12M4.5 12h5"/><path d="M4.5 4h15M4.5 3v2M19.5 3v2" opacity=".55"/><path d="M13 11h3.5M13 15h3.5"/></g></symbol>
-<symbol id="a-person" viewBox="0 0 24 24"><g stroke="currentColor" stroke-width="1.5" fill="none"><circle cx="12" cy="12" r="8.6"/><path d="M3.4 12h17.2" stroke-linecap="square"/><path d="M12 3.4c2.6 2.4 4 5.3 4 8.6s-1.4 6.2-4 8.6c-2.6-2.4-4-5.3-4-8.6s1.4-6.2 4-8.6z"/></g></symbol>
-<symbol id="a-succession" viewBox="0 0 24 24"><g stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="square"><circle cx="12" cy="4.6" r="2.1"/><circle cx="5.6" cy="19.4" r="2.1"/><circle cx="18.4" cy="19.4" r="2.1"/><path d="M12 6.7v4.8M5.6 17.3v-2.6h12.8v2.6M12 11.5v3.2"/></g></symbol>
-<symbol id="a-tax" viewBox="0 0 24 24"><g stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="square"><path d="M4 4h16v16H4z"/><path d="M4 9h16M9.5 9v11"/><path d="M12.5 12.5h4.5M12.5 16h4.5"/></g></symbol>
-</defs></svg>
-
-<header class="site-nav">
-  <div class="shell site-nav__in">
-    <a class="brand" href="/" aria-label="Studio Legale Lizzani — home"><img class="brand-logo" src="logo-lizzani.svg?v=20260824-1" width="1200" height="340" alt="Studio Legale Lizzani · Law Firm" decoding="async"></a>
-    <nav class="site-nav__links" aria-label="Navigazione principale">
-      <a class="nav-link" href="/#studio">Lo Studio</a>
-      <a class="nav-link" href="/#aree">Aree di pratica</a>
-      <a class="nav-link" href="lex-risk-intelligence.html">LexRisk&nbsp;AI</a>
-      <a class="nav-link" href="/#pubblicazioni">Pubblicazioni</a>
-      <button class="nav-link" type="button" data-panel-toggle="nav-panel" aria-expanded="false" aria-controls="nav-panel">
-        Specialità <svg class="nav-link__caret" aria-hidden="true"><use href="#i-caret"></use></svg>
-      </button>
-    </nav>
-    <div class="site-nav__side">
-      <div class="lang-switch" role="group" aria-label="Lingua del sito / Site language">
-        <button type="button" data-lang="it" aria-pressed="true">IT</button>
-        <button type="button" data-lang="en" aria-pressed="false" data-href="/">EN</button>
+<a class="skip-link" href="#main">Skip to main content</a>
+<header class="nav nav--centre">
+  <div class="wrap nav__bar">
+    <nav class="nav__links" aria-label="Main"><div class="nav__item"><a class="nav__link" href="index-en.html#practices">Practices</a></div>
+      <div class="nav__item"><a class="nav__link" href="#services">Services</a></div>
+      <div class="nav__item"><a class="nav__link" href="#faq">FAQ</a></div>
+      <div class="nav__item"><a class="nav__link" href="#contact">Contact</a></div></nav>
+    <a class="nav__logo" href="index-en.html" aria-label="Studio Legale Lizzani, home">
+      <img src="logo-lizzani.svg" width="160" height="52" alt="Studio Legale Lizzani">
+    </a>
+    <div class="nav__actions">
+      <div class="nav__lang" aria-label="Language"><a href="index.html" lang="it">IT</a><a href="#" lang="en" aria-current="page">EN</a></div>
+      <a class="btn btn--primary" href="#contact">Contact the firm</a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Apri il menu"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+  </div>
+</header><main id="main">
+  <section class="page-hero">
+    <div class="wrap" style="max-width:720px;">
+      <p class="crumbs"><a href="index.html">Home</a><span>/</span><span>Smart Legal Platform</span></p>
+      <h1 style="font:400 clamp(2.2rem,4vw,3.4rem)/1.05 var(--font-display);">Smart Legal Platform</h1>
+      <p style="margin-top:1.25rem;color:var(--p-muted);line-height:1.65;font-size:1.08rem;">Piattaforma tecnologica attivabile su richiesta, distinta dall’assistenza professionale ordinaria. Per informazioni operative, contatta lo Studio.</p>
+      <div class="btn-row" style="margin-top:1.75rem;">
+        <a class="btn btn--primary" href="#contact">Contatta lo Studio</a>
+        <a class="btn btn--secondary" href="index.html">Torna alla home</a>
       </div>
-      <a class="btn btn--ink btn--sm" href="#contatto">Richiedi consulenza <svg class="icon-arrow" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
-      <button class="nav-toggle" type="button" data-drawer-toggle aria-expanded="false" aria-controls="site-drawer" aria-label="Apri il menu">
-        <svg class="ico-menu" aria-hidden="true"><use href="#i-menu"></use></svg>
-        <svg class="ico-close" aria-hidden="true" style="display:none"><use href="#i-close"></use></svg>
-      </button>
     </div>
+  </section>
+  <section class="section section--surface" id="contact" aria-labelledby="contact-h">
+  <div class="wrap contact-grid">
+    <div>
+      <h2 id="contact-h">Contatta lo Studio</h2>
+      <p style="margin-top:1rem;color:var(--p-muted);max-width:42ch;line-height:1.6;">Descrivi la questione e le scadenze. L'invio non costituisce conferimento dell'incarico.</p>
+      <address class="contact-details">
+        <span>Via Milone 6 · 37139 Verona</span>
+        <a href="tel:+393476457593">+39 347 645 7593</a>
+        <a href="mailto:avvfrancescolizzani@studiolegalelizzani.com">avvfrancescolizzani@studiolegalelizzani.com</a>
+      </address>
+    </div>
+    <form class="form" action="send-mail.php" method="post" data-contact-form>
+      <input type="hidden" name="source" value="lab-smart-platform">
+      <div class="hp-field" aria-hidden="true"><label>Azienda</label><input type="text" name="_hp" tabindex="-1" autocomplete="off"></div>
+      <div class="form__row">
+        <div class="field"><label class="field__label" for="n-lab-smart-platform">Nome e cognome *</label><input class="field__input" id="n-lab-smart-platform" name="name" required maxlength="120"></div>
+        <div class="field"><label class="field__label" for="e-lab-smart-platform">Email *</label><input class="field__input" id="e-lab-smart-platform" name="email" type="email" required maxlength="200"></div>
+      </div>
+      <div class="field"><label class="field__label" for="m-lab-smart-platform">Messaggio *</label><textarea class="field__area" id="m-lab-smart-platform" name="message" required maxlength="4000"></textarea></div>
+      <label class="check"><input type="checkbox" name="privacy" value="1" required><span>Ho letto la <a href="privacy-policy.html">Privacy Policy</a>.</span></label>
+      <button class="btn btn--primary" type="submit">Invia la richiesta</button>
+      <p class="form-status" role="status" aria-live="polite" data-form-status></p>
+    </form>
   </div>
-<div class="nav-panel" id="nav-panel">
-  <div class="shell nav-panel__in">
-    <div class="nav-group">
-      <div class="mono-label nav-group__h">Persona, patrimonio e famiglia</div>
-      <a href="pianificazione-successoria.html"><span class="i">01</span> Pianificazione patrimoniale</a>
-      <a href="diritto-successorio.html"><span class="i">02</span> Diritto successorio</a>
-      <a href="separazioni-patrimoniali.html"><span class="i">03</span> Separazioni patrimoniali</a>
-      <a href="responsabilita-medica.html"><span class="i">04</span> Responsabilità medica</a>
-      <a href="cittadinanza-iure-sanguinis.html"><span class="i">05</span> Cittadinanza iure sanguinis</a>
+</section>
+</main><footer class="footer closing footer--dark">
+  <div class="wrap">
+    <div class="closing__row closing__row--word">
+      <h2 class="closing__title">Lizzani</h2>
+      <a class="btn btn--primary" href="#contact">Contact the firm</a>
     </div>
-    <div class="nav-group">
-      <div class="mono-label nav-group__h">Patrimonio immobiliare</div>
-      <a href="edilizia-e-proprieta.html"><span class="i">06</span> Edilizia &amp; proprietà</a>
-      <a href="immobiliare-pregio.html"><span class="i">07</span> Immobiliare di pregio</a>
-    </div>
-    <div class="nav-group">
-      <div class="mono-label nav-group__h">Impresa, fisco e innovazione</div>
-      <a href="accertamenti-fiscali.html"><span class="i">08</span> Accertamenti fiscali</a>
-      <a href="contenzioso-rd.html"><span class="i">09</span> Contenzioso R&amp;S</a>
-      <a href="fondo-nuove-competenze.html"><span class="i">10</span> Fondo nuove competenze</a>
-      <a href="accise-gas-naturale.html"><span class="i">11</span> Energia &amp; accise</a>
-    </div>
-    <div class="nav-group">
-      <div class="mono-label nav-group__h">Persona digitale</div>
-      <a href="reputazione-digitale.html"><span class="i">12</span> Reputazione digitale</a>
-      <a href="truffe-online.html"><span class="i">13</span> Truffe online &amp; finanziarie</a>
-    </div>
-    <div class="nav-group">
-      <div class="mono-label nav-group__h">Prodotti e piattaforme</div>
-      <a href="lex-risk-intelligence.html"><span class="i">14</span> LexRisk AI</a>
-      <a href="smart-platform.html"><span class="i">15</span> Smart Legal Platform</a>
-    </div>
-    <div class="nav-group">
-      <div class="mono-label nav-group__h">Pubblicazioni</div>
-      <a href="ai-governance-legal-tech.html"><span class="i">16</span> AI governance &amp; legal tech</a>
-      <a href="space-law.html"><span class="i">17</span> Diritto dello spazio</a>
-    </div>
-  </div>
-</div>
-</header>
-
-<div class="site-drawer" id="site-drawer">
-  <div class="shell">
-    <div class="drawer-group">
-      <a href="#approccio"><span>L'approccio</span><svg aria-hidden="true"><use href="#i-arrow"></use></svg></a>
-      <a href="#interventi"><span>Aree di intervento</span><svg aria-hidden="true"><use href="#i-arrow"></use></svg></a>
-      <a href="#prospetto"><span>Confronto</span><svg aria-hidden="true"><use href="#i-arrow"></use></svg></a>
-      <a href="#assistente"><span>Assistente AI</span><svg aria-hidden="true"><use href="#i-arrow"></use></svg></a>
-      <a href="#metodo"><span>Metodologia</span><svg aria-hidden="true"><use href="#i-arrow"></use></svg></a>
-      <a href="#contatto"><span>Contatti</span><svg aria-hidden="true"><use href="#i-arrow"></use></svg></a>
-    </div>
-    <div class="drawer-group">
-      <div class="mono-label drawer-group__h">Altre aree</div>
-      <a href="lex-risk-intelligence.html"><span>LexRisk AI</span><svg aria-hidden="true"><use href="#i-arrow"></use></svg></a>
-      <a href="space-law.html"><span>Diritto dello spazio</span><svg aria-hidden="true"><use href="#i-arrow"></use></svg></a>
-      <a href="pianificazione-successoria.html"><span>Pianificazione patrimoniale</span><svg aria-hidden="true"><use href="#i-arrow"></use></svg></a>
-      <a href="diritto-successorio.html"><span>Diritto successorio</span><svg aria-hidden="true"><use href="#i-arrow"></use></svg></a>
-      <a href="separazioni-patrimoniali.html"><span>Separazioni patrimoniali</span><svg aria-hidden="true"><use href="#i-arrow"></use></svg></a>
-      <a href="responsabilita-medica.html"><span>Responsabilità medica</span><svg aria-hidden="true"><use href="#i-arrow"></use></svg></a>
-    </div>
-    <div class="drawer-group">
-      <div class="mono-label drawer-group__h">Recapiti</div>
-      <a class="mono" href="tel:+393476457593"><span>+39 347 645 7593</span><svg aria-hidden="true"><use href="#i-phone"></use></svg></a>
-      <a href="mailto:avvfrancescolizzani@studiolegalelizzani.com"><span>Scrivi allo Studio</span><svg aria-hidden="true"><use href="#i-mail"></use></svg></a>
-    </div>
-  </div>
-</div>
-
-<main id="main">
-
-<section class="band ph blueprint-field">
-  <div class="shell">
-    <nav class="crumbs" aria-label="Percorso">
-      <a href="/">Home</a>
-      <span class="crumbs__sep" aria-hidden="true">/</span>
-      <a href="/#lexrisk">Prodotti</a>
-      <span class="crumbs__sep" aria-hidden="true">/</span>
-      <span aria-current="page">Smart Legal Platform</span>
-    </nav>
-
-    <div class="ph__grid" style="margin-top:var(--sp-10)">
+    <div class="footer__grid">
       <div>
-        <p class="eyebrow">Prodotto · Prodotti e piattaforme</p>
-        <h1 class="d2 ph__title" style="margin-top:var(--sp-5)">Consulenza Giuridica <em>Personalizzata, Automatica e Sempre Performante</em></h1>
-        
-        <p class="ph__lede">Non una consulenza generica e reattiva. Un sistema che apprende i tuoi obiettivi specifici, si adatta in tempo reale alle normative in evoluzione e produce analisi giuridiche precise — a costi radicalmente inferiori al mercato tradizionale.</p>
-        <div class="ph__cta">
-          <a class="btn btn--ink" href="#contatto">Richiedi un primo esame <svg class="icon-arrow" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
-          <a class="btn btn--outline" href="#interventi">Aree di intervento</a>
-        </div>
-        
+        <img src="logo-lizzani-reversed.svg" width="140" height="46" alt="Studio Legale Lizzani" style="height:34px;width:auto;">
+        <p style="margin-top:1rem;color:var(--p-inv-muted);max-width:36ch;line-height:1.5;">Legal counsel in Verona for companies, regulated markets and private matters.</p>
       </div>
-      <div class="ph__figs"></div>
-    </div>
-  </div>
-</section>
-
-<section class="band band--tight" style="padding-top:0">
-  <div class="shell">
-    <div class="spec">
-      <div class="spec__row"><span class="spec__k">Che cos'è</span><span class="spec__v">Piattaforma di consulenza continuativa: profilazione dell'organizzazione, mappa del rischio normativo e piano operativo, aggiornati al variare delle norme applicabili</span></div>
-      <div class="spec__row"><span class="spec__k">Stato</span><span class="spec__v"><span class="mono">Beta</span> · accesso su richiesta</span></div>
-      <div class="spec__row"><span class="spec__k">Chi assistiamo</span><span class="spec__v">Imprese e organizzazioni che operano in settori a forte densità normativa</span></div>
-      <div class="spec__row"><span class="spec__k">Ultima revisione</span><span class="spec__v"><span class="mono">24 agosto 2026</span></span></div>
-    </div>
-  </div>
-</section>
-
-<nav class="pagenav" aria-label="Sezioni di questa pagina">
-  <div class="shell pagenav__in"><a href="#approccio">L'approccio</a><a href="#interventi">Aree di intervento</a><a href="#prospetto">Confronto</a><a href="#assistente">Assistente AI</a><a href="#metodo">Metodologia</a></div>
-</nav>
-
-<section class="band" id="approccio">
-  <div class="shell">
-    <div class="rails">
-      <div class="rails__rail">
-        <span class="rail-num">§ 01</span>
-        <span class="rail-note">L'approccio<br>Metodo dello Studio</span>
-      </div>
-      <div class="rails__main">
-
-        <p class="eyebrow">Lo Studio</p>
-        <h2 class="d3" style="margin-top:var(--sp-5);max-width:22ch">Dall'analisi all'azione</h2>
-        <div class="prose" style="margin-top:var(--sp-8)">
-          <p>La piattaforma identifica l'esposizione normativa. Il passo successivo è strutturare un piano di azione concreto con l'Avv. Francesco Lizzani — una sessione strategica iniziale a costo contenuto e trasparente.</p>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-<section class="band" id="interventi" style="background:var(--paper-sunken)">
-  <div class="shell">
-    <div class="rails">
-      <div class="rails__rail">
-        <span class="rail-num">§ 02</span>
-        <span class="rail-note">Aree di intervento<br>4 capitoli</span>
-      </div>
-      <div class="rails__main">
-
-<div class="band-head band-head--split">
-  <p class="eyebrow band-head__eyebrow">Aree di intervento</p>
-  <h2 class="d3 band-head__title">Radicalmente diversa dalle alternative di mercato</h2>
-  <p class="h-lede band-head__lede">La consulenza legale tradizionale è costosa, generica e reattiva. Le piattaforme legal tech generaliste sono economiche ma prive di specializzazione reale. La Smart Platform di Studio Legale Lizzani risolve entrambi i problemi.</p>
-</div>
-
-        <div class="interventions">
-          <article class="area-card reveal">
-            <div class="area-card__top"><span class="area-card__num">01</span></div>
-            <h3 class="area-card__title">Personalizzazione Automatica</h3>
-            <p class="area-card__body">Il sistema apprende il profilo specifico del cliente — settore, dimensione, esposizione normativa, obiettivi — e genera analisi tagliate sulla sua situazione reale, non template standardizzati. Ogni output è unico.</p>
-            
-          </article>
-          <article class="area-card reveal">
-            <div class="area-card__top"><span class="area-card__num">02</span></div>
-            <h3 class="area-card__title">Specializzazione Tecnico-Giuridica</h3>
-            <p class="area-card__body">Sei aree di iperspecializzazione — EU AI Act & AI governance, Cybersecurity & NIS2, Diritto dello spazio, Crediti R&S, Diritto Tributario, Diritto Amministrativo — con competenza tecnica che permette di dialogare con CTO, CISO, consulenti fiscali e PA.</p>
-            
-          </article>
-          <article class="area-card reveal">
-            <div class="area-card__top"><span class="area-card__num">03</span></div>
-            <h3 class="area-card__title">Aggiornamento Continuo</h3>
-            <p class="area-card__body">Le normative evolvono — l'EU AI Act ha scadenze scaglionate fino al 2026, la L. 7/2023 prevede decreti attuativi, le guidelines ITU si aggiornano. La piattaforma segue queste evoluzioni e ricalibra automaticamente le priorità del cliente.</p>
-            
-          </article>
-          <article class="area-card reveal">
-            <div class="area-card__top"><span class="area-card__num">04</span></div>
-            <h3 class="area-card__title">Costi Decisamente Contenuti</h3>
-            <p class="area-card__body">L'automazione delle analisi preliminari e degli assessment normativi abbatte i costi della consulenza oraria tradizionale. L'expertise umana dell'Avv. Lizzani interviene dove il valore aggiunto è massimo — nelle decisioni strategiche.</p>
-            
-          </article>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-<section class="band" id="prospetto">
-  <div class="shell">
-    <div class="rails">
-      <div class="rails__rail">
-        <span class="rail-num">§ 03</span>
-        <span class="rail-note">Prospetti<br>Confronto</span>
-      </div>
-      <div class="rails__main">
-
-<div class="band-head band-head--split">
-  <p class="eyebrow band-head__eyebrow">Riferimenti tecnici</p>
-  <h2 class="d3 band-head__title">Un'offerta senza equivalenti</h2>
-  
-</div>
-
-        <div class="table-scroll" tabindex="0" role="region" aria-label="Un'offerta senza equivalenti — tabella scorrevole orizzontalmente">
-          <table class="dtable">
-            <caption class="sr-only">Un'offerta senza equivalenti</caption>
-            <thead><tr><th scope="col">Criterio</th><th scope="col">Consulenza tradizionale</th><th scope="col">Piattaforme legal tech generiche</th><th scope="col">Smart Platform Lizzani</th></tr></thead>
-            <tbody><tr><td class="cell-key">Personalizzazione dell'analisi</td><td class="cell-note">Alta, ma manuale</td><td class="cell-note">Template generici</td><td class="cell-note">Alta, automatica</td></tr><tr><td class="cell-key">Specializzazione AI · Space · Tributario · Amm.vo</td><td class="cell-note">Rara sul mercato</td><td class="cell-note">Assente</td><td class="cell-note">Iperspecializzazione</td></tr><tr><td class="cell-key">Aggiornamento normativo automatico</td><td class="cell-note">Manuale, a pagamento</td><td class="cell-note">Parziale</td><td class="cell-note">Continuo</td></tr><tr><td class="cell-key">Costo di accesso</td><td class="cell-note">Elevato (tariffa oraria)</td><td class="cell-note">Basso</td><td class="cell-note">Contenuto</td></tr><tr><td class="cell-key">Competenza tecnica (fisica, ingegneria)</td><td class="cell-note">Rarissima</td><td class="cell-note">Assente</td><td class="cell-note">Integrata</td></tr><tr><td class="cell-key">Adattamento agli obiettivi nel tempo</td><td class="cell-note">Ogni mandato separato</td><td class="cell-note">Assente</td><td class="cell-note">Evolutivo</td></tr></tbody>
-          </table>
-        </div>
-        <div class="data-note">
-          <span>Fonte: Prospetto già pubblicato sulla pagina corrispondente del sito</span>
-          <span>Ultima revisione: 24 agosto 2026</span>
-          <span class="data-note__caveat">Prospetto di sintesi predisposto dallo Studio a fini descrittivi del proprio servizio.</span>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-<section class="band" id="assistente">
-  <div class="shell">
-    <div class="rails">
-      <div class="rails__rail">
-        <span class="rail-num">§ 04</span>
-        <span class="rail-note">Accesso<br>Su richiesta</span>
-      </div>
-      <div class="rails__main">
-
-        <div class="panel panel--sunken">
-          <div class="row row--between" style="align-items:flex-start;gap:var(--sp-8)">
-            <div style="flex:1 1 22rem;min-width:0">
-              <p class="eyebrow">Accesso alla piattaforma</p>
-              <h2 class="d4" style="margin-top:var(--sp-4);max-width:24ch">In beta: accesso su richiesta e configurazione assistita</h2>
-              <div class="prose" style="margin-top:var(--sp-6);font-size:var(--t-md)">
-                <p>La piattaforma è in fase di prova. L'accesso viene aperto su richiesta e la configurazione iniziale — profilo dell'organizzazione, perimetro normativo, fonti da monitorare — è assistita dallo Studio: un profilo impostato male produce una mappa del rischio sbagliata, che è peggio di nessuna mappa.</p>
-                <p>Le componenti automatiche non sostituiscono in alcun caso la valutazione professionale: la restituiscono più in fretta e con meno lavoro manuale.</p>
-              </div>
-              <div style="margin-top:var(--sp-6)"></div>
-              <div style="margin-top:var(--sp-8)">
-                <a class="btn btn--ink" href="#contatto">Chiedi l'accesso <svg class="icon-arrow" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
-              </div>
-            </div>
-            <div style="flex:0 1 20rem;min-width:0">
-              <div class="callout callout--note">
-                <svg class="callout__icon" aria-hidden="true"><use href="#i-alert"></use></svg>
-                <p>Gli esiti prodotti dalla piattaforma sono <strong>strumenti di lavoro</strong> sottoposti alla verifica dell'avvocato incaricato. Non costituiscono parere legale autonomo.</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-<section class="band" id="metodo">
-  <div class="shell">
-    <div class="rails">
-      <div class="rails__rail">
-        <span class="rail-num">§ 05</span>
-        <span class="rail-note">Metodologia<br>3 fasi</span>
-      </div>
-      <div class="rails__main">
-
-<div class="band-head band-head--split">
-  <p class="eyebrow band-head__eyebrow">Metodologia</p>
-  <h2 class="d3 band-head__title">Tre fasi. Zero sprechi di tempo.</h2>
-  <p class="h-lede band-head__lede">La piattaforma opera secondo un ciclo continuo che trasforma le tue esigenze in azioni concrete — aggiornandosi ogni volta che il quadro normativo o i tuoi obiettivi evolvono.</p>
-</div>
-
-        <div class="steps"><div class="step"><span class="step__num">01 · Configurazione</span><div><h3 class="step__title">Profilazione Intelligente</h3><p class="step__body">La piattaforma acquisisce il profilo dell'operatore: settore, dimensione, attività (provider/deployer AI, operatore spaziale, investitore), esposizione normativa attuale e obiettivi strategici. Non un questionario generico — un assessment adattivo.</p></div></div><div class="step"><span class="step__num">02 · Analisi</span><div><h3 class="step__title">Risk Intelligence Map</h3><p class="step__body">Il sistema produce una mappa di esposizione normativa personalizzata: identifica le aree critiche, quantifica il rischio, genera una timeline delle scadenze rilevanti e prioritizza le azioni in base all'impatto e all'urgenza.</p></div></div><div class="step"><span class="step__num">03 · Azione</span><div><h3 class="step__title">Piano Operativo su Misura</h3><p class="step__body">La consulenza dell'Avv. Lizzani si attiva sui nodi critici identificati dal sistema — documentazione tecnica, contratti, procedure di compliance, contenziosi — con un piano d'azione preciso, tempificato e a costi trasparenti.</p></div></div></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="band closing" id="contatto">
-  <div class="shell">
-    <div class="closing__grid">
       <div>
-        <p class="eyebrow">Primo confronto</p>
-        <h2 class="d3" style="margin-top:var(--sp-5);max-width:20ch">Parliamone.</h2>
-        
-        <div class="row" style="margin-top:var(--sp-8)">
-          <a class="btn btn--ink" href="/#contatti">Scrivi allo Studio <svg class="icon-arrow" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
-          <a class="btn btn--outline mono" href="tel:+393476457593">
-            <svg aria-hidden="true"><use href="#i-phone"></use></svg> +39 347 645 7593
-          </a>
-        </div>
-        <p class="fine-print" style="margin-top:var(--sp-6);max-width:52ch">
-          Informazione resa ai sensi degli artt. 17 e 35 del Codice Deontologico Forense.
-          Nessuna informazione contenuta in questa pagina costituisce parere legale né promessa di risultato.
-        </p>
+        <p class="t-label">Firm</p>
+        <a href="index-en.html">Home</a>
+        <a href="index-en.html#practices">Practices</a>
+        <a href="#contact">Contact</a>
       </div>
-      <aside>
-        <div class="mono-label" style="padding-bottom:var(--sp-3);border-bottom:var(--bw-2) solid var(--rule-strong)">Aree correlate</div>
-        <a class="rel-link link-arrow" href="lex-risk-intelligence.html"><span>LexRisk AI</span><svg aria-hidden="true"><use href="#i-arrow"></use></svg></a><a class="rel-link link-arrow" href="space-law.html"><span>Diritto dello spazio</span><svg aria-hidden="true"><use href="#i-arrow"></use></svg></a><a class="rel-link link-arrow" href="pianificazione-successoria.html"><span>Pianificazione patrimoniale</span><svg aria-hidden="true"><use href="#i-arrow"></use></svg></a><a class="rel-link link-arrow" href="diritto-successorio.html"><span>Diritto successorio</span><svg aria-hidden="true"><use href="#i-arrow"></use></svg></a>
-      </aside>
-    </div>
-  </div>
-</section>
-
-</main>
-
-<footer class="site-foot reg-dark">
-  <div class="shell">
-    <div class="site-foot__top">
       <div>
-        <a href="/" aria-label="Studio Legale Lizzani — home" style="display:inline-block">
-          <img class="brand-full" src="logo-lizzani-reversed.svg?v=20260824-1" width="1200" height="340" alt="Studio Legale Lizzani — Law Firm" loading="lazy" decoding="async">
-        </a>
-        <p style="margin-top:var(--sp-6);max-width:36ch;font-size:var(--t-md);color:var(--chalk-400);line-height:var(--lh-relaxed)">
-          Diritto, scienza e innovazione al servizio del tuo progetto. Verona — operatività su tutto il territorio italiano ed europeo.
-        </p>
-        <div class="row" style="margin-top:var(--sp-6);gap:var(--sp-4)">
-          <a class="link-arrow" href="https://www.linkedin.com/in/francesco-lizzani-73433a231" target="_blank" rel="noopener me">LinkedIn <svg aria-hidden="true"><use href="#i-arrow-ne"></use></svg></a>
-        </div>
+        <p class="t-label">Practices</p>
+        <a href="technology-ai-en.html">Technology &amp; AI</a>
+        <a href="corporate-commercial-en.html">Corporate</a>
+        <a href="cybersecurity-data-en.html">Cyber &amp; Data</a>
+        <a href="disputes-regulatory-en.html">Disputes</a>
       </div>
-      <div class="foot-group">
-        <div class="mono-label foot-group__h">Questa pagina</div>
-        <a href="#approccio">L'approccio</a><a href="#interventi">Aree di intervento</a><a href="#prospetto">Confronto</a><a href="#assistente">Assistente AI</a><a href="#metodo">Metodologia</a><a href="#contatto">Contatti</a>
-      </div>
-      <div class="foot-group">
-        <div class="mono-label foot-group__h">Persona &amp; patrimonio</div>
-        <a href="pianificazione-successoria.html">Pianificazione patrimoniale</a><a href="diritto-successorio.html">Diritto successorio</a><a href="separazioni-patrimoniali.html">Separazioni patrimoniali</a><a href="responsabilita-medica.html">Responsabilità medica</a><a href="cittadinanza-iure-sanguinis.html">Cittadinanza iure sanguinis</a><a href="edilizia-e-proprieta.html">Edilizia &amp; proprietà</a><a href="immobiliare-pregio.html">Immobiliare di pregio</a>
-      </div>
-      <div class="foot-group">
-        <div class="mono-label foot-group__h">Impresa &amp; digitale</div>
-        <a href="accertamenti-fiscali.html">Accertamenti fiscali</a><a href="contenzioso-rd.html">Contenzioso R&amp;S</a><a href="fondo-nuove-competenze.html">Fondo nuove competenze</a><a href="accise-gas-naturale.html">Energia &amp; accise</a><a href="reputazione-digitale.html">Reputazione digitale</a><a href="truffe-online.html">Truffe online &amp; finanziarie</a>
-      </div>
-      <div class="foot-group">
-        <div class="mono-label foot-group__h">Prodotti &amp; pubblicazioni</div>
-        <a href="lex-risk-intelligence.html">LexRisk AI</a><a href="smart-platform.html">Smart Legal Platform</a><a href="ai-governance-legal-tech.html">AI governance &amp; legal tech</a><a href="space-law.html">Diritto dello spazio</a>
-      </div>
-      <div class="foot-group">
-        <div class="mono-label foot-group__h">Recapiti</div>
-        <a class="mono" href="tel:+393476457593">+39 347 645 7593</a>
+      <div>
+        <p class="t-label">Details</p>
+        <a href="tel:+393476457593">+39 347 645 7593</a>
         <a href="mailto:avvfrancescolizzani@studiolegalelizzani.com">Email</a>
-        <a href="mailto:francescolizzani@ordineavvocativrpec.it">PEC</a>
-        <a href="https://maps.google.com/?q=Via+Milone+6+Verona" target="_blank" rel="noopener">Via Milone n. 6, Verona</a>
+        <a href="privacy-policy.html">Privacy</a>
+        <a href="cookie-policy.html">Cookie</a>
       </div>
     </div>
-    <div class="site-foot__bottom">
-      <p class="site-foot__legal">
-        © <span data-year>2026</span> Studio Legale Lizzani · P.IVA 03984840235 · C.F. LZZFNC79B17D086U<br>
-        Avv. Francesco Lizzani — iscritto all'Ordine degli Avvocati di Verona. Informazione resa ai sensi degli artt. 17 e 35 del Codice Deontologico Forense.
-      </p>
-      <p class="site-foot__legal">
-        <a href="privacy-policy.html">Privacy policy</a> · <a href="cookie-policy.html">Cookie policy</a> ·
-        <a href="note-legali.html">Note legali</a> · <a href="#" data-cookie-open>Preferenze cookie</a>
-      </p>
+    <div class="footer__legal">
+      <p>© <span data-year>2026</span> Studio Legale Lizzani · P.IVA 03984840235<br>Avv. Francesco Lizzani, Verona Bar.</p>
+      <p><a href="note-legali.html">Legal notice</a></p>
     </div>
   </div>
 </footer>
-
-<button class="to-top" type="button" aria-label="Torna all'inizio della pagina">
-  <svg aria-hidden="true"><use href="#i-arrow-up"></use></svg>
-</button>
-
-<div class="cc" id="cookie-consent" hidden role="dialog" aria-modal="false"
-     aria-labelledby="cc-title" aria-describedby="cc-body">
-  <div class="cc__panel">
-    <div class="cc__main">
-      <p class="mono-label" id="cc-title">Cookie e misurazione</p>
-      <p class="cc__text" id="cc-body">Questo sito usa cookie tecnici, necessari al funzionamento. Con il tuo consenso utilizza anche un cookie di misurazione pubblicitaria di Meta, che consente di capire quali contenuti portano a un contatto. Puoi accettare, rifiutare o scegliere: senza il tuo consenso non viene attivato nulla oltre al necessario. Dettagli nella <a href="cookie-policy.html">cookie policy</a>.</p>
-      <div class="cc__choices" id="cc-choices" hidden>
-        <label class="cc__choice">
-          <input type="checkbox" checked disabled>
-          <span><strong>Necessari</strong> — funzionamento del sito, preferenza di lingua e memoria di questa scelta. Sempre attivi, non profilano.</span>
-        </label>
-        <label class="cc__choice">
-          <input type="checkbox" id="cc-marketing">
-          <span><strong>Misurazione pubblicitaria</strong> — Meta Pixel (<span class="mono">_fbp</span>, 3 mesi). Rileva le pagine viste e le richieste di contatto. Titolare del trattamento in contitolarità: Meta Platforms Ireland Ltd.</span>
-        </label>
-      </div>
-    </div>
-    <div class="cc__actions">
-      <button class="btn btn--ink btn--sm" type="button" data-cc="all">Accetta tutti</button>
-      <button class="btn btn--outline btn--sm" type="button" data-cc="none">Rifiuta</button>
-      <button class="btn btn--ghost btn--sm" type="button" data-cc="choose">Scegli</button>
-      <button class="btn btn--ink btn--sm" type="button" data-cc="save" hidden>Salva le scelte</button>
-    </div>
-  </div>
-</div>
-
-<script src="assets/site.js?v=20260824-3" defer></script>
-
-<script>
-/* ── Consenso preventivo ───────────────────────────────────────────────────
-   Nessuno script di terze parti è presente nel documento: viene creato solo
-   dopo un consenso esplicito. Rifiuto e chiusura sono equivalenti e nessuna
-   delle due attiva alcunché. La scelta è revocabile dal piè di pagina. */
-(function () {
-  var CHIAVE = 'slz-consenso-v1', PIXEL = '2816065722067998';
-  var box = document.getElementById('cookie-consent');
-  if (!box) return;
-  var scelte = document.getElementById('cc-choices');
-  var marketing = document.getElementById('cc-marketing');
-  var salva = box.querySelector('[data-cc="save"]');
-
-  function leggi() {
-    try { return JSON.parse(localStorage.getItem(CHIAVE) || 'null'); } catch (e) { return null; }
-  }
-  function scrivi(v) {
-    try { localStorage.setItem(CHIAVE, JSON.stringify(v)); } catch (e) {}
-  }
-  function attivaPixel() {
-    if (window.fbq) return;
-    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-    n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
-    n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
-    t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}
-    (window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
-    window.fbq('init', PIXEL); window.fbq('track', 'PageView');
-  }
-  function applica(c) { if (c && c.marketing) attivaPixel(); }
-  function chiudi() { box.hidden = true; }
-  function apri() {
-    box.hidden = false;
-    var c = leggi();
-    if (c && marketing) marketing.checked = !!c.marketing;
-  }
-
-  var corrente = leggi();
-  if (corrente) { applica(corrente); } else { apri(); }
-
-  box.addEventListener('click', function (e) {
-    var b = e.target.closest('[data-cc]');
-    if (!b) return;
-    var a = b.getAttribute('data-cc');
-    if (a === 'choose') {
-      scelte.hidden = false;
-      salva.hidden = false;
-      b.hidden = true;
-      return;
-    }
-    var c = { necessari: true, marketing: false, data: new Date().toISOString() };
-    if (a === 'all') c.marketing = true;
-    if (a === 'save') c.marketing = !!(marketing && marketing.checked);
-    scrivi(c); applica(c); chiudi();
-  });
-
-  document.addEventListener('click', function (e) {
-    var t = e.target.closest('[data-cookie-open]');
-    if (!t) return;
-    e.preventDefault();
-    if (scelte) scelte.hidden = false;
-    if (salva) salva.hidden = false;
-    var ch = box.querySelector('[data-cc="choose"]'); if (ch) ch.hidden = true;
-    apri();
-  });
-})();
-</script>
-
+<script type="module" src="assets/system.js"></script>
+<script type="module" src="assets/motion/motion.js"></script>
+<script src="site-assets/site.js?v=20261128" defer></script>
 </body>
 </html>

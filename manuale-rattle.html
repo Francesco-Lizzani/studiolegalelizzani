@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><title>Manuale di Rattle per principianti | Studio Legale Lizzani</title><meta name="description" content="Manuale gratuito per principianti su Rattle, il linguaggio di programmazione di Anthropic con prove formali di correttezza. A cura dell&#x27;Avv. Francesco Lizzani, Studio Legale Lizzani."><meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large"><link rel="canonical" href="https://studiolegalelizzani.com/manuale-rattle.html"><link rel="alternate" hreflang="it" href="https://studiolegalelizzani.com/manuale-rattle.html"><link rel="alternate" hreflang="en" href="https://studiolegalelizzani.com/rattle-manual-en.html"><link rel="alternate" hreflang="x-default" href="https://studiolegalelizzani.com/manuale-rattle.html"><link rel="icon" href="favicon.svg" type="image/svg+xml"><meta property="og:type" content="book"><meta property="og:title" content="Manuale di Rattle per principianti"><meta property="og:description" content="Manuale gratuito per principianti su Rattle, il linguaggio di programmazione di Anthropic con prove formali di correttezza. A cura dell&#x27;Avv. Francesco Lizzani, Studio Legale Lizzani."><meta property="og:url" content="https://studiolegalelizzani.com/manuale-rattle.html"><meta property="og:image" content="https://studiolegalelizzani.com/og-image.png"><script type="application/ld+json">{"@context":"https://schema.org","@type":"Book","name":"Manuale di Rattle per principianti","inLanguage":"it","author":{"@type":"Person","name":"Francesco Lizzani","jobTitle":"Avvocato"},"publisher":{"@type":"LegalService","name":"Studio Legale Lizzani","url":"https://studiolegalelizzani.com/"},"datePublished":"2026-12-21","url":"https://studiolegalelizzani.com/manuale-rattle.html"}</script>
+<meta name="author" content="Francesco Lizzani">
+
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#16130d);--ink:light-dark(#1f1a12,#f3ecdc);--y:light-dark(#f5bd17,#e0a800);--soft:light-dark(#fff3cb,#2b2413);--line:light-dark(#d9d2c2,#443b28);--red:light-dark(#b32714,#ff8a70);--code:#221c13}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Segoe UI",system-ui,sans-serif;overflow-x:clip}
+header{background:var(--y);color:#1f1a12;padding-top:clamp(28px,4vw,56px)}
+header div,nav,section,footer{padding-inline:max(16px,calc((100vw - 860px)/2))}
+h1,h2,h3,dt{font-family:"Segoe UI",system-ui,sans-serif;line-height:1.1}
+h1{font-size:clamp(34px,6vw,52px);font-weight:800;margin:0 0 12px;max-width:18ch}
+header p{font-size:19px;max-width:56ch;margin:0}header svg{display:block;width:100%;min-height:150px;margin-top:8px}
+header ol{list-style:none;margin:0;max-width:none;background:#2a2016;color:#fff;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px 24px;padding:20px max(16px,calc((100vw - 860px)/2))}
+header li b{display:block;font-weight:700;font-size:18px;color:#ffd04a}
+nav{scrollbar-width:thin;display:flex;gap:22px;overflow-x:auto;background:var(--bg);border-bottom:1px solid var(--line)}nav a{flex:none;white-space:nowrap;padding:13px 0;color:inherit;text-decoration:none;font-size:15px}nav a:hover{text-decoration:underline}
+@media(min-width:900px){nav{position:sticky;top:0;z-index:2}}
+section{padding-block:clamp(32px,5vw,56px);border-bottom:1px solid var(--line)}
+h2{font-size:clamp(27px,4vw,36px);margin:0 0 18px}h3{font-size:20px;margin:32px 0 8px}
+p,ul,ol{max-width:70ch}li{margin:5px 0}a{color:var(--red)}
+code{font-family:"Cascadia Mono",Consolas,"DejaVu Sans Mono",Menlo,monospace;font-size:.88em;overflow-wrap:anywhere}
+p code,li code,td code,dd code,summary code,.nota code{background:var(--soft);padding:1px 5px;border-radius:4px}
+figure{margin:16px 0;background:var(--code);color:#f7efdc;border-radius:8px;overflow:hidden}
+figcaption{display:flex;justify-content:space-between;align-items:center;min-height:44px;padding-left:16px;font-size:14px;color:#e5cf95;background:#352b1c}
+pre{margin:0;padding:14px 16px;overflow-x:auto;line-height:1.5}pre code{font-size:14.5px;overflow-wrap:normal}
+button{font:inherit;min-height:44px;padding:0 16px;border:0;background:none;color:#ffd04a;cursor:pointer}button:hover{text-decoration:underline}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.nota{background:var(--soft);padding:16px 18px;border-radius:8px;max-width:74ch}
+.regola{background:var(--y);color:#1f1a12;font-size:19px;font-weight:600;padding:16px 20px;border-radius:8px;max-width:none}
+table{width:100%;border-collapse:collapse;margin:14px 0}th,td{text-align:left;vertical-align:top;padding:9px 14px 9px 0;border-bottom:1px solid var(--line)}th{font-size:15px}
+details{margin:18px 0;border:1px solid var(--line);border-radius:8px;padding:0 16px}summary{cursor:pointer;padding:13px 0;font-weight:600}
+.giri{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.giri div{background:var(--soft);padding:14px;border-radius:8px}.giri span{display:block;font-size:15px}
+.bivio{display:grid;grid-template-columns:1fr 1fr;gap:16px}.bivio div{background:var(--soft);border-radius:8px;padding:18px}.bivio h3{margin:0 0 6px}.bivio p{margin:0}
+dl{display:grid;grid-template-columns:150px minmax(0,1fr);gap:10px 20px}dt{font-weight:600;line-height:1.5}dd{margin:0}
+footer{padding-block:28px;font-size:15px}
+.barra{background:#1f1a12;padding:10px max(16px,calc((100vw - 860px)/2));font-size:15px}.barra a{color:#f3ecdc;text-decoration:none}.barra a:hover{text-decoration:underline}.barra b{color:#ffd04a}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}.top>div{padding-inline:0}.lingua{flex:none;color:#1f1a12;font-weight:600;border:2px solid #1f1a12;border-radius:999px;padding:6px 14px;text-decoration:none}.lingua:hover{background:#1f1a12;color:#ffd04a}
+header p.by{font-size:16px;margin-top:14px}header p.by a{color:#1f1a12}
+.autore{border-left:6px solid var(--y);padding-left:clamp(16px,3vw,28px)}.firma b{display:block;font-size:24px;line-height:1.2}.firma{font-size:16px;color:var(--red);font-weight:600}
+.punti{list-style:none;padding:0;max-width:none;display:grid;grid-template-columns:1fr 1fr;gap:12px}.punti li{background:var(--soft);border-radius:8px;padding:14px 16px;margin:0}.punti b{display:block}
+@media(max-width:600px){.punti{grid-template-columns:1fr}header ol,.giri{grid-template-columns:1fr 1fr}.bivio,dl{grid-template-columns:1fr}dl{gap:2px}dd{margin-bottom:12px}table{font-size:15px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0 3px 8em}.stack td::before{content:attr(data-l);float:left;width:7.5em;margin-left:-8em;font-weight:600}}
+</style></head><body>
+<div class="barra"><a href="pubblicazioni.html"><b>Studio Legale Lizzani</b> · Pubblicazioni</a></div><header><div class="top"><div><h1>Manuale di Rattle per principianti</h1><p>Dal primo «ciao» a un programma di cui il computer dimostra la correttezza. In italiano, senza dare per scontato Rust.</p><p class="by">di <b>Francesco Lizzani</b>, avvocato · LegalTech e AI · <a href="#autore">chi è l'autore</a></p></div><a class="lingua" href="rattle-manual-en.html" lang="en" hreflang="en" >Read in English</a></div><svg viewBox="0 0 1240 240" role="img" aria-label="Un serpente a sonagli con il dorso a rombi"><polyline points="90,149.6 100,152.1 110,154.3 120,156.3 130,158.0 140,159.4 150,160.5 160,161.3 170,161.8 180,162.0 190,161.9 200,161.4 210,160.6 220,159.6 230,158.2 240,156.5 250,154.6 260,152.4 270,149.9 280,147.3 290,144.4 300,141.3 310,138.1 320,134.8 330,131.3 340,127.7 350,124.1 360,120.5 370,116.8 380,113.2 390,109.6 400,106.1 410,102.7 420,99.5 430,96.4 440,93.4 450,90.7 460,88.2 470,86.0 480,83.9 490,82.2 500,80.8 510,79.6 520,78.8 530,78.2 540,78.0 550,78.1 560,78.5 570,79.2 580,80.3 590,81.6 600,83.2 610,85.1 620,87.3 630,89.7 640,92.4 650,95.2 660,98.3 670,101.5 680,104.8 690,108.3 700,111.8 710,115.4 720,119.1 730,122.7 740,126.3 750,129.9 760,133.4 770,136.8 780,140.1 790,143.2 800,146.2 810,148.9 820,151.5 830,153.8 840,155.8 850,157.6 860,159.1 870,160.3 880,161.1 890,161.7 900,162.0 910,161.9 920,161.6 930,160.9 940,159.9 950,158.6 960,157.0 970,155.1 980,153.0 990,150.6 1000,148.0 1010,145.2 1020,142.1 1030,139.0 1040,135.6 1050,132.2 1060,128.6 1070,125.0 1080,121.4 1090,117.8 1100,114.1" transform="translate(0 16)" fill="none" stroke="#c98f00" stroke-width="74" stroke-linecap="round"/><polyline points="90,149.6 100,152.1 110,154.3 120,156.3 130,158.0 140,159.4 150,160.5 160,161.3 170,161.8 180,162.0 190,161.9 200,161.4 210,160.6 220,159.6 230,158.2 240,156.5 250,154.6 260,152.4 270,149.9 280,147.3 290,144.4 300,141.3 310,138.1 320,134.8 330,131.3 340,127.7 350,124.1 360,120.5 370,116.8 380,113.2 390,109.6 400,106.1 410,102.7 420,99.5 430,96.4 440,93.4 450,90.7 460,88.2 470,86.0 480,83.9 490,82.2 500,80.8 510,79.6 520,78.8 530,78.2 540,78.0 550,78.1 560,78.5 570,79.2 580,80.3 590,81.6 600,83.2 610,85.1 620,87.3 630,89.7 640,92.4 650,95.2 660,98.3 670,101.5 680,104.8 690,108.3 700,111.8 710,115.4 720,119.1 730,122.7 740,126.3 750,129.9 760,133.4 770,136.8 780,140.1 790,143.2 800,146.2 810,148.9 820,151.5 830,153.8 840,155.8 850,157.6 860,159.1 870,160.3 880,161.1 890,161.7 900,162.0 910,161.9 920,161.6 930,160.9 940,159.9 950,158.6 960,157.0 970,155.1 980,153.0 990,150.6 1000,148.0 1010,145.2 1020,142.1 1030,139.0 1040,135.6 1050,132.2 1060,128.6 1070,125.0 1080,121.4 1090,117.8 1100,114.1" fill="none" stroke="#b98a2e" stroke-width="74" stroke-linecap="round"/><polyline points="90,149.6 100,152.1 110,154.3 120,156.3 130,158.0 140,159.4 150,160.5 160,161.3 170,161.8 180,162.0 190,161.9 200,161.4 210,160.6 220,159.6 230,158.2 240,156.5 250,154.6 260,152.4 270,149.9 280,147.3 290,144.4 300,141.3 310,138.1 320,134.8 330,131.3 340,127.7 350,124.1 360,120.5 370,116.8 380,113.2 390,109.6 400,106.1 410,102.7 420,99.5 430,96.4 440,93.4 450,90.7 460,88.2 470,86.0 480,83.9 490,82.2 500,80.8 510,79.6 520,78.8 530,78.2 540,78.0 550,78.1 560,78.5 570,79.2 580,80.3 590,81.6 600,83.2 610,85.1 620,87.3 630,89.7 640,92.4 650,95.2 660,98.3 670,101.5 680,104.8 690,108.3 700,111.8 710,115.4 720,119.1 730,122.7 740,126.3 750,129.9 760,133.4 770,136.8 780,140.1 790,143.2 800,146.2 810,148.9 820,151.5 830,153.8 840,155.8 850,157.6 860,159.1 870,160.3 880,161.1 890,161.7 900,162.0 910,161.9 920,161.6 930,160.9 940,159.9 950,158.6 960,157.0 970,155.1 980,153.0 990,150.6 1000,148.0 1010,145.2 1020,142.1 1030,139.0 1040,135.6 1050,132.2 1060,128.6 1070,125.0 1080,121.4 1090,117.8 1100,114.1" fill="none" stroke="#d9ac4e" stroke-width="60" stroke-linecap="round"/><g transform="translate(135 158.7) rotate(8.0)"><path d="M-27 0 0-29 27 0 0 29z" fill="#fff0b8"/><path d="M-20 0 0-22 20 0 0 22z" fill="#2a2016"/><path d="M-8 0 0-9 8 0 0 9z" fill="#b98a2e"/></g><g transform="translate(189 161.9) rotate(-1.5)"><path d="M-27 0 0-29 27 0 0 29z" fill="#fff0b8"/><path d="M-20 0 0-22 20 0 0 22z" fill="#2a2016"/><path d="M-8 0 0-9 8 0 0 9z" fill="#b98a2e"/></g><g transform="translate(243 156.0) rotate(-10.7)"><path d="M-27 0 0-29 27 0 0 29z" fill="#fff0b8"/><path d="M-20 0 0-22 20 0 0 22z" fill="#2a2016"/><path d="M-8 0 0-9 8 0 0 9z" fill="#b98a2e"/></g><g transform="translate(297 142.3) rotate(-17.2)"><path d="M-27 0 0-29 27 0 0 29z" fill="#fff0b8"/><path d="M-20 0 0-22 20 0 0 22z" fill="#2a2016"/><path d="M-8 0 0-9 8 0 0 9z" fill="#b98a2e"/></g><g transform="translate(351 123.8) rotate(-20.0)"><path d="M-27 0 0-29 27 0 0 29z" fill="#fff0b8"/><path d="M-20 0 0-22 20 0 0 22z" fill="#2a2016"/><path d="M-8 0 0-9 8 0 0 9z" fill="#b98a2e"/></g><g transform="translate(405 104.4) rotate(-18.7)"><path d="M-27 0 0-29 27 0 0 29z" fill="#fff0b8"/><path d="M-20 0 0-22 20 0 0 22z" fill="#2a2016"/><path d="M-8 0 0-9 8 0 0 9z" fill="#b98a2e"/></g><g transform="translate(459 88.5) rotate(-13.6)"><path d="M-27 0 0-29 27 0 0 29z" fill="#fff0b8"/><path d="M-20 0 0-22 20 0 0 22z" fill="#2a2016"/><path d="M-8 0 0-9 8 0 0 9z" fill="#b98a2e"/></g><g transform="translate(513 79.3) rotate(-5.2)"><path d="M-27 0 0-29 27 0 0 29z" fill="#fff0b8"/><path d="M-20 0 0-22 20 0 0 22z" fill="#2a2016"/><path d="M-8 0 0-9 8 0 0 9z" fill="#b98a2e"/></g><g transform="translate(567 79.0) rotate(4.5)"><path d="M-27 0 0-29 27 0 0 29z" fill="#fff0b8"/><path d="M-20 0 0-22 20 0 0 22z" fill="#2a2016"/><path d="M-8 0 0-9 8 0 0 9z" fill="#b98a2e"/></g><g transform="translate(621 87.5) rotate(13.1)"><path d="M-27 0 0-29 27 0 0 29z" fill="#fff0b8"/><path d="M-20 0 0-22 20 0 0 22z" fill="#2a2016"/><path d="M-8 0 0-9 8 0 0 9z" fill="#b98a2e"/></g><g transform="translate(675 103.1) rotate(18.5)"><path d="M-27 0 0-29 27 0 0 29z" fill="#fff0b8"/><path d="M-20 0 0-22 20 0 0 22z" fill="#2a2016"/><path d="M-8 0 0-9 8 0 0 9z" fill="#b98a2e"/></g><g transform="translate(729 122.3) rotate(20.0)"><path d="M-27 0 0-29 27 0 0 29z" fill="#fff0b8"/><path d="M-20 0 0-22 20 0 0 22z" fill="#2a2016"/><path d="M-8 0 0-9 8 0 0 9z" fill="#b98a2e"/></g><g transform="translate(783 141.1) rotate(17.5)"><path d="M-27 0 0-29 27 0 0 29z" fill="#fff0b8"/><path d="M-20 0 0-22 20 0 0 22z" fill="#2a2016"/><path d="M-8 0 0-9 8 0 0 9z" fill="#b98a2e"/></g><g transform="translate(837 155.2) rotate(11.2)"><path d="M-27 0 0-29 27 0 0 29z" fill="#fff0b8"/><path d="M-20 0 0-22 20 0 0 22z" fill="#2a2016"/><path d="M-8 0 0-9 8 0 0 9z" fill="#b98a2e"/></g><g transform="translate(891 161.8) rotate(2.2)"><path d="M-27 0 0-29 27 0 0 29z" fill="#fff0b8"/><path d="M-20 0 0-22 20 0 0 22z" fill="#2a2016"/><path d="M-8 0 0-9 8 0 0 9z" fill="#b98a2e"/></g><g transform="translate(945 159.3) rotate(-7.4)"><path d="M-27 0 0-29 27 0 0 29z" fill="#fff0b8"/><path d="M-20 0 0-22 20 0 0 22z" fill="#2a2016"/><path d="M-8 0 0-9 8 0 0 9z" fill="#b98a2e"/></g><g transform="translate(999 148.3) rotate(-15.1)"><path d="M-27 0 0-29 27 0 0 29z" fill="#fff0b8"/><path d="M-20 0 0-22 20 0 0 22z" fill="#2a2016"/><path d="M-8 0 0-9 8 0 0 9z" fill="#b98a2e"/></g><g transform="translate(1053 131.1) rotate(-19.4)"><path d="M-27 0 0-29 27 0 0 29z" fill="#fff0b8"/><path d="M-20 0 0-22 20 0 0 22z" fill="#2a2016"/><path d="M-8 0 0-9 8 0 0 9z" fill="#b98a2e"/></g><ellipse cx="84" cy="150" rx="9" ry="19" fill="#2a2016"/><ellipse cx="71" cy="145" rx="9" ry="17" fill="#8a5a1c"/><ellipse cx="58" cy="140" rx="9" ry="15" fill="#2a2016"/><ellipse cx="45" cy="135" rx="9" ry="13" fill="#8a5a1c"/><ellipse cx="32" cy="130" rx="9" ry="11" fill="#2a2016"/><ellipse cx="19" cy="125" rx="9" ry="9" fill="#8a5a1c"/><g transform="translate(1100 114)"><path d="M70 0h34l14-9m-14 9 14 9" fill="none" stroke="#c22f1c" stroke-width="5" stroke-linecap="round"/><path d="M-30-37C10-62 78-40 84 0 78 40 10 62-30 37-18 14-18-14-30-37z" fill="#b98a2e"/><path d="M-30-30C10-50 66-34 74-6 40-16 0-14-30-8z" fill="#d9ac4e"/><circle cx="38" cy="-19" r="8" fill="#2a2016"/><circle cx="38" cy="19" r="8" fill="#2a2016"/></g></svg>
+<ol><li><b>Scrivi il codice</b>Funzioni, dati, cicli</li><li><b>Fai una promessa</b>Il contratto della funzione</li><li><b>Dimostrala</b>Spesso ci pensa una tattica</li><li><b>Esegui</b>Solo se la prova passa</li></ol></header>
+<nav aria-label="Capitoli"><a href="#inizio">Come usare questo manuale</a><a href="#cose">1. Che cos'è Rattle</a><a href="#installare">2. Installare Rattle su Windows</a><a href="#primo">3. Il primo programma</a><a href="#basi">4. Variabili, tipi e decisioni</a><a href="#possesso">5. Possesso e prestiti</a><a href="#dati">6. Creare i propri dati</a><a href="#liste">7. Liste, testo e funzioni al volo</a><a href="#progetto">8. Progetto: registro delle spese</a><a href="#puro">9. Il Rattle puro: che cosa cambia</a><a href="#contratti">10. I contratti</a><a href="#prova">11. La prima dimostrazione</a><a href="#cicli">12. Dimostrare un ciclo</a><a href="#invarianti">13. Tipi che non possono essere sbagliati</a><a href="#errori">14. Quando qualcosa non funziona</a><a href="#dopo">15. Un piano di studio</a><a href="#glossario">Glossario</a><a href="#autore">L'autore</a></nav><main><section id="inizio"><h2>Come usare questo manuale</h2>
+<p>Serve solo saper usare un computer e avere un'idea di che cosa sia un programma. Non serve conoscere Rust né la matematica delle dimostrazioni: le due cose arrivano un po' alla volta.</p>
+<p>Il percorso ha tre tappe. Nei capitoli 1-3 prepari il computer ed esegui il primo programma. Nei capitoli 4-8 impari a programmare nel <b>dialetto Rust</b>, la parte facile di Rattle. Nei capitoli 9-14 passi al <b>Rattle puro</b>, dove scrivi contratti e prove.</p>
+<p>Scrivi il codice a mano invece di incollarlo, poi rompilo apposta per vedere che errore dà. Le soluzioni degli esercizi sono chiuse: aprile solo dopo averci provato.</p>
+<div class="nota"><b>Che cosa è stato provato.</b> Rattle è uscito il 17 dicembre 2026 ed è un'anteprima di ricerca: può cambiare. I programmi completi dei capitoli 3-8 sono stati controllati con il compilatore Rust, che li accetta tutti, ma non eseguiti né provati con quello di Rattle. Gli esempi con contratti e prove (capitoli 9-14) seguono la documentazione ufficiale, ma non sono stati eseguiti. Se uno non passa, segui il capitolo 14.</div>
+</section>
+
+<section id="cose"><h2>1. Che cos'è Rattle</h2>
+<p>Rattle è un linguaggio di programmazione pubblicato da Anthropic. Assomiglia a Rust, ma aggiunge una possibilità: puoi scrivere che cosa una funzione promette e far <b>dimostrare</b> al computer che la promessa è mantenuta.</p>
+<h3>Test e dimostrazione</h3>
+<p>Un test controlla alcuni casi: <code>2 + 3</code> fa 5, <code>10 + 1</code> fa 11. Una dimostrazione vale per <em>tutti</em> i valori ammessi. Se la prova passa, non esiste un ingresso dimenticato che rompa la promessa.</p>
+<h3>I tre pezzi</h3>
+<table class="stack"><thead><tr><th>Pezzo</th><th>A che serve</th><th>Dove lo vedi</th></tr></thead><tbody>
+<tr><td>Rattle</td><td>Il linguaggio in cui scrivi il programma</td><td>File <code>.rt</code></td></tr>
+<tr><td>AnTT</td><td>Il linguaggio in cui scrivi promesse e prove</td><td>File <code>.antt</code> e testo tra le graffe dei contratti</td></tr>
+<tr><td>Modello x86</td><td>La descrizione matematica del processore su cui poggiano le prove</td><td>Dietro le quinte: da principiante non lo tocchi</td></tr></tbody></table>
+<h3>Che cosa non garantisce</h3>
+<ul><li>Dimostra quello che hai <b>scritto</b> nel contratto, non quello che avevi in mente. Un contratto sbagliato dà una prova inutile.</li>
+<li>Un programma verificato può ancora fermarsi perché finisce la memoria o lo stack.</li>
+<li>Gli autori dichiarano falle note e chiedono di non usarlo in produzione.</li></ul>
+</section>
+
+<section id="installare"><h2>2. Installare Rattle su Windows</h2>
+<p>Rattle funziona solo su Linux x86-64, con un processore che abbia le istruzioni AVX2. Su Windows puoi usare WSL, che fa girare Linux dentro Windows.</p>
+<h3>Passo 1: installa Ubuntu</h3>
+<p>Apri PowerShell come amministratore e scrivi:</p>
+<figure class="powershell"><figcaption>PowerShell<button type="button">Copia</button></figcaption><pre><code>wsl --install -d Ubuntu</code></pre></figure>
+<p>Riavvia se richiesto, apri Ubuntu dal menu Start e scegli nome utente e password. Avere già Docker Desktop non basta: il suo Linux interno non è fatto per lavorarci. Da qui in poi tutti i comandi vanno scritti <b>dentro Ubuntu</b>.</p>
+<h3>Passo 2: controlla il processore</h3>
+<figure class="sh"><figcaption>Terminale Ubuntu<button type="button">Copia</button></figcaption><pre><code>grep -qw avx2 /proc/cpuinfo &amp;&amp; echo &quot;AVX2 presente&quot; || echo &quot;AVX2 assente&quot;</code></pre></figure>
+<h3>Passo 3: scegli come avere il compilatore</h3>
+<table class="stack"><thead><tr><th>Strada</th><th>Pro</th><th>Contro</th></tr></thead><tbody>
+<tr><td>rattleup</td><td>Scarica il compilatore già pronto</td><td>Non è di Anthropic: ti fidi di chi ha preparato i file</td></tr>
+<tr><td>Sorgenti ufficiali</td><td>Arriva direttamente da Anthropic</td><td>4-6 ore su 12 core, con 32 GiB di memoria</td></tr></tbody></table>
+<p>Per imparare, la prima strada è la più pratica. Lo script si può leggere prima di eseguirlo:</p>
+<figure class="sh"><figcaption>Terminale Ubuntu<button type="button">Copia</button></figcaption><pre><code>curl -fsSL https://raw.githubusercontent.com/mikamika06/rattleup/main/install.sh -o install.sh
+less install.sh
+sh install.sh</code></pre></figure>
+<p>(Si esce da <code>less</code> con il tasto <code>q</code>.) Poi rendi il comando disponibile anche nelle prossime sessioni:</p>
+<figure class="sh"><figcaption>Terminale Ubuntu<button type="button">Copia</button></figcaption><pre><code>echo &#x27;export PATH=&quot;$HOME/.rattle/bin:$PATH&quot;&#x27; &gt;&gt; ~/.bashrc
+source ~/.bashrc</code></pre></figure>
+<p>Per la strada ufficiale segui <a href="https://github.com/anthropics/rattle/blob/HEAD/rattle/README.md#building-from-source">«Building from source»</a>. In quel caso userai Bazel al posto di <code>rattle-run</code>, il comando di questo manuale.</p>
+<h3>Passo 4: verifica</h3>
+<figure class="sh"><figcaption>Terminale Ubuntu<button type="button">Copia</button></figcaption><pre><code>rattle-run ~/.rattle/examples/hello.rt</code></pre></figure>
+<p>Se compare <code>hello</code>, sei pronto.</p>
+<h3>L'editor</h3>
+<p>Va bene qualsiasi editor di testo. Con Visual Studio Code e la sua estensione WSL puoi aprire la cartella di Ubuntu scrivendo <code>code .</code>. Colorare i file <code>.rt</code> come se fossero Rust è un buon ripiego.</p>
+</section>
+
+<section id="primo"><h2>3. Il primo programma</h2>
+<p>Crea una cartella di lavoro e un file:</p>
+<figure class="sh"><figcaption>Terminale Ubuntu<button type="button">Copia</button></figcaption><pre><code>mkdir -p ~/rattle-studio &amp;&amp; cd ~/rattle-studio
+nano ciao.rt</code></pre></figure>
+<p>Scrivi questo, poi salva (Ctrl+O, Invio) ed esci (Ctrl+X):</p>
+<figure class="rs"><figcaption>Rattle, dialetto Rust<button type="button">Copia</button></figcaption><pre><code>#![dialect(Rust)]
+
+fn main() {
+    println!(&quot;Ciao, Rattle!&quot;);
+}</code></pre></figure>
+<p>Eseguilo:</p>
+<figure class="sh"><figcaption>Terminale Ubuntu<button type="button">Copia</button></figcaption><pre><code>rattle-run ciao.rt</code></pre></figure>
+<h3>Riga per riga</h3>
+<ul><li><code>#![dialect(Rust)]</code> sceglie il dialetto Rust. Deve stare in cima al file.</li>
+<li><code>fn main()</code> definisce la funzione <code>main</code>, da cui parte ogni programma.</li>
+<li><code>println!</code> stampa una riga. Il punto esclamativo indica che è una macro, cioè un comando che genera codice.</li>
+<li>Le istruzioni finiscono con <code>;</code> e i blocchi stanno tra <code>{ }</code>.</li></ul>
+<h3>Con e senza prove</h3>
+<figure class="sh"><figcaption>Terminale Ubuntu<button type="button">Copia</button></figcaption><pre><code>rattle-run ciao.rt             # veloce, non controlla le prove
+rattle-run --proved ciao.rt    # controlla le prove, poi esegue</code></pre></figure>
+<p>Senza <code>--proved</code> Rattle non garantisce nulla, nemmeno per il codice normalmente sicuro. Usalo per provare al volo. Con <code>--proved</code>, un programma nel dialetto Rust viene dimostrato <b>sicuro per la memoria</b>: può ancora dare il risultato sbagliato, ma non corrompere la memoria.</p>
+<details><summary>Esercizio: stampa il tuo nome e la tua città su due righe</summary>
+<figure class="rs"><figcaption>Rattle, dialetto Rust<button type="button">Copia</button></figcaption><pre><code>#![dialect(Rust)]
+
+fn main() {
+    println!(&quot;Mi chiamo Anna&quot;);
+    println!(&quot;Vivo a Torino&quot;);
+}</code></pre></figure>
+</details>
+</section>
+
+<section id="basi"><h2>4. Variabili, tipi e decisioni</h2>
+<h3>Variabili</h3>
+<p>Una variabile si crea con <code>let</code> e di norma non cambia più. Se deve cambiare, aggiungi <code>mut</code>.</p>
+<figure class="rs"><figcaption>Rattle, dialetto Rust<button type="button">Copia</button></figcaption><pre><code>#![dialect(Rust)]
+
+fn main() {
+    let nome = &quot;Anna&quot;;
+    let mut punti = 10;
+    punti += 5;
+    println!(&quot;{nome} ha {punti} punti&quot;);
+}</code></pre></figure>
+<h3>I tipi più usati</h3>
+<table class="stack"><thead><tr><th>Tipo</th><th>Contiene</th><th>Esempio</th></tr></thead><tbody>
+<tr><td><code>u8</code></td><td>Interi da 0 a 255</td><td><code>200</code></td></tr>
+<tr><td><code>u32</code>, <code>u64</code></td><td>Interi senza segno più grandi</td><td><code>70_000</code></td></tr>
+<tr><td><code>i32</code></td><td>Interi con segno</td><td><code>-5</code></td></tr>
+<tr><td><code>usize</code></td><td>Posizioni e lunghezze</td><td><code>lista.len()</code></td></tr>
+<tr><td><code>f64</code></td><td>Numeri con la virgola</td><td><code>3.14</code></td></tr>
+<tr><td><code>bool</code></td><td>Vero o falso</td><td><code>true</code></td></tr>
+<tr><td><code>String</code>, <code>&amp;str</code></td><td>Testo posseduto, testo in prestito</td><td><code>"ciao"</code></td></tr></tbody></table>
+<p>Il compilatore spesso indovina il tipo. Per deciderlo tu, scrivilo dopo i due punti: <code>let eta: u8 = 30;</code>.</p>
+<h3>Funzioni</h3>
+<p>I parametri hanno sempre un tipo. Il risultato si dichiara con <code>-&gt;</code>. L'ultima espressione, <b>senza punto e virgola</b>, è il valore restituito.</p>
+<figure class="rs"><figcaption>Rattle, dialetto Rust<button type="button">Copia</button></figcaption><pre><code>#![dialect(Rust)]
+
+fn area(base: u32, altezza: u32) -&gt; u32 {
+    base * altezza
+}
+
+fn main() {
+    println!(&quot;Area: {}&quot;, area(4, 3));
+}</code></pre></figure>
+<h3>Scegliere con <code>if</code></h3>
+<p>In Rattle <code>if</code> produce un valore, quindi puoi assegnarlo o restituirlo.</p>
+<figure class="rs"><figcaption>Rattle, dialetto Rust<button type="button">Copia</button></figcaption><pre><code>#![dialect(Rust)]
+
+fn giudizio(voto: u8) -&gt; &amp;&#x27;static str {
+    if voto &gt;= 8 {
+        &quot;ottimo&quot;
+    } else if voto &gt;= 6 {
+        &quot;sufficiente&quot;
+    } else {
+        &quot;da recuperare&quot;
+    }
+}
+
+fn main() {
+    println!(&quot;7 è {}&quot;, giudizio(7));
+}</code></pre></figure>
+<p><code>&amp;'static str</code> significa «un testo fisso, scritto nel programma». Per ora prendilo come una formula.</p>
+<h3>Ripetere</h3>
+<figure class="rs"><figcaption>Rattle, dialetto Rust<button type="button">Copia</button></figcaption><pre><code>#![dialect(Rust)]
+
+fn main() {
+    // for: un numero noto di giri. 1..=3 comprende il 3, 1..3 no.
+    for i in 1..=3 {
+        println!(&quot;giro {i}&quot;);
+    }
+
+    // while: finché la condizione è vera
+    let mut conto = 3;
+    while conto &gt; 0 {
+        println!(&quot;{conto}...&quot;);
+        conto -= 1;
+    }
+    println!(&quot;via!&quot;);
+}</code></pre></figure>
+<details><summary>Esercizio: stampa i numeri da 1 a 15, ma «Fizz» per i multipli di 3, «Buzz» per quelli di 5 e «FizzBuzz» per entrambi</summary>
+<figure class="rs"><figcaption>Rattle, dialetto Rust<button type="button">Copia</button></figcaption><pre><code>#![dialect(Rust)]
+
+fn main() {
+    for n in 1..=15 {
+        if n % 15 == 0 {
+            println!(&quot;FizzBuzz&quot;);
+        } else if n % 3 == 0 {
+            println!(&quot;Fizz&quot;);
+        } else if n % 5 == 0 {
+            println!(&quot;Buzz&quot;);
+        } else {
+            println!(&quot;{n}&quot;);
+        }
+    }
+}</code></pre></figure>
+<p><code>%</code> dà il resto della divisione. Il caso 15 va controllato per primo, altrimenti non si arriverebbe mai lì.</p></details>
+</section>
+
+<section id="possesso"><h2>5. Possesso e prestiti</h2>
+<p>È l'idea più importante del linguaggio. Pensa a un libro: ha <b>un solo proprietario</b>, che può regalarlo o prestarlo.</p>
+<h3>Regalare: il valore si sposta</h3>
+<figure class="rs"><figcaption>Rattle, dialetto Rust<button type="button">Copia</button></figcaption><pre><code>#![dialect(Rust)]
+
+fn archivia(libro: String) {
+    println!(&quot;Archiviato: {libro}&quot;);
+}
+
+fn main() {
+    let libro = String::from(&quot;Il barone rampante&quot;);
+    archivia(libro);
+    // println!(&quot;{libro}&quot;);  // errore: libro non è più tuo
+}</code></pre></figure>
+<p>Togli <code>//</code> dall'inizio dell'ultima riga e il compilatore la rifiuta: il valore è passato ad <code>archivia</code>. I tipi piccoli come i numeri fanno eccezione, perché vengono copiati.</p>
+<h3>Prestare in lettura: <code>&amp;</code></h3>
+<figure class="rs"><figcaption>Rattle, dialetto Rust<button type="button">Copia</button></figcaption><pre><code>#![dialect(Rust)]
+
+fn lunghezza(testo: &amp;String) -&gt; usize {
+    testo.len()
+}
+
+fn main() {
+    let libro = String::from(&quot;Marcovaldo&quot;);
+    let n = lunghezza(&amp;libro);
+    println!(&quot;{libro} ha {n} lettere&quot;);
+}</code></pre></figure>
+<p><code>len()</code> conta i byte: coincide con le lettere finché non ci sono accenti.</p>
+<h3>Prestare in scrittura: <code>&amp;mut</code></h3>
+<figure class="rs"><figcaption>Rattle, dialetto Rust<button type="button">Copia</button></figcaption><pre><code>#![dialect(Rust)]
+
+fn aggiungi_punto(testo: &amp;mut String) {
+    testo.push(&#x27;.&#x27;);
+}
+
+fn main() {
+    let mut frase = String::from(&quot;Fine&quot;);
+    aggiungi_punto(&amp;mut frase);
+    println!(&quot;{frase}&quot;);
+}</code></pre></figure>
+<h3>La regola da ricordare</h3>
+<p class="regola">In ogni momento: o molti prestiti in lettura, o uno solo in scrittura. Mai insieme.</p>
+<p>Così nessuno legge un dato mentre un altro lo cambia. In Rattle questa regola conta doppio: è ciò che permette al compilatore di dimostrare da solo quasi tutta la parte sulla memoria.</p>
+<details><summary>Esercizio: scrivi <code>raddoppia(n: &amp;mut u32)</code>, che raddoppia il numero ricevuto</summary>
+<figure class="rs"><figcaption>Rattle, dialetto Rust<button type="button">Copia</button></figcaption><pre><code>#![dialect(Rust)]
+
+fn raddoppia(n: &amp;mut u32) {
+    *n *= 2;
+}
+
+fn main() {
+    let mut x = 21;
+    raddoppia(&amp;mut x);
+    println!(&quot;{x}&quot;);
+}</code></pre></figure>
+<p>L'asterisco davanti a <code>n</code> vuol dire «il valore a cui punta il prestito».</p></details>
+</section>
+
+<section id="dati"><h2>6. Creare i propri dati</h2>
+<h3><code>struct</code>: più campi insieme</h3>
+<figure class="rs"><figcaption>Rattle, dialetto Rust<button type="button">Copia</button></figcaption><pre><code>#![dialect(Rust)]
+
+struct Libro {
+    titolo: String,
+    pagine: u32,
+}
+
+impl Libro {
+    fn nuovo(titolo: &amp;str, pagine: u32) -&gt; Libro {
+        Libro { titolo: titolo.to_string(), pagine }
+    }
+
+    fn e_lungo(&amp;self) -&gt; bool {
+        self.pagine &gt; 300
+    }
+}
+
+fn main() {
+    let l = Libro::nuovo(&quot;La coscienza di Zeno&quot;, 450);
+    println!(&quot;{}: lungo? {}&quot;, l.titolo, l.e_lungo());
+}</code></pre></figure>
+<p>Nel blocco <code>impl</code> stanno le funzioni legate al tipo. Con <code>&amp;self</code> il metodo prende in prestito l'oggetto.</p>
+<h3><code>enum</code> e <code>match</code>: una scelta tra varianti</h3>
+<figure class="rs"><figcaption>Rattle, dialetto Rust<button type="button">Copia</button></figcaption><pre><code>#![dialect(Rust)]
+
+enum Forma {
+    Cerchio(f64),
+    Rettangolo { base: f64, altezza: f64 },
+}
+
+fn area(forma: &amp;Forma) -&gt; f64 {
+    match forma {
+        Forma::Cerchio(raggio) =&gt; 3.14159 * raggio * raggio,
+        Forma::Rettangolo { base, altezza } =&gt; base * altezza,
+    }
+}
+
+fn main() {
+    let forme = [Forma::Cerchio(1.0), Forma::Rettangolo { base: 2.0, altezza: 3.5 }];
+    for f in &amp;forme {
+        println!(&quot;{:.2}&quot;, area(f));
+    }
+}</code></pre></figure>
+<p><code>match</code> ti obbliga a trattare tutte le varianti: se ne dimentichi una, il programma non compila.</p>
+<h3>Quando un valore può mancare: <code>Option</code></h3>
+<p>Non esiste il «null». Un valore che può mancare è <code>Some(valore)</code> oppure <code>None</code>.</p>
+<figure class="rs"><figcaption>Rattle, dialetto Rust<button type="button">Copia</button></figcaption><pre><code>#![dialect(Rust)]
+
+fn primo_pari(numeri: &amp;[u32]) -&gt; Option&lt;u32&gt; {
+    for &amp;n in numeri {
+        if n % 2 == 0 {
+            return Some(n);
+        }
+    }
+    None
+}
+
+fn main() {
+    match primo_pari(&amp;[3, 7, 8, 10]) {
+        Some(n) =&gt; println!(&quot;Trovato {n}&quot;),
+        None =&gt; println!(&quot;Nessun pari&quot;),
+    }
+}</code></pre></figure>
+<h3>Quando qualcosa può fallire: <code>Result</code></h3>
+<figure class="rs"><figcaption>Rattle, dialetto Rust<button type="button">Copia</button></figcaption><pre><code>#![dialect(Rust)]
+
+fn dividi(a: u32, b: u32) -&gt; Result&lt;u32, String&gt; {
+    if b == 0 {
+        return Err(String::from(&quot;divisione per zero&quot;));
+    }
+    Ok(a / b)
+}
+
+fn calcola() -&gt; Result&lt;u32, String&gt; {
+    let x = dividi(100, 5)?;
+    let y = dividi(x, 0)?;
+    Ok(y)
+}
+
+fn main() {
+    match calcola() {
+        Ok(n) =&gt; println!(&quot;Risultato: {n}&quot;),
+        Err(e) =&gt; println!(&quot;Errore: {e}&quot;),
+    }
+}</code></pre></figure>
+<p>Il <code>?</code> significa: «se è un errore, esci subito e restituiscilo; altrimenti dammi il valore».</p>
+</section>
+
+<section id="liste"><h2>7. Liste, testo e funzioni al volo</h2>
+<h3><code>Vec</code>: una lista che cresce</h3>
+<figure class="rs"><figcaption>Rattle, dialetto Rust<button type="button">Copia</button></figcaption><pre><code>#![dialect(Rust)]
+
+fn main() {
+    let mut voti: Vec&lt;u32&gt; = Vec::new();
+    voti.push(7);
+    voti.push(9);
+    voti.push(6);
+
+    let somma: u32 = voti.iter().sum();
+    println!(&quot;Primo: {}&quot;, voti[0]);
+    println!(&quot;Media: {:.2}&quot;, somma as f64 / voti.len() as f64);
+}</code></pre></figure>
+<p>Gli indici partono da 0. Nel dialetto Rust un indice fuori dalla lista ferma il programma (si dice che «va in panic»). Con <code>voti.get(10)</code> ottieni invece un <code>Option</code>.</p>
+<h3>Iteratori e closure</h3>
+<p>Una closure è una piccola funzione senza nome: <code>|n| n * 2</code>. Gli iteratori la applicano agli elementi.</p>
+<figure class="rs"><figcaption>Rattle, dialetto Rust<button type="button">Copia</button></figcaption><pre><code>#![dialect(Rust)]
+
+fn main() {
+    let numeri = vec![1, 2, 3, 4, 5, 6];
+    let quadrati_pari: Vec&lt;u32&gt; = numeri
+        .iter()
+        .filter(|n| *n % 2 == 0)
+        .map(|n| n * n)
+        .collect();
+    println!(&quot;{:?}&quot;, quadrati_pari);
+}</code></pre></figure>
+<p><code>filter</code> tiene solo alcuni elementi, <code>map</code> li trasforma, <code>collect</code> li raccoglie in una lista. <code>{:?}</code> stampa i dati in forma tecnica, comoda per i controlli.</p>
+<h3>Comportamenti comuni: i trait</h3>
+<p>Un trait è un elenco di metodi che tipi diversi possono offrire.</p>
+<figure class="rs"><figcaption>Rattle, dialetto Rust<button type="button">Copia</button></figcaption><pre><code>#![dialect(Rust)]
+
+trait Verso {
+    fn verso(&amp;self) -&gt; String;
+}
+
+struct Cane;
+struct Gatto;
+
+impl Verso for Cane {
+    fn verso(&amp;self) -&gt; String { String::from(&quot;bau&quot;) }
+}
+impl Verso for Gatto {
+    fn verso(&amp;self) -&gt; String { String::from(&quot;miao&quot;) }
+}
+
+fn ripeti&lt;T: Verso&gt;(animale: &amp;T) {
+    println!(&quot;{0} {0}&quot;, animale.verso());
+}
+
+fn main() {
+    ripeti(&amp;Cane);
+    ripeti(&amp;Gatto);
+}</code></pre></figure>
+<p><code>&lt;T: Verso&gt;</code> si legge «per qualsiasi tipo <code>T</code> che offra <code>Verso</code>».</p>
+</section>
+
+<section id="progetto"><h2>8. Progetto: registro delle spese</h2>
+<p>Mettiamo insieme struct, enum, liste ed errori. Gli importi sono in <b>centesimi interi</b>: con i numeri con la virgola, i soldi accumulano piccoli errori.</p>
+<figure class="rs"><figcaption>Rattle, dialetto Rust<button type="button">Copia</button></figcaption><pre><code>#![dialect(Rust)]
+
+enum Errore {
+    ImportoNullo,
+    FondiInsufficienti { servono: u64, disponibili: u64 },
+}
+
+struct Spesa {
+    voce: String,
+    centesimi: u64,
+}
+
+struct Registro {
+    saldo: u64,
+    spese: Vec&lt;Spesa&gt;,
+}
+
+fn euro(centesimi: u64) -&gt; String {
+    format!(&quot;{},{:02}&quot;, centesimi / 100, centesimi % 100)
+}
+
+impl Registro {
+    fn nuovo(saldo: u64) -&gt; Registro {
+        Registro { saldo, spese: Vec::new() }
+    }
+
+    fn spendi(&amp;mut self, voce: &amp;str, centesimi: u64) -&gt; Result&lt;(), Errore&gt; {
+        if centesimi == 0 {
+            return Err(Errore::ImportoNullo);
+        }
+        if centesimi &gt; self.saldo {
+            return Err(Errore::FondiInsufficienti {
+                servono: centesimi,
+                disponibili: self.saldo,
+            });
+        }
+        self.saldo -= centesimi;
+        self.spese.push(Spesa { voce: voce.to_string(), centesimi });
+        Ok(())
+    }
+}
+
+fn main() {
+    let mut registro = Registro::nuovo(5_000);
+
+    for (voce, importo) in [(&quot;pane&quot;, 350), (&quot;libro&quot;, 1_890), (&quot;treno&quot;, 9_900), (&quot;nulla&quot;, 0)] {
+        match registro.spendi(voce, importo) {
+            Ok(()) =&gt; println!(&quot;ok: {voce}&quot;),
+            Err(Errore::ImportoNullo) =&gt; println!(&quot;rifiutata {voce}: importo nullo&quot;),
+            Err(Errore::FondiInsufficienti { servono, disponibili }) =&gt; println!(
+                &quot;rifiutata {voce}: servono {}, disponibili {}&quot;,
+                euro(servono),
+                euro(disponibili)
+            ),
+        }
+    }
+
+    for s in &amp;registro.spese {
+        println!(&quot;{:&lt;8} {:&gt;7}&quot;, s.voce, euro(s.centesimi));
+    }
+    println!(&quot;Saldo: {}&quot;, euro(registro.saldo));
+}</code></pre></figure>
+<p>Il risultato atteso, ricavato leggendo il codice:</p>
+<figure class="out"><figcaption>Risultato atteso</figcaption><pre><code>ok: pane
+ok: libro
+rifiutata treno: servono 99,00, disponibili 27,60
+rifiutata nulla: importo nullo
+pane        3,50
+libro      18,90
+Saldo: 27,60</code></pre></figure>
+<p>Nota la riga <code>self.saldo -= centesimi</code>: è corretta solo perché prima abbiamo controllato i fondi. Qui ce lo ricordiamo noi. Nei prossimi capitoli lo chiederemo a Rattle.</p>
+<details><summary>Esercizio: aggiungi un metodo <code>totale(&amp;self) -&gt; u64</code> che sommi le spese</summary>
+<p>Va dentro <code>impl Registro</code>:</p>
+<figure class="frag"><figcaption>Rattle, dialetto Rust<button type="button">Copia</button></figcaption><pre><code>fn totale(&amp;self) -&gt; u64 {
+    self.spese.iter().map(|s| s.centesimi).sum()
+}</code></pre></figure>
+</details>
+</section>
+
+<section id="puro"><h2>9. Il Rattle puro: che cosa cambia</h2>
+<p>Togli <code>#![dialect(Rust)]</code> e sei nel Rattle vero. La sintassi resta quasi uguale, ma le regole sono più severe: dove il dialetto controlla <em>durante</em> l'esecuzione, il Rattle puro chiede una prova <em>prima</em>.</p>
+<table class="stack"><thead><tr><th>Scrivi</th><th>Nel dialetto Rust</th><th>Nel Rattle puro devi dimostrare che</th></tr></thead><tbody>
+<tr><td><code>a + b</code>, <code>a - b</code></td><td>Panic se esce dai limiti</td><td>Il risultato sta nel tipo</td></tr>
+<tr><td><code>a / b</code></td><td>Panic se <code>b</code> è zero</td><td><code>b</code> non è zero</td></tr>
+<tr><td><code>lista[i]</code></td><td>Panic se <code>i</code> è fuori</td><td><code>i</code> è dentro la lista</td></tr>
+<tr><td><code>n as u8</code></td><td>Tronca il numero</td><td>Il numero ci sta</td></tr>
+<tr><td>Conti con <code>f64</code></td><td>Possono dare NaN</td><td>Il risultato non è NaN</td></tr></tbody></table>
+<p>NaN significa «non è un numero»: è il risultato, per esempio, di zero diviso zero con la virgola.</p>
+<p>Attenzione: nel Rattle puro compilato <b>senza</b> prove questi controlli non li fa nessuno. Usa sempre <code>--proved</code> per arrivare al risultato finale.</p>
+<h3>I valori non si buttano via da soli</h3>
+<p>Nel Rattle puro un tipo creato da te è <b>lineare</b>: va consumato esattamente una volta e lasciarlo uscire di scena è un errore. Per il comportamento abituale aggiungi <code>#[derive(Drop)]</code>:</p>
+<figure class="rattle"><figcaption>Rattle<button type="button">Copia</button></figcaption><pre><code>#[derive(Drop)]
+struct Pausa {
+    finita: bool,
+}</code></pre></figure>
+<h3>Il panic è definitivo</h3>
+<p>Un panic chiude subito il programma, senza eseguire le pulizie finali. Non si può intercettare.</p>
+</section>
+
+<section id="contratti"><h2>10. I contratti</h2>
+<p>Un contratto è un patto. Chi chiama la funzione garantisce la condizione <code>requires</code>. In cambio la funzione garantisce <code>ensures</code>.</p>
+<figure class="rattle"><figcaption>Rattle<button type="button">Copia</button></figcaption><pre><code>#[total]
+fn somma(a: u8, b: u8) -&gt; u8
+    requires { a + b &lt; 256 }
+    ensures { result ≡ a + b }
+{
+    a + b
+}</code></pre></figure>
+<p>In italiano: «se mi dai due numeri la cui somma è minore di 256, ti restituisco esattamente la loro somma; non vado in panic e finisco sempre».</p>
+<p>Il testo tra le graffe non viene mai eseguito ed è matematica vera: lì <code>a + b</code> non ha limiti, mentre nel codice un <code>u8</code> arriva solo a 255. Per questo <code>requires</code> serve.</p>
+<h3>Le parole del patto</h3>
+<table class="stack"><thead><tr><th>Scrivi</th><th>Vuol dire</th></tr></thead><tbody>
+<tr><td><code>requires { P }</code></td><td>Chi chiama deve dimostrare P</td></tr>
+<tr><td><code>ensures { Q }</code></td><td>Se la funzione ritorna, Q è vera</td></tr>
+<tr><td><code>result</code></td><td>Il valore restituito</td></tr>
+<tr><td><code>#[never_panics]</code></td><td>Non va mai in panic</td></tr>
+<tr><td><code>#[total]</code></td><td>Non va in panic e termina sempre</td></tr>
+<tr><td><code>#[unconfined]</code></td><td>Può stampare, leggere file, uscire dal programma</td></tr></tbody></table>
+<p>Una funzione <code>#[total]</code> non può stampare, perché una chiamata al sistema potrebbe bloccarsi.</p>
+<h3>I simboli</h3>
+<table class="stack"><thead><tr><th>Simbolo</th><th>Si legge</th></tr></thead><tbody>
+<tr><td><code>≡</code></td><td>è uguale a</td></tr>
+<tr><td><code>≤</code></td><td>è minore o uguale a</td></tr>
+<tr><td><code>×</code></td><td>e (valgono entrambe)</td></tr>
+<tr><td><code>⊎</code></td><td>oppure</td></tr>
+<tr><td><code>→</code></td><td>implica</td></tr>
+<tr><td><code>++</code></td><td>liste unite una dopo l'altra</td></tr></tbody></table>
+<p>Per i simboli speciali copia da questa tabella. Lascia sempre uno spazio attorno, perché AnTT leggerebbe <code>a+b</code> come un nome unico.</p>
+<h3>Parlare di ciò che cambia</h3>
+<p>Per un prestito in lettura <code>x.now</code> è il valore a cui punta. Per un <code>&amp;mut</code> ce ne sono due: <code>x.old</code> prima e <code>x.new</code> dopo. Ecco la promessa di <code>push</code>, «la lista nuova è la vecchia più l'elemento in fondo»:</p>
+<figure class="rattle"><figcaption>Rattle<button type="button">Copia</button></figcaption><pre><code>pub fn push(&amp;mut self, value: T)
+    ensures { self.new ≡ self.old ++ [ value ] }</code></pre></figure>
+<h3>Attento ai contratti deboli</h3>
+<p><code>ensures { result &lt; 256 }</code> su <code>somma</code> sarebbe vero ma inutile: lo soddisfa anche una funzione che restituisce sempre 0. Chiediti: <b>una versione sbagliata potrebbe rispettare questo contratto?</b> Se sì, va reso più preciso.</p>
+<details><summary>Esercizio: scrivi il contratto di <code>successivo(n: u8) -&gt; u8</code>, che restituisce il numero dopo</summary>
+<figure class="rattle"><figcaption>Rattle<button type="button">Copia</button></figcaption><pre><code>#[total]
+fn successivo(n: u8) -&gt; u8
+    requires { n &lt; 255 }
+    ensures { result ≡ n + 1 }
+{
+    n + 1
+}</code></pre></figure>
+<p>Serve <code>n &lt; 255</code> e non <code>n ≤ 255</code>: con 255 il risultato non starebbe in un <code>u8</code>.</p></details>
+</section>
+
+<section id="prova"><h2>11. La prima dimostrazione</h2>
+<p>Per le prove un solo file non basta: serve una cartella, chiamata <b>crate</b>.</p>
+<figure class="tree"><figcaption>Cartelle</figcaption><pre><code>somma/
+├── src/main.rt         il codice e i contratti
+├── specs/Lib.antt      le definizioni usate nei contratti (se servono)
+└── proofs/Lib.antt     le prove</code></pre></figure>
+<figure class="sh"><figcaption>Terminale Ubuntu<button type="button">Copia</button></figcaption><pre><code>mkdir -p somma/src somma/proofs</code></pre></figure>
+<p>In <code>somma/src/main.rt</code>:</p>
+<figure class="rattle"><figcaption>Rattle<button type="button">Copia</button></figcaption><pre><code>#![total]
+
+fn somma(a: u8, b: u8) -&gt; u8
+    requires { a + b &lt; 256 }
+    ensures { result ≡ a + b }
+{
+    a + b
+}
+
+fn main() -&gt; u8
+    ensures { result ≡ 42 }
+{
+    somma(40, 2)
+}</code></pre></figure>
+<p><code>#![total]</code> in cima applica <code>#[total]</code> a tutto il crate.</p>
+<p>In <code>somma/proofs/Lib.antt</code> una sola riga, che affida ogni obiettivo a una tattica automatica:</p>
+<figure class="antt"><figcaption>AnTT<button type="button">Copia</button></figcaption><pre><code>pub from Rattle.core.specs.Lemmas.Auto use auto as default_tactic</code></pre></figure>
+<p>Poi:</p>
+<figure class="sh"><figcaption>Terminale Ubuntu<button type="button">Copia</button></figcaption><pre><code>rattle-run --proved somma; echo &quot;uscita: $?&quot;</code></pre></figure>
+<p><code>main</code> non stampa nulla, perché è totale: il risultato è il codice di uscita del programma, che dovrebbe essere 42.</p>
+<h3>Che cosa è successo</h3>
+<ol><li>Il compilatore ha trasformato il codice in <b>obiettivi</b>: la somma sta in un <code>u8</code>; il risultato è <code>a + b</code>; chi chiama rispetta <code>requires</code>; <code>main</code> restituisce 42.</li>
+<li>La tattica <code>auto</code> ha cercato una prova per ciascuno.</li>
+<li>AnTT ha controllato le prove. Solo a quel punto nasce l'eseguibile.</li></ol>
+<p class="regola">Rompilo apposta: cambia 40 in 254. Ora la somma fa 256 e non sta in un u8: la prova deve fallire e il programma non viene nemmeno creato.</p>
+<h3>Una definizione tutta tua</h3>
+<p>Per dire «il maggiore tra due numeri» serve una parola nuova. Si definisce in <code>specs/</code>. Crea un crate <code>massimo</code> con <code>specs/Lib.antt</code>:</p>
+<figure class="antt"><figcaption>AnTT<button type="button">Copia</button></figcaption><pre><code>from Prim.Native.Nat use ℕ
+from native.Bool use ltb
+from std.Bool use cond
+
+abbrev pub larger : ℕ → ℕ → ℕ
+larger x y = cond (ltb x y) y x</code></pre></figure>
+<p>Come si legge: <code>larger</code> prende due numeri naturali (<code>ℕ</code>) e ne dà uno. <code>cond c a b</code> vale <code>a</code> se <code>c</code> è vera, altrimenti <code>b</code>. <code>ltb x y</code> chiede se <code>x</code> è minore di <code>y</code>. In AnTT gli argomenti si scrivono senza parentesi né virgole.</p>
+<p>In <code>src/main.rt</code> la si usa come <code>specs.larger</code>:</p>
+<figure class="rattle"><figcaption>Rattle<button type="button">Copia</button></figcaption><pre><code>#![total]
+
+pub fn max(x: u8, y: u8) -&gt; u8
+    ensures { result ≡ specs.larger x y }
+{
+    if x &lt; y { y } else { x }
+}
+
+fn main() -&gt; u8
+    ensures { result ≡ 9 }
+{
+    max(4, 9)
+}</code></pre></figure>
+<h3>La stessa prova, scritta a mano</h3>
+<p>Di solito conviene cominciare dalla tattica automatica. Vale però la pena vedere una prova esplicita. In <code>proofs/Lib.antt</code>:</p>
+<figure class="antt"><figcaption>AnTT<button type="button">Copia</button></figcaption><pre><code>from RattleGenerated.Prelude use ThisTarget
+mod proofs ⦃this_target : ThisTarget⦄ where
+
+pub from Rattle.core.specs.Lemmas.Auto use auto as default_tactic
+
+use Rattle.massimo.crate.needs as needs
+from std.Logic use inl, inr
+
+pub max {𝓁} : needs.max-needs {𝓁}
+max = record { returns = λ known. elim known.if-x-y.branch [ inl way ↦ grind_qf | inr way ↦ grind_qf ] }</code></pre></figure>
+<ul><li>Le prime due righe sono fisse: copiale. <code>massimo</code> è il nome del crate, cioè della cartella.</li>
+<li><code>needs.max-needs</code> elenca gli obiettivi di <code>max</code>. La prova è un <code>record</code> che li riempie: qui c'è solo <code>returns</code>.</li>
+<li><code>known</code> contiene ciò che si sa in quel punto, come l'esito dell'<code>if</code>.</li>
+<li><code>elim … [ … | … ]</code> tratta i due casi, come un <code>match</code>. In ciascuno <code>grind_qf</code> cerca la prova da sola.</li></ul>
+<details><summary>Esercizio: crea il crate <code>minimo</code>, con la sua definizione e il suo contratto</summary>
+<p>In <code>specs/Lib.antt</code>, dopo gli stessi tre <code>from</code>:</p>
+<figure class="antt"><figcaption>AnTT<button type="button">Copia</button></figcaption><pre><code>abbrev pub smaller : ℕ → ℕ → ℕ
+smaller x y = cond (ltb x y) x y</code></pre></figure>
+<p>In <code>src/main.rt</code>:</p>
+<figure class="rattle"><figcaption>Rattle<button type="button">Copia</button></figcaption><pre><code>#![total]
+
+pub fn min(x: u8, y: u8) -&gt; u8
+    ensures { result ≡ specs.smaller x y }
+{
+    if x &lt; y { x } else { y }
+}
+
+fn main() -&gt; u8
+    ensures { result ≡ 4 }
+{
+    min(4, 9)
+}</code></pre></figure>
+<p>In <code>proofs/Lib.antt</code> comincia con la sola riga della tattica automatica.</p></details>
+</section>
+
+<section id="cicli"><h2>12. Dimostrare un ciclo</h2>
+<p>Un ciclo può fare un numero qualsiasi di giri, quindi la prova non può seguirli uno per uno. Serve un <b>invariante</b>: una frase vera all'inizio e ancora vera dopo ogni giro.</p>
+<h3>L'idea, a mano</h3>
+<p>Contiamo quante letture superano 5 nella lista 3, 9, 12. A ogni giro, <em>trovati finora + ancora da trovare</em> dà sempre lo stesso totale:</p>
+<div class="giri"><div><b>Inizio</b><span>0 trovati</span><span>2 da trovare in 3, 9, 12</span></div><div><b>Dopo il 3</b><span>0 trovati</span><span>2 da trovare in 9, 12</span></div><div><b>Dopo il 9</b><span>1 trovato</span><span>1 da trovare in 12</span></div><div><b>Dopo il 12</b><span>2 trovati</span><span>0 da trovare</span></div></div>
+<p>Alla fine non resta nulla da cercare, quindi i trovati <em>sono</em> il totale. Questo è un invariante.</p>
+<h3>Il crate <code>spikes</code></h3>
+<p>L'esempio viene dalla documentazione ufficiale; qui sono aggiunti <code>main</code> e le importazioni di <code>specs/Lib.antt</code>. In quel file si dice che cosa vuol dire «contare quelli sopra il limite»:</p>
+<figure class="antt"><figcaption>AnTT<button type="button">Copia</button></figcaption><pre><code>from RattleGenerated.Prelude use ℕ, List, [], cond, ltb, ◌∷◌, ◌+◌
+
+abbrev pub above : ℕ → List ℕ → ℕ
+above _ [] = 0
+above limit (x ∷ rest) = cond (ltb limit x) 1 0 + above limit rest</code></pre></figure>
+<p>Una lista vuota (<code>[]</code>) ne contiene 0. Una lista fatta di un primo elemento <code>x</code> e di un resto ne contiene 1 o 0, più quelli del resto.</p>
+<p>In <code>src/main.rt</code>:</p>
+<figure class="rattle"><figcaption>Rattle<button type="button">Copia</button></figcaption><pre><code>#![total]
+
+fn count_above(readings: &amp;[u32], limit: u32) -&gt; usize
+    ensures { result ≡ specs.above limit readings.now }
+{
+    let mut count = 0;
+    for &amp;x in readings {
+        if x &gt; limit {
+            count += 1;
+        }
+    }
+    count
+}
+
+fn main() -&gt; u8 {
+    if count_above(&amp;[3, 9, 12], 5) == 2 { 0 } else { 1 }
+}</code></pre></figure>
+<p>In <code>proofs/Invariants.antt</code> va l'invariante:</p>
+<figure class="antt"><figcaption>AnTT<button type="button">Copia</button></figcaption><pre><code>from RattleGenerated.Prelude use ThisTarget
+mod invariants ⦃this_target : ThisTarget⦄ where
+
+from Rattle.spikes.crate.given use count_above-given
+from Rattle.spikes.specs use above
+from Prim.Native.Nat use ℕ, ◌+◌, ◌-◌, ◌≤◌
+from native.List use length, take
+from std.Path use ◌≡◌
+
+abbrev pub count_above {𝓁} : count_above-given {𝓁, _}
+count_above = record {
+  loop-x = λ now. (now.count + above now.limit now.x-iterator ≡ above now.limit now.readings.now) × (now.count + length now.x-iterator ≤ length now.readings.now);
+}</code></pre></figure>
+<p><code>loop-x</code> è il ciclo la cui variabile è <code>x</code>. <code>now.x-iterator</code> è la lista di ciò che resta. Le due metà, unite da <code>×</code>, dicono:</p>
+<ol><li><b>trovati + da trovare = totale</b>, e da qui segue il contratto;</li>
+<li><b>trovati + elementi rimasti ≤ lunghezza della lista</b>, quindi <code>count += 1</code> non esce mai dai limiti.</li></ol>
+<p>In <code>proofs/Lib.antt</code> metti la solita riga della tattica automatica: secondo la documentazione chiude da sola gli obiettivi di <code>count_above</code>.</p>
+<h3>E se il ciclo non finisse mai?</h3>
+<p>Un <code>for</code> su una lista finisce di certo. Per un <code>while</code> dentro una funzione <code>#[total]</code> devi dare anche una <b>misura</b>: un numero che diminuisce a ogni giro. Per un ciclo che avanza con <code>index</code> su <code>bytes</code>, la misura è quanto manca alla fine:</p>
+<figure class="antt"><figcaption>AnTT<button type="button">Copia</button></figcaption><pre><code>loop-index-measure = λ now. length now.bytes - now.index</code></pre></figure>
+<h3>Come trovare un invariante</h3>
+<ol><li>Scrivi su carta i valori di tre o quattro giri.</li><li>Cerca la quantità che non cambia: spesso è «già fatto + da fare = totale».</li><li>Controlla che, quando il ciclo finisce, dia proprio il contratto.</li><li>Aggiungi i limiti che servono alle somme e agli indici.</li></ol>
+</section>
+
+<section id="invarianti"><h2>13. Tipi che non possono essere sbagliati</h2>
+<p>Anche un tipo può avere una promessa. Si scrive in un campo <code>ghost</code> («fantasma»), che esiste solo nelle prove.</p>
+<figure class="rattle"><figcaption>Rattle<button type="button">Copia</button></figcaption><pre><code>use std::marker::Model;
+
+#[derive(Drop)]
+pub struct Even {
+    n: u8,
+    ghost even: { n % 2 ≡ 0 },
+}
+
+impl Model for Even {
+    ghost Value = { ℕ };
+    ghost Even = { λ n. n };
+}
+
+impl Even {
+    #[total]
+    pub fn new() -&gt; Even
+        ensures { result ≡ 0 }
+    {
+        Even { n: 0 }
+    }
+}</code></pre></figure>
+<ul><li><b>L'invariante</b> <code>n % 2 ≡ 0</code> dice che ogni <code>Even</code> contiene un numero pari. Chi ne crea o modifica uno deve dimostrarlo; chi ne riceve uno può darlo per certo.</li>
+<li><b>Il modello</b> dice come i contratti vedono il tipo: qui, come un semplice numero. <code>λ n. n</code> è come la closure <code>|n| n</code>. Per questo <code>new</code> può dire <code>result ≡ 0</code>.</li></ul>
+<p>Ripensa al registro delle spese: «saldo più spese dà sempre la cifra iniziale» è proprio il tipo di frase che si può far rispettare così.</p>
+<h3>Un'affermazione a metà strada</h3>
+<p>Se più obiettivi hanno bisogno dello stesso fatto, scrivilo una volta con <code>prove!</code> nel corpo della funzione. Non viene eseguito: aggiunge un obiettivo e poi rende il fatto disponibile.</p>
+<figure class="rattle"><figcaption>Rattle<button type="button">Copia</button></figcaption><pre><code>let (left, right) = (a / 2, b / 2);
+prove! { left + right &lt; 256 };
+left + right</code></pre></figure>
+</section>
+
+<section id="errori"><h2>14. Quando qualcosa non funziona</h2>
+<p>All'inizio capita quasi sempre. Un obiettivo aperto è normale, non un fallimento. Parti da questa domanda: <b>l'obiettivo è vero, dati i fatti elencati?</b></p>
+<div class="bivio"><div><h3>No, è falso</h3><p>La tattica non c'entra. C'è un errore nel codice, manca un <code>requires</code>, oppure l'invariante è troppo debole. Prova con valori estremi: 0, 255, lista vuota.</p></div><div><h3>Sì, è vero</h3><p>La tattica non ce la fa da sola. Aggiungi un <code>prove!</code> intermedio, rendi più preciso l'<code>ensures</code> della funzione chiamata o scrivi la prova di quell'obiettivo.</p></div></div>
+<p>Chi chiama una funzione ne vede <b>solo il contratto</b>, mai il corpo. Se un fatto non è nell'<code>ensures</code>, per la prova non esiste.</p>
+<h3>Il punto interrogativo</h3>
+<p>In una prova puoi scrivere <code>?</code> dove non sai che cosa mettere. Rattle stampa che cosa serve lì e quali fatti hai a disposizione:</p>
+<figure class="antt"><figcaption>AnTT<button type="button">Copia</button></figcaption><pre><code>max = record { returns = λ known. ? }</code></pre></figure>
+<h3>Problemi comuni</h3>
+<table class="stack"><thead><tr><th>Sintomo</th><th>Causa probabile</th><th>Che cosa fare</th></tr></thead><tbody>
+<tr><td><code>rattle-run: command not found</code></td><td>Il PATH non è aggiornato</td><td>Ripeti il passo 3 dell'installazione</td></tr>
+<tr><td>«this is …, not Linux»</td><td>Non sei dentro Ubuntu</td><td>Apri Ubuntu dal menu Start</td></tr>
+<tr><td>Valore usato dopo essere stato spostato</td><td>L'hai regalato</td><td>Prestalo con <code>&amp;</code></td></tr>
+<tr><td>Errore <code>Scope</code> in un file <code>.antt</code></td><td>Manca un'importazione</td><td>Aggiungi la riga <code>from … use …</code> del nome che manca</td></tr>
+<tr><td><code>TypeMismatch</code></td><td>Hai dato una cosa di tipo diverso da quella attesa</td><td>Confronta «expected type» e «has type»</td></tr>
+<tr><td>Obiettivo <code>overflow_add-…</code></td><td>Una somma potrebbe uscire dai limiti</td><td>Aggiungi un <code>requires</code> o un limite all'invariante</td></tr>
+<tr><td>Obiettivo <code>in_bounds-…</code></td><td>Un indice potrebbe essere fuori</td><td>Dimostra che è minore della lunghezza</td></tr>
+<tr><td>Si chiude con <code>SIGILL</code></td><td>Panic</td><td>Cerca indici, divisioni, <code>unwrap</code></td></tr>
+<tr><td>Si chiude con <code>SIGTRAP</code></td><td>Stack esaurito</td><td>Cerca una ricorsione senza fine</td></tr></tbody></table>
+<h3>Non barare</h3>
+<p>Spesso si può far passare una prova indebolendo il contratto. Così però il programma resta sbagliato e tu credi che sia corretto. Cambia un contratto solo se capisci perché era sbagliato.</p>
+<h3>Farsi aiutare da un'IA</h3>
+<p>Rattle è pensato anche per questo: il repository contiene <a href="https://github.com/anthropics/rattle/tree/HEAD/skills">istruzioni pronte</a> da dare a un assistente. Una buona divisione dei compiti: il contratto lo scrivi e lo rileggi <b>tu</b>, la prova può cercarla l'IA, e AnTT controlla la prova. Che il contratto dica la cosa giusta, invece, non lo controlla nessuno al posto tuo.</p>
+</section>
+
+<section id="dopo"><h2>15. Un piano di studio</h2>
+<p>Un'ipotesi per chi ha circa un'ora al giorno. Passa avanti quando sai rifare gli esercizi senza guardare.</p>
+<table class="stack"><thead><tr><th>Settimana</th><th>Capitoli</th><th>Obiettivo</th></tr></thead><tbody>
+<tr><td>1</td><td>1-4</td><td>Scrivere FizzBuzz da zero</td></tr>
+<tr><td>2</td><td>5-6</td><td>Spiegare a voce la regola dei prestiti</td></tr>
+<tr><td>3</td><td>7-8</td><td>Aggiungere una funzione tua al registro delle spese</td></tr>
+<tr><td>4</td><td>9-11</td><td>Dimostrare una funzione senza cicli</td></tr>
+<tr><td>5-6</td><td>12-14</td><td>Dimostrare un ciclo con un invariante trovato da te</td></tr></tbody></table>
+<h3>Poi, in quest'ordine</h3>
+<ol><li><a href="https://github.com/anthropics/rattle/blob/HEAD/rattle/docs/GUIDE.md">La guida ufficiale</a>: breve, ora la capirai quasi tutta.</li>
+<li><a href="https://github.com/anthropics/rattle/blob/HEAD/rattle/tests/programs/README.md">I programmi di esempio</a>: comincia da <code>cat</code>, che dimostra proprietà su lettura e scrittura.</li>
+<li><a href="https://github.com/anthropics/rattle/blob/HEAD/antt/docs/primer.md">L'introduzione ad AnTT</a>: lunga e densa, da consultare a pezzi.</li>
+<li><a href="https://github.com/anthropics/rattle/blob/HEAD/rattle/docs/REFERENCE.md">Il reference</a>: per thread, <code>async</code>, SIMD e codice <code>unsafe</code>, che qui non trattiamo.</li></ol>
+<h3>Che cosa in Rattle non c'è</h3>
+<p>Mancano un gestore di pacchetti, le macro procedurali e parte della libreria standard. Gran parte della libreria è dimostrata sicura, ma senza contratti su <em>che cosa</em> calcola: alcune proprietà non si possono ancora dimostrare.</p>
+</section>
+
+<section id="glossario"><h2>Glossario</h2>
+<dl>
+<dt>AnTT</dt><dd>Il linguaggio e il controllore delle prove.</dd>
+<dt>Closure</dt><dd>Una piccola funzione senza nome, come <code>|n| n + 1</code>.</dd>
+<dt>Contratto</dt><dd>Ciò che una funzione pretende e promette.</dd>
+<dt>Crate</dt><dd>Una cartella con codice, specifiche e prove.</dd>
+<dt>Dialetto Rust</dt><dd>La modalità con meno obblighi, attivata da <code>#![dialect(Rust)]</code>.</dd>
+<dt>Ghost</dt><dd>Qualcosa che esiste solo nelle prove.</dd>
+<dt>Invariante</dt><dd>Una frase che resta sempre vera, in un ciclo o in un tipo.</dd>
+<dt>Lineare</dt><dd>Di un valore che va consumato esattamente una volta.</dd>
+<dt>Misura</dt><dd>Un numero che cala a ogni giro e dimostra che il ciclo finisce.</dd>
+<dt>Obiettivo</dt><dd>Un fatto che resta da dimostrare.</dd>
+<dt>Overflow</dt><dd>Un risultato che esce dai limiti del suo tipo.</dd>
+<dt>Panic</dt><dd>L'arresto immediato del programma per un errore.</dd>
+<dt>Tattica</dt><dd>Un comando che cerca una prova da solo, come <code>grind_qf</code>.</dd>
+<dt>Verdetto</dt><dd>L'esito finale: tutte le prove passano e nasce l'eseguibile.</dd>
+</dl>
+</section>
+
+<section id="autore"><h2>L'autore</h2>
+<div class="autore">
+<p class="firma"><b>Francesco Lizzani</b>Avvocato · LegalTech e intelligenza artificiale</p>
+<p>Francesco Lizzani è avvocato abilitato in Italia. Da oltre dieci anni assiste le imprese in materia commerciale, societaria, tecnologica, di protezione dei dati e regolamentare, con particolare attenzione a software, SaaS, cloud, API, licenze, governance dell'intelligenza artificiale e contratti complessi tra imprese.</p>
+<p>Unisce la pratica legale a un'esperienza diretta di tecnologia e sviluppo di prodotto. Accanto all'attività di avvocato progetta e costruisce sistemi LegalTech e di intelligenza artificiale.</p>
+<ul class="punti">
+<li><b>Diritto delle tecnologie</b>Software, SaaS, cloud, API e licenze</li>
+<li><b>Governance dell'AI</b>Regole e controlli per i sistemi di intelligenza artificiale</li>
+<li><b>Sistemi LegalTech e AI</b>Progettati e costruiti in prima persona</li>
+<li><b>Dal rischio al codice</b>Il rischio legale tradotto in requisiti tecnici, flussi di lavoro, controlli e processi verificabili</li>
+</ul>
+</div>
+</section>
+</main>
+<footer>Autore: Francesco Lizzani. Fonti: <a href="https://github.com/anthropics/rattle">repository ufficiale di Rattle</a> (Copyright 2026 Anthropic PBC, licenza Apache 2.0, da cui provengono alcuni esempi) e <a href="https://github.com/mikamika06/rattleup">rattleup</a>, progetto non ufficiale. Questo manuale non è una pubblicazione di Anthropic. Aggiornato al 21 dicembre 2026.</footer>
+<script>{
+for(const t of document.querySelectorAll('.stack')){const h=[...t.rows[0].cells].map(c=>c.textContent);for(const r of t.tBodies[0].rows)[...r.cells].forEach((c,i)=>c.dataset.l=h[i])}
+for(const b of document.querySelectorAll('figure button'))b.addEventListener('click',async()=>{const c=b.closest('figure').querySelector('code');try{await navigator.clipboard.writeText(c.textContent);b.textContent='Copiato'}catch{getSelection().selectAllChildren(c);b.textContent='Selezionato: premi Ctrl+C'}setTimeout(()=>b.textContent='Copia',2000)});
+}</script></body></html>

@@ -6,7 +6,7 @@ Questo file riassume il sito per gli assistenti conversazionali. Le informazioni
 
 - Recapiti: +39 347 645 7593 · avvfrancescolizzani@studiolegalelizzani.com · PEC francescolizzani@ordineavvocativrpec.it
 - Sede: Via Milone n. 6, 37139 Verona
-- Ultima revisione redazionale: 2026-08-30
+- Ultima revisione redazionale: 2026-12-21
 
 ## Practice groups per imprese innovative
 
@@ -50,6 +50,9 @@ Questo file riassume il sito per gli assistenti conversazionali. Le informazioni
 
 ## Pubblicazioni
 
+- [Elenco delle pubblicazioni](https://studiolegalelizzani.com/pubblicazioni.html): libri, manuali e analisi dello Studio, con versione inglese (https://studiolegalelizzani.com/publications-en.html).
+- [Manuale di Rattle per principianti](https://studiolegalelizzani.com/manuale-rattle.html): manuale gratuito in quindici capitoli su Rattle, il linguaggio di programmazione di Anthropic con prove formali di correttezza, a cura dell'Avv. Francesco Lizzani. Edizione inglese: [Rattle for beginners](https://studiolegalelizzani.com/rattle-manual-en.html). Dicembre 2026.
+- [Truffe nel trading online e “guadagni certi”](https://studiolegalelizzani.com/truffe-trading-online-guadagni-certi-tutela-banca-consob.html): Boiler rooms e pump & dump, strumenti contro gli autori all’estero, Verifica del Beneficiario (VoP), responsabilità della banca e degli organi di vigilanza CONSOB e Banca d’Italia. Aggiornato al 19 ottobre 2026.
 - [Bonifici tra parenti e amici](https://studiolegalelizzani.com/bonifici-parenti-amici-contestazioni-fisco.html): Tutela preventiva, contraddittorio, adesione, autotutela e ricorso per donazioni e prestiti tra privati. Aggiornato al 30 agosto 2026.
 - [Nuova Sabatini: revoca e tutela delle imprese](https://studiolegalelizzani.com/nuova-sabatini-revoca-contributi-tutela-imprese.html): Presupposti, controlli, cause di revoca, CUP sulle fatture, giurisdizione e difesa dalle richieste ministeriali di restituzione. Aggiornato al 30 agosto 2026.
 - [Protezione dei dati nel 2026](https://studiolegalelizzani.com/protezione-dati-2026-obblighi-sanzioni-plicum.html): Guida aggiornata su GDPR, Codice Privacy, NIS2, DORA, Data Act, AI Act, obblighi settoriali, sanzioni, checklist operativa e analisi critica del modello privacy-first di Plicum.

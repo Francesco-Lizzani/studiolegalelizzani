@@ -1,6 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
-  <title id="title">Lizzani</title>
-  <desc id="desc">Monogramma formato da due elle interconnesse</desc>
-  
-  <g transform="translate(106 106) scale(3.0)"><path d="M0 0H18V54H54V72H0Z" fill="#0F5468"/><path d="M100 100H82V46H46V28H100Z" fill="#0C0F12"/></g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="Lizzani">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0f6e6a"/>
+      <stop offset="100%" stop-color="#0e1116"/>
+    </linearGradient>
+  </defs>
+  <g transform="translate(5 2) scale(0.20 0.12)">
+    <path fill="url(#g)" d="M38 28 C38 10 58 2 78 8 C98 14 108 36 104 62 C100 92 86 122 68 158 C56 182 48 204 44 228 C40 204 34 178 32 152 C28 118 26 84 28 58 C30 40 32 28 38 28Z"/>
+  </g>
 </svg>
