@@ -6,60 +6,62 @@ Questo file riassume il sito per gli assistenti conversazionali. Le informazioni
 
 - Recapiti: +39 347 645 7593 · avvfrancescolizzani@studiolegalelizzani.com · PEC francescolizzani@ordineavvocativrpec.it
 - Sede: Via Milone n. 6, 37139 Verona
-- Ultima revisione redazionale: 2026-12-21
+- Ultima revisione redazionale: 2026-12-23
+- Elenco delle pubblicazioni: https://studiolegalelizzani.com/pubblicazioni.html (in inglese: https://studiolegalelizzani.com/publications-en.html)
 
-## Practice groups per imprese innovative
+## Competenze per le imprese
 
-- [Tecnologia e intelligenza artificiale](https://studiolegalelizzani.com/tecnologia-ai.html): AI Act, contratti software e cloud, dati, proprietà intellettuale, responsabilità e governance dei sistemi.
-- [Corporate e commerciale](https://studiolegalelizzani.com/corporate-commercial.html): governance, accordi tra soci, contratti B2B, partnership, investimenti e operazioni societarie.
-- [Cybersecurity e data governance](https://studiolegalelizzani.com/cybersecurity-data.html): NIS2, GDPR, incident response, supply chain ICT e contratti di sicurezza.
-- [Spazio e deep tech](https://studiolegalelizzani.com/spazio-deep-tech.html): attività spaziali, ricerca, dual use, proprietà intellettuale e contratti di missione.
-- [Energia e infrastrutture](https://studiolegalelizzani.com/energia-infrastrutture.html): autorizzazioni, regolazione, contratti di progetto, accise e contenzioso.
-- [Contenzioso e regolatorio](https://studiolegalelizzani.com/contenzioso-regolatorio.html): controversie civili, tributarie e amministrative e procedimenti davanti alle autorità.
-- Le sei landing hanno una versione inglese dedicata all'assistenza su questioni italiane e dell'Unione europea, collegata mediante hreflang.
+- [Tecnologia e intelligenza artificiale](https://studiolegalelizzani.com/tecnologia-ai.html): Assistenza legale su AI Act, software, SaaS, dati, licenze e responsabilità tecnologica per imprese in Italia e nell'Unione europea. Studio a Verona.
+- [Corporate e commerciale](https://studiolegalelizzani.com/corporate-commercial.html): Governance societaria, accordi tra soci, contratti B2B, partnership e operazioni straordinarie: assistenza alle imprese dallo Studio Legale Lizzani, Verona.
+- [Cybersecurity e data governance](https://studiolegalelizzani.com/cybersecurity-data.html): Assistenza legale su NIS2, GDPR, gestione degli incidenti, data governance e contratti cyber per imprese che operano in Italia e nell'Unione europea.
+- [Contenzioso e regolatorio](https://studiolegalelizzani.com/contenzioso-regolatorio.html): Contenzioso civile, tributario e amministrativo, procedimenti davanti alle autorità e gestione preventiva delle controversie. Studio Legale Lizzani, Verona.
+- [Spazio e deep tech](https://studiolegalelizzani.com/spazio-deep-tech.html): Contratti, autorizzazioni e proprietà intellettuale per attività spaziali, ricerca avanzata e tecnologie dual use in Italia e nell'Unione europea.
+- [Energia e infrastrutture](https://studiolegalelizzani.com/energia-infrastrutture.html): Autorizzazioni, contratti di progetto, regolazione, accise e contenzioso per progetti energetici e infrastrutturali in Italia. Studio Legale Lizzani, Verona.
+- Queste sei pagine hanno una versione inglese, collegata con hreflang.
 
-## Persona, patrimonio e famiglia
+## Persone, patrimonio e famiglia
 
-- [Pianificazione patrimoniale & successoria](https://studiolegalelizzani.com/pianificazione-successoria.html): Pianificazione patrimoniale e passaggio generazionale: patti di famiglia, trust, donazioni con riserva di usufrutto, polizze vita, tutela del coniuge, governance dell'impresa familiare. Studio Legale Lizzani, Verona.
-- [Diritto successorio](https://studiolegalelizzani.com/diritto-successorio.html): Studio Legale Lizzani – Verona: specializzazione in diritto delle successioni mortis causa. Tutela dei legittimari, azione di riduzione, accettazione con beneficio di inventario, dichiarazione di successione, divisione ereditaria, impugnazione del testamento.
-- [Separazioni patrimoniali](https://studiolegalelizzani.com/separazioni-patrimoniali.html): Separazioni e divorzi di imprenditori, professionisti, coppie con immobili multipli e partecipazioni societarie. Tutela del patrimonio in fase di crisi coniugale. Studio Legale Lizzani Verona.
-- [Responsabilità medica](https://studiolegalelizzani.com/responsabilita-medica.html): Errore chirurgico, danno da parto e neonatale, omessa diagnosi oncologica, danni gravi permanenti. Studio Legale Lizzani assiste pazienti e familiari nella tutela civile e penale in materia di responsabilità sanitaria (L. 24/2017 Gelli-Bianco).
-- [Cittadinanza iure sanguinis](https://studiolegalelizzani.com/cittadinanza-iure-sanguinis.html): Riconoscimento della cittadinanza italiana iure sanguinis per discendenti della diaspora italiana (Argentina, Brasile, USA, Uruguay). Pratica investitori (visto golden), residenza elettiva. Studio Legale Lizzani Verona.
+- [Pianificazione patrimoniale e successoria](https://studiolegalelizzani.com/pianificazione-successoria.html): Patti di famiglia, trust, donazioni con riserva di usufrutto e holding per organizzare il passaggio generazionale di impresa, immobili e patrimonio.
+- [Diritto successorio](https://studiolegalelizzani.com/diritto-successorio.html): Successioni legittime e testamentarie: quote di legittima, azione di riduzione, accettazione, dichiarazione, divisione e impugnazione del testamento.
+- [Separazioni e patrimoni familiari](https://studiolegalelizzani.com/separazioni-patrimoniali.html): Separazioni e divorzi con azienda, immobili e partecipazioni: regime patrimoniale, casa familiare, assegno e tutele urgenti. Studio Legale Lizzani, Verona.
+- [Responsabilità medica](https://studiolegalelizzani.com/responsabilita-medica.html): Errore chirurgico, danno da parto, omessa diagnosi, infezioni: perizia medico-legale, ATP, mediazione e causa civile ai sensi della L. 24/2017.
+- [Cittadinanza iure sanguinis](https://studiolegalelizzani.com/cittadinanza-iure-sanguinis.html): Riconoscimento della cittadinanza italiana per discendenza: verifica della linea, documenti esteri, linea materna, via consolare e via giudiziale.
 
-## Patrimonio immobiliare
+## Immobili
 
-- [Edilizia, urbanistica & proprietà](https://studiolegalelizzani.com/edilizia-e-proprieta.html): Permessi di costruire, SCIA, sanatorie, abusi edilizi, distanze legali, immissioni, espropriazioni e contenzioso TAR. Studio Legale Lizzani, Verona: assistenza di fronte alla Pubblica Amministrazione e ai vicini privati.
-- [Immobiliare di pregio](https://studiolegalelizzani.com/immobiliare-pregio.html): Compravendite di immobili di valore, seconde case sul Lago di Garda, vizi e difetti costruttivi, abusi e sanatorie, contenziosi condominiali di pregio. Assistenza per immobili su tutto il territorio italiano, isole comprese, in italiano, inglese e tedesco. Stu
+- [Edilizia, urbanistica e proprietà](https://studiolegalelizzani.com/edilizia-e-proprieta.html): Permessi, SCIA, sanatorie, abusi edilizi, distanze, immissioni ed espropri: assistenza verso Comune, TAR e confinanti. Studio Legale Lizzani, Verona.
+- [Immobiliare di pregio](https://studiolegalelizzani.com/immobiliare-pregio.html): Due diligence, preliminari, vizi costruttivi, difformità e vincoli paesaggistici per chi acquista o possiede immobili di valore, anche sul lago di Garda.
 
-## Impresa, fisco e innovazione
+## Fisco e incentivi
 
-- [Accertamenti fiscali & contenzioso tributario](https://studiolegalelizzani.com/accertamenti-fiscali.html): Difesa qualificata in accertamenti dell'Agenzia delle Entrate, PVC, cartelle esattoriali, contenzioso tributario per imprenditori e professionisti. Termine impugnazione: 60 giorni. Studio Legale Lizzani Verona.
-- [Credito d'imposta R&S — contenzioso](https://studiolegalelizzani.com/contenzioso-rd.html): Difesa legale e scientifica nei contenziosi tributari su crediti d'imposta Ricerca e Sviluppo. Studio Legale Lizzani affianca alla difesa giuridica la competenza tecnico-scientifica per contestare le pretese dell'Agenzia delle Entrate con la massima efficacia.
-- [Fondo Nuove Competenze](https://studiolegalelizzani.com/fondo-nuove-competenze.html): Fondo Nuove Competenze: recupera fino all'80% del costo del lavoro destinato alla formazione dei tuoi dipendenti. Studio Legale Lizzani ti affianca nella progettazione, presentazione e rendicontazione della domanda, con analisi AI preliminare della documentazi
-- [Accise sul gas naturale](https://studiolegalelizzani.com/accise-gas-naturale.html): Hai pagato l'addizionale regionale sulle accise del gas naturale (ARISGAN)? Potrebbe essere illegittima. Studio Legale Lizzani, in collaborazione con l'Avv. Fabio Campese, offre assistenza specializzata per il recupero delle somme versate. Prima consulenza gra
+- [Accertamenti fiscali](https://studiolegalelizzani.com/accertamenti-fiscali.html): Avviso di accertamento, PVC o cartella: esame dell'atto, adesione, ricorso alla Corte di giustizia tributaria e sospensione. Di regola il termine è 60 giorni.
+- [Contenzioso sul credito d'imposta R&S](https://studiolegalelizzani.com/contenzioso-rd.html): Difesa giuridica e tecnico-scientifica contro gli atti di recupero del credito d'imposta ricerca e sviluppo: criteri Frascati, ricorso e riversamento.
+- [Fondo Nuove Competenze](https://studiolegalelizzani.com/fondo-nuove-competenze.html): Ammissibilità, accordo sindacale, domanda, erogazione e rendicontazione del Fondo Nuove Competenze per la formazione dei lavoratori in orario di lavoro.
+- [Rimborso delle accise sul gas naturale (ARISGAN)](https://studiolegalelizzani.com/accise-gas-naturale.html): Rimborso dell'addizionale regionale sulle accise del gas naturale: verifica dei versamenti, della prescrizione e della via più adatta, istanza o giudizio.
 
-## Persona digitale
+## Tutela digitale
 
-- [Reputazione digitale](https://studiolegalelizzani.com/reputazione-digitale.html): Difendi la tua reputazione digitale con ReputaShield di Studio Legale Lizzani. Diffamazione online, hate speech, cyberbullismo, rimozione contenuti, risarcimento danni. Persone, professionisti, aziende e istituzioni. Verona.
-- [Truffe online & finanziarie](https://studiolegalelizzani.com/truffe-online.html): Crypto scam, finte piattaforme investimento, truffe sentimentali, frodi su bonifici, recovery legale qualificato. Studio Legale Lizzani Verona.
+- [Truffe online e finanziarie](https://studiolegalelizzani.com/truffe-online.html): Finto trading, crypto, romance scam e bonifici fraudolenti: richiamo dei fondi, ricorso ABF, querela e azioni civili. Senza promesse di recupero.
+- [Reputazione digitale](https://studiolegalelizzani.com/reputazione-digitale.html): Diffamazione online, recensioni false, diritto all'oblio e rimozione di contenuti: raccolta delle prove, segnalazioni DSA, azioni civili e querela.
 
-## Prodotti e piattaforme
+## Guide e analisi
 
-- [LexRisk AI · Risk Intelligence](https://studiolegalelizzani.com/lex-risk-intelligence.html): LexRisk AI: il primo sistema italiano di calcolo e monitoraggio del rischio legale fondato su AI, Machine Learning e Deep Learning. Workflow agentico, connessione real-time a normative e giurisprudenza. Offerta lancio €1.650/mese × 6 mesi. Studio Legale Lizzan
-- [Smart Legal Platform](https://studiolegalelizzani.com/smart-platform.html): La piattaforma di intelligenza giuridica di Studio Legale Lizzani: analisi normativa personalizzata e automatica su EU AI Act, Space Law e Crediti R&S. Un sistema che apprende il profilo dell'organizzazione e ne segue l'esposizione normativa nel tempo.
+- [Investimento crypto o trading sospetto: cosa fare subito](https://studiolegalelizzani.com/investimento-crypto-trading-sospetto-cosa-fare-subito.html): Prelievo bloccato o commissioni per riavere i tuoi soldi? Che cosa fare nelle prime ore, quali prove salvare e perché chiamare subito un avvocato.
+- [Truffe nel trading online e “guadagni certi”](https://studiolegalelizzani.com/truffe-trading-online-guadagni-certi-tutela-banca-consob.html): Truffa nel trading online: come agire contro gli autori all'estero, quando la banca deve rimborsare (VoP, anomalie, KYC) e i limiti dell'azione verso CONSOB.
+- [Truffe crypto e falsi investimenti online](https://studiolegalelizzani.com/truffe-finanziarie-online-crypto-asset-recovery.html): Falsi investimenti in criptovalute: come seguire il denaro, chiedere il richiamo dei bonifici e il sequestro, e quando valutare la responsabilità della banca.
+- [Bonifici tra parenti e amici](https://studiolegalelizzani.com/bonifici-parenti-amici-contestazioni-fisco.html): Come documentare donazioni e prestiti in famiglia prima del bonifico e come difendersi da questionari, accertamenti e cartelle. Aggiornato ad agosto 2026.
+- [Nuova Sabatini: revoca dei contributi](https://studiolegalelizzani.com/nuova-sabatini-revoca-contributi-tutela-imprese.html): Revoca della Nuova Sabatini: cause, controlli del MIMIT, CUP sulle fatture, giudice competente e termini per difendersi dalla richiesta di restituzione.
+- [Eredità, comunione dei beni e debiti di un figlio](https://studiolegalelizzani.com/eredita-comunione-beni-debiti-figlio-esecutore-testamentario.html): Se un erede è sposato in comunione dei beni o ha debiti, che cosa accade alla sua quota? Creditori, testamento, divisione ed esecutore testamentario.
+- [Distanze tra costruzioni: il vicino costruisce troppo vicino](https://studiolegalelizzani.com/distanze-costruzioni-tutela-proprieta.html): Distanze tra costruzioni, altezze e vedute: che cosa controllare e come fermare in tempo il cantiere del vicino, davanti al giudice civile o al TAR.
+- [Protezione dei dati nel 2026](https://studiolegalelizzani.com/protezione-dati-2026-obblighi-sanzioni-plicum.html): GDPR, NIS2, DORA, Data Act e AI Act: chi deve fare cosa nel 2026, quali sanzioni rischia e una checklist operativa. Aggiornato al 25 agosto 2026.
+- [EU AI Act e governance algoritmica](https://studiolegalelizzani.com/ai-governance-legal-tech.html): Analisi del Regolamento (UE) 2024/1689 sull'intelligenza artificiale: classificazione del rischio, obblighi, spiegabilità dei modelli e sanzioni.
+- [Diritto dello spazio](https://studiolegalelizzani.com/space-law.html): Trattati internazionali, detriti orbitali, sindrome di Kessler, spettro radio, risorse spaziali e responsabilità: analisi tecnico-giuridica.
+- [Manuale di Rattle per principianti](https://studiolegalelizzani.com/manuale-rattle.html): Manuale gratuito per principianti su Rattle, il linguaggio di Anthropic con prove formali di correttezza. In italiano, a cura dell'Avv. Francesco Lizzani.
 
-## Pubblicazioni
+## Strumenti
 
-- [Elenco delle pubblicazioni](https://studiolegalelizzani.com/pubblicazioni.html): libri, manuali e analisi dello Studio, con versione inglese (https://studiolegalelizzani.com/publications-en.html).
-- [Manuale di Rattle per principianti](https://studiolegalelizzani.com/manuale-rattle.html): manuale gratuito in quindici capitoli su Rattle, il linguaggio di programmazione di Anthropic con prove formali di correttezza, a cura dell'Avv. Francesco Lizzani. Edizione inglese: [Rattle for beginners](https://studiolegalelizzani.com/rattle-manual-en.html). Dicembre 2026.
-- [Investimento crypto o trading sospetto: cosa fare subito](https://studiolegalelizzani.com/investimento-crypto-trading-sospetto-cosa-fare-subito.html): guida rapida con i segnali d'allarme, le prime mosse con la banca, le prove da salvare e il termine per la querela. Aggiornato al 22 dicembre 2026.
-- [Truffe nel trading online e “guadagni certi”](https://studiolegalelizzani.com/truffe-trading-online-guadagni-certi-tutela-banca-consob.html): Boiler rooms e pump & dump, strumenti contro gli autori all’estero, Verifica del Beneficiario (VoP), responsabilità della banca e degli organi di vigilanza CONSOB e Banca d’Italia. Aggiornato al 19 ottobre 2026.
-- [Bonifici tra parenti e amici](https://studiolegalelizzani.com/bonifici-parenti-amici-contestazioni-fisco.html): Tutela preventiva, contraddittorio, adesione, autotutela e ricorso per donazioni e prestiti tra privati. Aggiornato al 30 agosto 2026.
-- [Nuova Sabatini: revoca e tutela delle imprese](https://studiolegalelizzani.com/nuova-sabatini-revoca-contributi-tutela-imprese.html): Presupposti, controlli, cause di revoca, CUP sulle fatture, giurisdizione e difesa dalle richieste ministeriali di restituzione. Aggiornato al 30 agosto 2026.
-- [Protezione dei dati nel 2026](https://studiolegalelizzani.com/protezione-dati-2026-obblighi-sanzioni-plicum.html): Guida aggiornata su GDPR, Codice Privacy, NIS2, DORA, Data Act, AI Act, obblighi settoriali, sanzioni, checklist operativa e analisi critica del modello privacy-first di Plicum.
-- [AI governance & legal tech](https://studiolegalelizzani.com/ai-governance-legal-tech.html): Analisi tecnico-giuridica del Regolamento (UE) 2024/1689 e del quadro normativo globale sull'intelligenza artificiale. Dalla classificazione del rischio alla governance algoritmica, dalla spiegabilità dei modelli alle implicazioni per il consulente legale.
-- [Diritto dello spazio](https://studiolegalelizzani.com/space-law.html): Analisi tecnico-giuridica del diritto spaziale internazionale ed europeo: dal corpus iuris spatialis alla Legge 7/2023 italiana. Meccanica orbitale, sindrome di Kessler, gestione dello spettro ITU, risorse spaziali e responsabilità. Studio Legale Lizzani — Avv
-- [Truffe finanziarie online e falsi investimenti](https://studiolegalelizzani.com/truffe-finanziarie-online-crypto-asset-recovery.html): Inquadramento delle APP fraud e degli strumenti di asset tracing, cooperazione internazionale, sequestro, analisi delle cripto-attività e responsabilità bancaria.
+- [LexRisk](https://studiolegalelizzani.com/lex-risk-intelligence.html): LexRisk è uno strumento interno dello Studio Legale Lizzani per organizzare fonti e materiali di analisi. Non sostituisce il parere dell'avvocato.
+- [Smart Legal Platform](https://studiolegalelizzani.com/smart-platform.html): Piattaforma tecnologica attivabile su richiesta, distinta dall'assistenza professionale ordinaria dello Studio Legale Lizzani di Verona.
 
 ## Note
 
