@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="en" data-type="service" data-radius="soft" data-buttons="tonal" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Legal-by-Design SaaS Architecture | Lizzani</title>
+<meta name="description" content="How to turn GDPR, NIS2, AI Act, DORA and Data Act duties into testable engineering controls, from product framing to the release of a SaaS platform.">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<meta name="theme-color" content="#fafbfc">
+<meta name="site-kind" content="other">
+<meta name="page-type" content="service">
+<meta name="author" content="Avv. Francesco Lizzani">
+<link rel="canonical" href="https://studiolegalelizzani.com/legal-by-design-software-architecture-saas.html">
+<link rel="alternate" hreflang="en" href="https://studiolegalelizzani.com/legal-by-design-software-architecture-saas.html">
+<link rel="alternate" hreflang="x-default" href="https://studiolegalelizzani.com/legal-by-design-software-architecture-saas.html">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="en_GB">
+<meta property="og:site_name" content="Studio Legale Lizzani">
+<meta property="og:title" content="Legal-by-design software architecture: how to build SaaS that is traceable, verifiable and faster to ship">
+<meta property="og:description" content="How to turn GDPR, NIS2, AI Act, DORA and Data Act duties into testable engineering controls, from product framing to the release of a SaaS platform.">
+<meta property="og:url" content="https://studiolegalelizzani.com/legal-by-design-software-architecture-saas.html">
+<meta property="og:image" content="https://studiolegalelizzani.com/assets/images/software-architecture-legal-by-design.webp">
+<meta property="og:image:width" content="1536">
+<meta property="og:image:height" content="864">
+<meta property="og:image:alt" content="Senior engineering and legal professionals reviewing SaaS architecture and compliance controls">
+<meta property="article:published_time" content="2026-09-07">
+<meta property="article:modified_time" content="2026-12-23">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400..700&family=Hanken+Grotesk:wght@400..600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/system.css">
+<link rel="stylesheet" href="assets/ui/cards.css">
+<link rel="stylesheet" href="assets/motion/motion.css">
+<link rel="stylesheet" href="assets/layout/layout.css">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+:root {
+  --p-bg: #fafbfc; --p-surface: #eef1f4; --p-ink: #0e1116; --p-muted: #5a6570;
+  --p-accent: #0f6e6a; --p-accent-ink: #ffffff; --p-action: #0e1116; --p-action-ink: #fafbfc;
+  --p-inv-bg: #0e1116; --p-inv-surface: #1a1f26; --p-inv-ink: #fafbfc; --p-inv-muted: #9aa3ad;
+  --p-inv-accent: #5ec4bf; --p-inv-accent-ink: #0e1116; --p-inv-action: #fafbfc; --p-inv-action-ink: #0e1116;
+  --font-display: "Newsreader", Georgia, serif;
+  --font-text: "Hanken Grotesk", system-ui, sans-serif;
+  --display-weight: 400;
+  --display-tracking: -0.018em;
+  --display-tracking-xl: -0.025em;
+  --ly-scale: 1.06;
+  --p-form-ok: #1f6b45;
+  --p-form-err: #a33a2c;
+}
+.article-body { max-width: 72ch; }
+.article-body img { max-width: 100%; height: auto; border-radius: 12px; margin: 1.5rem 0; }
+.art-body section { margin-top: 2.5rem; }
+.art-body .row { display: flex; flex-wrap: wrap; gap: .75rem; }
+.legal-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 1rem; margin: 1.5rem 0; }
+.legal-card { padding: 1.25rem 1.35rem; background: var(--p-surface); border-radius: 12px; }
+.legal-card h3 { margin-top: 0; }
+.chain { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr)); gap: .75rem; list-style: none; }
+.art-body ol.chain { margin: 1.5rem 0; padding: 0; }
+.chain li { margin: 0; padding: 1rem; border: 1px solid var(--p-surface); border-top: 2px solid var(--p-accent); border-radius: 8px; }
+.chain span { display: block; color: var(--p-muted); font-size: .85rem; margin-bottom: .35rem; }
+.toc a { display: block; }
+</style>
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://studiolegalelizzani.com/legal-by-design-software-architecture-saas.html#articolo","headline":"Legal-by-design software architecture: how to build SaaS that is traceable, verifiable and faster to ship","description":"How to turn GDPR, NIS2, AI Act, DORA and Data Act duties into testable engineering controls, from product framing to the release of a SaaS platform.","inLanguage":"en","datePublished":"2026-09-07","dateModified":"2026-12-23","mainEntityOfPage":"https://studiolegalelizzani.com/legal-by-design-software-architecture-saas.html","image":"https://studiolegalelizzani.com/assets/images/software-architecture-legal-by-design.webp","author":{"@id":"https://studiolegalelizzani.com/#avvocato"},"publisher":{"@id":"https://studiolegalelizzani.com/#studio"}},{"@type":"Person","@id":"https://studiolegalelizzani.com/#avvocato","name":"Francesco Lizzani","honorificPrefix":"Avv.","jobTitle":"Avvocato","url":"https://studiolegalelizzani.com/","worksFor":{"@id":"https://studiolegalelizzani.com/#studio"}},{"@type":"LegalService","@id":"https://studiolegalelizzani.com/#studio","name":"Studio Legale Lizzani","url":"https://studiolegalelizzani.com/","logo":"https://studiolegalelizzani.com/logo-lizzani.png","image":"https://studiolegalelizzani.com/og-image.png","telephone":"+393476457593","email":"avvfrancescolizzani@studiolegalelizzani.com","vatID":"IT03984840235","address":{"@type":"PostalAddress","streetAddress":"Via Milone 6","postalCode":"37139","addressLocality":"Verona","addressRegion":"VR","addressCountry":"IT"},"areaServed":[{"@type":"Country","name":"Italia"},{"@type":"Place","name":"Unione europea"}],"founder":{"@id":"https://studiolegalelizzani.com/#avvocato"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://studiolegalelizzani.com/index-en.html"},{"@type":"ListItem","position":2,"name":"Publications","item":"https://studiolegalelizzani.com/publications-en.html"},{"@type":"ListItem","position":3,"name":"Legal-by-design SaaS architecture","item":"https://studiolegalelizzani.com/legal-by-design-software-architecture-saas.html"}]}]}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+<header class="nav nav--centre">
+  <div class="wrap nav__bar">
+    <nav class="nav__links" aria-label="Main"><div class="nav__item"><a class="nav__link" href="index-en.html#practices">Practices</a></div>
+      <div class="nav__item"><a class="nav__link" href="publications-en.html">Publications</a></div>
+      <div class="nav__item"><a class="nav__link" href="#contact">Contact</a></div></nav>
+    <a class="nav__logo" href="index-en.html" aria-label="Studio Legale Lizzani, home">
+      <img src="logo-lizzani.svg" width="160" height="52" alt="Studio Legale Lizzani">
+    </a>
+    <div class="nav__actions">
+      <div class="nav__lang" aria-label="Language"><a href="pubblicazioni.html" lang="it">IT</a><a href="legal-by-design-software-architecture-saas.html" lang="en" aria-current="page">EN</a></div>
+      <a class="btn btn--primary" href="#contact">Contact the firm</a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Open menu"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+  </div>
+</header><main id="main"><section class="section" style="padding-top:6rem;"><div class="wrap prose article-body">
+<section class="band art blueprint-field"><div class="shell">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="index-en.html">Home</a><span class="crumbs__sep" aria-hidden="true">/</span><a href="index-en.html#insights">Insights</a><span class="crumbs__sep" aria-hidden="true">/</span><span aria-current="page">Legal-by-design SaaS architecture</span></nav>
+  <p class="eyebrow" style="margin-top:var(--sp-10)">Software architecture · Legal engineering · Insight</p>
+  <h1 class="d2 art__title" style="margin-top:var(--sp-5)">Legal-by-design software architecture: how to build SaaS that is traceable, verifiable and faster to ship</h1>
+  <p class="art__sub">Compliance should not be a legal review bolted onto a finished product. When law, architecture and delivery are designed as one system, legal constraints become testable engineering requirements, evidence becomes reusable, and the path from prototype to enterprise-grade release becomes shorter rather than slower.</p>
+  <div class="art__meta"><span>Studio Legale Lizzani</span><span>Published: 7 September 2026</span><span>Updated: 23 December 2026</span><span>Reading time: 20 minutes</span></div>
+  <figure class="article-hero"><img src="assets/images/software-architecture-legal-by-design.webp" width="1536" height="864" alt="Senior engineering and legal professionals reviewing SaaS architecture and compliance controls" loading="eager" fetchpriority="high" decoding="async"><figcaption>Architecture, delivery controls and regulatory analysis should share the same evidence model from the first design decision to production operations.</figcaption></figure>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="shell"><div class="rails">
+<aside class="rails__rail"><span class="rail-num">Contents</span><nav class="toc" aria-label="Article contents">
+<a href="#thesis">1. Compliance as architecture</a>
+<a href="#pipeline">2. The engineering pipeline</a>
+<a href="#evidence">3. The evidence chain</a>
+<a href="#legal-gates">4. Legal gates by lifecycle stage</a>
+<a href="#security">5. Secure development and supply chain</a>
+<a href="#data-ai">6. Data and AI architecture</a>
+<a href="#sector-overlays">7. Sector-specific overlays</a>
+<a href="#operating-model">8. The operating model</a>
+<a href="#conclusion">9. Conclusion</a>
+<a href="#sources">10. Sources</a>
+</nav></aside>
+
+<div class="rails__main"><article class="art-body">
+
+<section id="thesis">
+<h2 class="d3">1. The core thesis: compliance belongs inside the architecture</h2>
+<p>Most software teams still treat legal review as a downstream activity: product and engineering decide what to build, developers implement it, security tests it, and only shortly before release does legal assess privacy notices, contracts, regulatory exposure and residual risk. That sequence is expensive because many legal obligations are not documentary obligations. They are <strong>architecture-shaping constraints</strong>.</p>
+<p>Data minimisation affects event schemas, retention rules and analytics design. Purpose limitation can affect service boundaries and data access paths. Security obligations affect authentication, secret management, logging, dependency governance and incident response. Portability duties can affect database abstractions and export formats. Accessibility can affect design systems and test automation. AI governance can affect dataset lineage, model evaluation, human oversight, logging and post-market monitoring. Financial-sector resilience rules can affect environment separation, change approval and operational testing.</p>
+<p>The right model is therefore not “engineering first, compliance later”. It is a <strong>single product assurance pipeline</strong> in which product, engineering, security and legal requirements are decomposed into controls and evidence from the beginning.</p>
+<div class="callout"><p><strong>Legal-by-design is not legal veto-by-design.</strong> Its purpose is to convert applicable law into explicit design constraints, acceptance criteria, evidence requirements and escalation points as early as possible. The result is less architectural rework, fewer late-stage blockers and faster enterprise due diligence.</p></div>
+
+<h3 class="d4">The engineering principle behind the legal principle</h3>
+<p>NIST's Secure Software Development Framework treats security practices as activities to be integrated into the software development lifecycle rather than added after development. Its stable SSDF 1.1 explicitly includes documenting security requirements and tracking software security requirements, risks and design decisions. NIST released SSDF 1.2 as a public draft in December 2025, not yet finalised as of 23 December 2026, further developing secure and reliable software lifecycle practices. The direction is clear: requirements, decisions and evidence should travel together through the lifecycle.</p>
+<p>That engineering model maps naturally onto modern regulation. GDPR Article 25 requires data protection by design and by default. NIS2 requires security in acquisition, development and maintenance and expressly addresses supply-chain security. The AI Act defines lifecycle-based risk management, documentation and monitoring obligations for regulated AI systems. DORA requires documented ICT risk management and controlled changes in the financial sector. The Data Act places portability and switching requirements directly into the technical design of data processing services.</p>
+</section>
+
+<section id="pipeline">
+<h2 class="d3">2. A repeatable engineering pipeline for SaaS and app development</h2>
+<p>A traceable architecture starts before the first production code is written. The goal is to create a chain in which every material decision has an owner, every control has a test or review method, and every release can be traced back to the source, configuration and approval state that produced it.</p>
+
+<div class="legal-cards">
+<section class="legal-card"><h3 class="d4">Product and system requirements</h3><p>Define functional requirements and non-functional requirements: security, privacy, availability, latency, resilience, accessibility, auditability, portability, data residency, retention and recovery objectives. Legal counsel helps determine which of these are mandatory, contractual, sectoral or risk-based.</p></section>
+<section class="legal-card"><h3 class="d4">Architecture description</h3><p>Maintain system-context, container/component and deployment views; trust boundaries; data-flow diagrams; identity flows; external dependencies; and data stores. The objective is not diagram volume, but a shared and current representation of where obligations attach.</p></section>
+<section class="legal-card"><h3 class="d4">Architecture Decision Records</h3><p>Use ADRs for architecturally significant decisions: tenancy model, encryption strategy, region selection, event architecture, API exposure, third-party AI providers, observability, key management, data deletion and portability. Each ADR should record context, decision, alternatives, consequences, owner and status.</p></section>
+<section class="legal-card"><h3 class="d4">Contract-first interfaces</h3><p>Version APIs and events through machine-readable contracts such as OpenAPI or AsyncAPI where appropriate. Schema evolution, backward compatibility and deprecation should be governed. This reduces integration ambiguity and creates a stable point for privacy, security and portability review.</p></section>
+<section class="legal-card"><h3 class="d4">Infrastructure as Code</h3><p>Networks, cloud resources, IAM policies, storage, logging and environment configuration should be reproducible from version-controlled definitions. Manual production configuration should be exceptional, documented and reviewable.</p></section>
+<section class="legal-card"><h3 class="d4">Controlled delivery</h3><p>Use protected branches, peer review, automated testing, dependency scanning, secrets scanning, SAST, infrastructure scanning and controlled deployment workflows. Production releases should originate from known commits through known build instructions.</p></section>
+</div>
+
+<h3 class="d4">Traceability requires immutable history, not perfect foresight</h3>
+<p>A serious architecture is not one that never changes. It is one that can explain <em>why</em> it changed. AWS guidance on ADRs recommends preserving accepted decisions and superseding them with new records rather than silently rewriting history. This is especially valuable where a design choice was influenced by a regulatory interpretation, a data-protection assessment, a threat model or a customer commitment.</p>
+<p>That history turns architecture into institutional memory. It also makes later legal impact analysis substantially faster: counsel does not have to reconstruct months of technical reasoning from tickets and conversations.</p>
+</section>
+
+<section id="evidence">
+<h2 class="d3">3. Build an evidence chain, not a compliance folder</h2>
+<p>The most useful architecture for regulated software is an <strong>evidence architecture</strong>. A policy document that says “we encrypt data” is weak evidence. A stronger chain identifies the legal or contractual requirement, the architectural decision that implements it, the configuration or code enforcing it, the automated verification proving it, and the release artifact in which the control is present.</p>
+
+<ol class="chain" aria-label="Traceable compliance evidence chain">
+<li><span>01</span><strong>Legal or contractual requirement</strong></li>
+<li><span>02</span><strong>System requirement / risk</strong></li>
+<li><span>03</span><strong>ADR / technical control</strong></li>
+<li><span>04</span><strong>Test / review evidence</strong></li>
+<li><span>05</span><strong>Build provenance / release</strong></li>
+<li><span>06</span><strong>Runtime monitoring / audit</strong></li>
+</ol>
+
+<p>This chain should be bidirectional. From a regulatory requirement, the team should be able to identify the implemented controls. From a production control, the team should be able to identify the reason it exists, its owner, its verification method and the releases in which it changed.</p>
+
+<h3 class="d4">Software provenance and signed build evidence</h3>
+<p>SLSA defines provenance as verifiable information describing where, when and how a software artifact was produced. In practical CI/CD systems, this can be implemented through signed artifact attestations, immutable build metadata and verifiable links between source commit, workflow and binary or container image. GitHub's artifact attestation model, for example, can bind a build to its repository, commit SHA, workflow and triggering event.</p>
+<p>For enterprise SaaS, build provenance is not just a security feature. It is a governance primitive. It supports incident scoping, customer assurance, forensic analysis, controlled rollback, supplier due diligence and proof that a reviewed code state corresponds to the deployed artifact.</p>
+
+<h3 class="d4">SBOM and dependency governance</h3>
+<p>A Software Bill of Materials should be generated as part of the build pipeline where proportionate to the product risk. The SBOM is most valuable when linked to dependency lockfiles, vulnerability scanning, licence review, provenance and release metadata. A static spreadsheet of libraries quickly becomes stale; a release-bound SBOM is operational evidence.</p>
+</section>
+
+<section id="legal-gates">
+<h2 class="d3">4. Legal gates should be placed at the same points as engineering gates</h2>
+<p>Legal review becomes scalable when it is attached to lifecycle events rather than calendar events. The following model is deliberately operational: each stage produces technical artifacts and legal evidence that can be reviewed, versioned and reused.</p>
+
+<div class="table-scroll" tabindex="0" role="region" aria-label="scrollable table"><table class="dtable">
+<thead><tr><th scope="col">Lifecycle stage</th><th scope="col">Engineering outputs</th><th scope="col">Legal / regulatory gate</th><th scope="col">Evidence to retain</th></tr></thead>
+<tbody>
+<tr><td><strong>1. Product framing</strong></td><td>Product scope, users, deployment model, jurisdictions, critical user journeys</td><td>Regulatory perimeter, B2B/B2C qualification, data roles, sector classification, AI role mapping, consumer and accessibility scope</td><td>Legal scope memo, product taxonomy, assumptions register</td></tr>
+<tr><td><strong>2. Requirements</strong></td><td>Functional and non-functional requirements, SLOs, RTO/RPO, data classification</td><td>Translate mandatory rules into system requirements: minimisation, retention, security, logging, portability, human oversight, accessibility</td><td>Requirements matrix linking legal sources to acceptance criteria</td></tr>
+<tr><td><strong>3. Architecture</strong></td><td>System diagrams, DFDs, trust boundaries, ADRs, API contracts, tenancy and identity model</td><td>Privacy-by-design review, transfer/residency analysis, supplier allocation, DPIA trigger, sector-specific architecture constraints</td><td>Approved ADRs, data-flow map, controller/processor map, risk decisions</td></tr>
+<tr><td><strong>4. Build</strong></td><td>Code, IaC, schemas, migrations, dependencies, feature flags</td><td>Open-source licensing, third-party terms, secure development requirements, restricted-data controls, AI provider terms</td><td>Code review, licence/SCA results, supplier approvals, exceptions</td></tr>
+<tr><td><strong>5. Verification</strong></td><td>Unit/integration/contract tests, ASVS-derived security tests, SAST/DAST/SCA, accessibility tests, resilience tests</td><td>Evidence that mandatory controls are actually implemented; unresolved high-risk deviations require explicit approval</td><td>Test reports, risk acceptances, DPIA updates, release checklist</td></tr>
+<tr><td><strong>6. Release</strong></td><td>Signed artifact, SBOM, provenance, deployment manifest, versioned configuration</td><td>Terms, privacy notices, DPA/SCC package, consumer disclosures, conformity or sector documentation where applicable</td><td>Release dossier linking code, artefact, legal documents and approvals</td></tr>
+<tr><td><strong>7. Operations</strong></td><td>Observability, audit logs, vulnerability management, backups, incident response, deletion and export jobs</td><td>Breach/incident workflows, data-subject rights, AI monitoring, CRA/NIS2/DORA reporting where applicable, retention enforcement</td><td>Operational logs, incident records, vulnerability records, monitoring evidence</td></tr>
+<tr><td><strong>8. Change</strong></td><td>New ADR, migration plan, regression testing, controlled rollout</td><td>Change impact on DPIA, legal basis, AI classification, contracts, security posture, regulatory status</td><td>Superseding ADR, change approval, updated compliance matrix</td></tr>
+</tbody>
+</table></div>
+
+<h3 class="d4">A legal gate should be testable whenever the obligation is testable</h3>
+<p>Some obligations can be translated directly into automated controls: encryption policy, TLS configuration, MFA, default retention values, regional deployment, log immutability, dependency thresholds, accessibility checks, API authentication, deletion workflows and export availability. Those controls should be evaluated in CI/CD or continuous monitoring whenever technically feasible.</p>
+<p>Other questions remain judgment-heavy: whether a processing purpose is compatible, whether legitimate interests prevail, whether an AI use is high-risk, whether a security measure is proportionate, or whether a customer commitment creates unacceptable liability. Those should not be forced into fake automation. The correct architecture distinguishes <strong>deterministic compliance checks</strong> from <strong>professional legal judgment</strong>.</p>
+</section>
+
+<section id="security">
+<h2 class="d3">5. Secure software development is now both an engineering baseline and a regulatory expectation</h2>
+<p>NIST SSDF provides a useful lifecycle structure for secure development. OWASP ASVS 5.0.0, released in 2025, provides a detailed basis for verifying web-application security controls and can be converted into product-specific security requirements and test cases. SLSA adds supply-chain provenance and integrity concepts. Together, these frameworks support a practical DevSecOps model in which security requirements are not merely policy statements but release conditions.</p>
+
+<h3 class="d4">A serious CI/CD security baseline</h3>
+<ul>
+<li><strong>Source control:</strong> protected branches, mandatory peer review, signed or otherwise attributable changes, least-privilege repository access.</li>
+<li><strong>Secrets:</strong> no production secrets in source; central secret management; rotation and scoped service identities.</li>
+<li><strong>SAST and secret scanning:</strong> automated checks on each material change, with severity thresholds and managed exceptions.</li>
+<li><strong>Software composition analysis:</strong> dependency inventory, vulnerability scanning, licence classification and controlled update policy.</li>
+<li><strong>Infrastructure scanning:</strong> policy checks on cloud permissions, network exposure, storage encryption, logging and insecure defaults.</li>
+<li><strong>Container and artifact scanning:</strong> known-vulnerability and policy checks before promotion.</li>
+<li><strong>Build provenance:</strong> reproducible or at least attributable builds, immutable version identifiers, signed attestations where appropriate.</li>
+<li><strong>Environment separation:</strong> development, test and production separated by identity, data and deployment controls.</li>
+<li><strong>Controlled migrations:</strong> database and schema changes versioned, reviewed, tested and reversible where feasible.</li>
+<li><strong>Release promotion:</strong> production deployment from an approved build, not from an engineer's workstation.</li>
+</ul>
+
+<h3 class="d4">NIS2 and the software supply chain</h3>
+<p>NIS2 Article 21 requires covered entities to address supply-chain security and security in the acquisition, development and maintenance of network and information systems, including vulnerability handling and disclosure. It also requires assessment of the cybersecurity practices and secure-development procedures of direct suppliers. Italy transposed NIS2 through Legislative Decree No. 138 of 4 September 2024.</p>
+<p>This matters even for a SaaS vendor that is not itself directly within NIS2 scope. Enterprise customers that are essential or important entities will increasingly push NIS2-derived security requirements into procurement, contracts, questionnaires and audit rights. A vendor that can produce traceable development evidence answers those requests faster.</p>
+
+<h3 class="d4">Cyber Resilience Act: scope must be analysed, not assumed</h3>
+<p>The Cyber Resilience Act applies to products with digital elements and certain integrated remote data processing solutions. Pure standalone SaaS is not automatically a CRA product. The Regulation itself distinguishes cloud services that are integral remote data processing for a product with digital elements from cloud services developed outside the manufacturer's responsibility for such a product. Scope therefore depends on the product architecture and market model. The Commission's non-binding <a href="https://eur-lex.europa.eu/eli/C/2026/6013" target="_blank" rel="noopener">guidance of 17 November 2026</a> confirms that software accessed only remotely, for example through a browser, is not on that basis alone a product with digital elements.</p>
+<p>The CRA's main substantive application starts on 11 December 2027. Chapter IV has applied since 11 June 2026, and manufacturers' reporting obligations under Article 14 since 11 September 2026. For products that will be in scope, waiting until 2027 to create vulnerability handling, secure-by-default architecture and technical evidence would be poor engineering economics.</p>
+</section>
+
+<section id="data-ai">
+<h2 class="d3">6. Data architecture and AI architecture are legal architecture</h2>
+
+<h3 class="d4">GDPR: design choices must embody the principles</h3>
+<p>GDPR Article 25 requires appropriate technical and organisational measures both when the means of processing are determined and during processing. For engineers, this should be translated into concrete architecture decisions: what data is collected, which service can access it, what identifier is necessary, how long it is retained, which telemetry is optional, where encryption applies, how deletion propagates, and how access is audited.</p>
+<p>A Data Protection Impact Assessment under Article 35 is not an after-the-fact legal document. For high-risk processing it should be treated as a design-control process. Its risk assumptions should be linked to system diagrams, threat models, data-flow records and mitigation tasks. If the architecture materially changes, the DPIA may need to change with it.</p>
+
+<h3 class="d4">Data residency and international transfers</h3>
+<p>Region selection should be an ADR, not a hidden cloud setting. The decision should record where primary data, backups, logs, support access and subprocessors are located; which transfer mechanism is relied upon when Chapter V GDPR is engaged; and what technical controls reduce exposure. Multi-region resilience, legal localisation and customer residency commitments need one coordinated architecture rather than three separate conversations.</p>
+
+<h3 class="d4">AI Act: lifecycle evidence, not a model disclaimer</h3>
+<p>The consolidated AI Act now applies on a staged basis. Its architecture-relevant concepts include risk management, data governance, technical documentation, logging, human oversight, accuracy, robustness, cybersecurity and post-market monitoring. Following Regulation (EU) 2026/1744, the core high-risk requirements apply from 2 December 2027 to systems classified under Article 6(2) and Annex III, and from 2 August 2028 to those classified under Article 6(1) and Annex I. Product teams should therefore work from the current consolidated text rather than from older implementation calendars. See also our <a href="ai-governance-legal-tech-en.html">analysis of the AI Act</a>.</p>
+<p>For AI-enabled SaaS, an engineering/legal design review should at least record: the system's role and intended purpose; provider/deployer allocation; model and data lineage; evaluation metrics; prompt and output logging policy; user transparency; human review points; failure modes; security against prompt injection or tool abuse; third-party model terms; and mechanisms for model/version change control.</p>
+<p>Where generative AI is integrated into an application, the software team should also distinguish the model layer from the application layer. Model safety does not replace application security. Authentication, authorisation, data isolation, tool permissions, retrieval boundaries, secrets, logging and downstream validation remain application responsibilities.</p>
+
+<h3 class="d4">Data Act: portability must influence SaaS architecture</h3>
+<p>The Data Act has applied since 12 September 2025 and includes a dedicated switching regime for data processing services. For SaaS providers, Articles 23 to 31 are particularly relevant to termination, exportable data, switching assistance, open interfaces and machine-readable export, with a lighter regime for certain bespoke services under Article 31. From 12 January 2027 providers may no longer impose switching charges, subject to limited exceptions. The legal obligation and the technical exit architecture should therefore be designed together.</p>
+<p>A SaaS platform that stores customer data in proprietary structures with undocumented dependencies may face a much more expensive compliance problem than a platform that, from the outset, separates customer-owned exportable data, provider-internal metadata and protected intellectual property. Exit design is an architectural decision.</p>
+</section>
+
+<section id="sector-overlays">
+<h2 class="d3">7. Specialist regulations should be treated as architecture overlays</h2>
+<p>There is no single “SaaS regulation”. The applicable stack depends on the service, users, sector, data and business model. The base software-assurance pipeline should therefore support overlays that add requirements without replacing the core engineering process.</p>
+
+<div class="table-scroll" tabindex="0" role="region" aria-label="scrollable table"><table class="dtable">
+<thead><tr><th scope="col">Product / sector</th><th scope="col">Typical legal overlay</th><th scope="col">Architecture consequences</th></tr></thead>
+<tbody>
+<tr><td><strong>Financial services and regulated ICT</strong></td><td>DORA and its technical standards; potentially PSD2/other sector rules depending on activity</td><td>ICT asset classification, resilience, change management, environment controls, testing, third-party risk, incident evidence</td></tr>
+<tr><td><strong>AI-enabled systems</strong></td><td>AI Act, GDPR, sector law</td><td>Risk classification, model/data lineage, logs, evaluation, human oversight, change control, monitoring</td></tr>
+<tr><td><strong>Cloud / SaaS data processing services</strong></td><td>Data Act, GDPR, NIS2 where in scope or contractually flowed down</td><td>Open interfaces, exportability, switching, portability, supplier controls, security evidence</td></tr>
+<tr><td><strong>Connected products</strong></td><td>Cyber Resilience Act where scope is met; NIS2 supply-chain expectations</td><td>Secure-by-default product design, vulnerability handling, support periods, technical documentation, reporting readiness</td></tr>
+<tr><td><strong>B2C e-commerce and covered digital services</strong></td><td>European Accessibility Act / Italian Legislative Decree No. 82/2022, consumer law; DSA where intermediary-service functions are present</td><td>Accessible design system, keyboard/screen-reader flows, accessible identification/payment, transparent user journeys, complaint and content workflows</td></tr>
+<tr><td><strong>Health / medical software</strong></td><td>GDPR special-category data plus medical-device rules where software qualifies as a medical device</td><td>Stricter risk management, validation, traceability, change control and clinical/regulatory evidence depending on classification</td></tr>
+</tbody>
+</table></div>
+
+<h3 class="d4">DORA is a useful example of legal rules that look like engineering governance</h3>
+<p>DORA requires financial entities to identify and document ICT-supported functions, assets and dependencies, and maintain high standards of availability, authenticity, integrity and confidentiality; entities other than microenterprises must also assess ICT risk on each major change. Delegated Regulation (EU) 2024/1774 requires ICT systems to be tested and approved before use and after maintenance (Article 16). For entities under the simplified framework, Article 37 also requires functional and non-functional requirements to be specified before acquisition or development.</p>
+<p>Those are recognisable senior-engineering practices. The legal contribution is to determine when they are mandatory, what evidence must exist, how governance responsibilities are allocated and how vendor contracts must support the operating model.</p>
+
+<h3 class="d4">Accessibility is also a release-quality attribute</h3>
+<p>The European Accessibility Act applies to specified products and services, including e-commerce services, with accessibility obligations applicable to covered offerings from 28 June 2025. Italy implemented the Directive through Legislative Decree No. 82/2022. Accessibility should therefore be represented as requirements and automated/manual test cases in the design system and release pipeline, not as a cosmetic remediation project after launch.</p>
+</section>
+
+<section id="operating-model">
+<h2 class="d3">8. The operating model: senior engineers and senior legal counsel working on the same artifacts</h2>
+<p>Embedding legal expertise does not mean that every pull request needs a lawyer. That would be inefficient. The scalable model is to define <strong>trigger-based collaboration</strong>.</p>
+
+<div class="legal-cards">
+<section class="legal-card"><h3 class="d4">Engineering owns the architecture</h3><p>Senior engineers own system design, reliability, security implementation, delivery automation and technical trade-offs. They document decisions in forms that can be reviewed and tested.</p></section>
+<section class="legal-card"><h3 class="d4">Legal owns legal qualification</h3><p>Senior counsel identifies applicable rules, interprets risk-based standards, maps roles and responsibilities, reviews regulatory assumptions and determines where human legal judgment is required.</p></section>
+<section class="legal-card"><h3 class="d4">Shared ownership of controls</h3><p>When an obligation becomes a technical control, both disciplines agree on the requirement, implementation intent, evidence and change trigger. Neither side should rely on ambiguous hand-offs.</p></section>
+<section class="legal-card"><h3 class="d4">Escalation by architectural event</h3><p>Legal review is triggered by events such as a new data category, new region, new AI model, new subprocessors, new high-risk feature, change in retention, new marketplace function or material authentication redesign.</p></section>
+</div>
+
+<h3 class="d4">The compliance matrix should be executable where possible</h3>
+<p>A mature product team can maintain a machine-readable or structured control catalogue that links each requirement to owners, services, tests and evidence. Some gates can then be enforced automatically through CI policy: no release with critical vulnerabilities, no public storage bucket, no unsigned production artifact, no schema change without migration tests, no unsupported dependency, no missing accessibility test for a critical journey.</p>
+<p>Legal rules should not be reduced to code where they require interpretation, but the <em>implementation consequences</em> of a legal decision often can and should be encoded.</p>
+
+<h3 class="d4">What this changes commercially</h3>
+<p>The strongest reason to adopt this approach is not fear of sanctions. It is product velocity. A traceable compliance architecture makes due diligence, enterprise procurement, security questionnaires, data-protection reviews, customer audits, incident response and future certification materially easier because the evidence already exists.</p>
+<p>It also improves maintainability. When a new regulation, customer requirement or architectural constraint appears, the team can perform impact analysis against a known graph of services, data flows, ADRs, controls and dependencies instead of reopening the entire product.</p>
+
+<div class="callout"><p><strong>The objective is a repeatable release dossier.</strong> For every production version, the organisation should be able to reconstruct: what changed, who approved it, which requirements applied, which tests passed, which dependencies shipped, how the artifact was built, which legal documents corresponded to the release, and what residual risks were consciously accepted.</p></div>
+</section>
+
+<section id="conclusion">
+<h2 class="d3">9. Conclusion: legal compliance can be an accelerator only when it becomes engineering information</h2>
+<p>A SaaS platform or app reaches the market faster when its architecture is designed to absorb legal constraints early, not when legal review is skipped. The difference is timing and structure.</p>
+<p>When legal counsel enters at the end, compliance creates rework. When legal analysis is translated into requirements, ADRs, control objectives, tests and evidence at the beginning, it becomes part of the product's engineering system. The architecture becomes traceable. The release process becomes repeatable. The compliance position becomes verifiable. Change becomes easier to assess. Enterprise customers receive better evidence. Incidents can be scoped faster.</p>
+<p>The competitive advantage is therefore not “being compliant” as a static state. It is having a <strong>compliance-capable software architecture</strong>: a delivery system engineered to show, release after release, why the product is built the way it is and which evidence supports that decision.</p>
+<p>For technology companies operating in Italy and the European Union, that capability increasingly sits at the intersection of senior software engineering, cybersecurity, data governance and qualified legal counsel. Treating those disciplines as one design conversation is not bureaucracy. It is modern product engineering.</p>
+</section>
+
+<section id="sources">
+<h2 class="d3">10. Engineering and legal sources</h2>
+<ul class="source-list">
+<li><a href="https://csrc.nist.gov/pubs/sp/800/218/final" target="_blank" rel="noopener">NIST SP 800-218 — Secure Software Development Framework (SSDF) Version 1.1</a>.</li>
+<li><a href="https://csrc.nist.gov/pubs/sp/800/218/r1/ipd" target="_blank" rel="noopener">NIST SP 800-218 Rev. 1 — SSDF Version 1.2, Initial Public Draft (December 2025)</a>.</li>
+<li><a href="https://asvs.owasp.org/" target="_blank" rel="noopener">OWASP Application Security Verification Standard (ASVS) 5.0.0</a>.</li>
+<li><a href="https://slsa.dev/spec/v1.2/provenance" target="_blank" rel="noopener">SLSA v1.2 — Provenance</a>.</li>
+<li><a href="https://docs.aws.amazon.com/prescriptive-guidance/latest/architectural-decision-records/adr-process.html" target="_blank" rel="noopener">AWS Prescriptive Guidance — Architectural Decision Record process</a>.</li>
+<li><a href="https://eur-lex.europa.eu/eli/reg/2016/679" target="_blank" rel="noopener">Regulation (EU) 2016/679 — GDPR</a>.</li>
+<li><a href="https://eur-lex.europa.eu/eli/dir/2022/2555" target="_blank" rel="noopener">Directive (EU) 2022/2555 — NIS2</a> and <a href="https://www.gazzettaufficiale.it/eli/id/2024/10/01/24G00155/sg" target="_blank" rel="noopener">Italian Legislative Decree No. 138/2024</a>.</li>
+<li><a href="https://eur-lex.europa.eu/eli/reg/2024/2847/2024-11-20/eng" target="_blank" rel="noopener">Regulation (EU) 2024/2847 — Cyber Resilience Act</a>.</li>
+<li><a href="https://eur-lex.europa.eu/eli/reg/2024/1689/2026-07-27/eng" target="_blank" rel="noopener">Regulation (EU) 2024/1689 — AI Act, consolidated version of 27 July 2026</a>.</li>
+<li><a href="https://eur-lex.europa.eu/eli/reg/2023/2854/oj?locale=en" target="_blank" rel="noopener">Regulation (EU) 2023/2854 — Data Act</a>.</li>
+<li><a href="https://eur-lex.europa.eu/eli/reg/2022/2554/oj?uri=CELEX%3A32022R2554" target="_blank" rel="noopener">Regulation (EU) 2022/2554 — DORA</a> and <a href="https://eur-lex.europa.eu/eli/reg_del/2024/1774/2024-06-25/eng" target="_blank" rel="noopener">Delegated Regulation (EU) 2024/1774</a>.</li>
+<li><a href="https://eur-lex.europa.eu/eli/dir/2019/882/oj/eng" target="_blank" rel="noopener">Directive (EU) 2019/882 — European Accessibility Act</a> and <a href="https://www.gazzettaufficiale.it/eli/id/2022/07/01/22G00089/SG" target="_blank" rel="noopener">Italian Legislative Decree No. 82/2022</a>.</li>
+<li><a href="https://eur-lex.europa.eu/eli/reg/2022/2065/oj" target="_blank" rel="noopener">Regulation (EU) 2022/2065 — Digital Services Act</a>.</li>
+</ul>
+<p><small>This article provides a general engineering and legal framework as of 23 December 2026. Regulatory scope depends on the specific product, provider role, sector, users, data, deployment model and jurisdictions. It is not a substitute for a product-specific legal or security assessment.</small></p>
+</section>
+
+</article></div></div></div></section>
+
+<section class="band closing"><div class="shell"><div class="cta-block"><div><p class="eyebrow">Technology · AI · Cyber &amp; Data</p><h2 class="d3" style="margin-top:var(--sp-5);max-width:24ch">Design the legal and engineering architecture together.</h2><p class="h-lede" style="margin-top:var(--sp-6);max-width:58ch">For SaaS, AI-enabled products and regulated digital services, architecture, contracts, data governance and regulatory evidence should be designed as one delivery system.</p></div><a class="btn btn--ink" href="#contact">Contact the Firm </a></div></div></section>
+</div></section><section class="section section--surface" id="contact" aria-labelledby="contact-h">
+  <div class="wrap contact-grid">
+    <div>
+      <h2 id="contact-h">Contact the firm</h2>
+      <p style="margin-top:1rem;color:var(--p-muted);max-width:42ch;line-height:1.6;">Describe the matter and any deadlines. Sending this form does not create a retainer.</p>
+      <address class="contact-details">
+        <span>Via Milone 6 · 37139 Verona</span>
+        <a href="tel:+393476457593">+39 347 645 7593</a>
+        <a href="mailto:avvfrancescolizzani@studiolegalelizzani.com">avvfrancescolizzani@studiolegalelizzani.com</a>
+      </address>
+    </div>
+    <form class="form" action="send-mail.php" method="post" data-contact-form>
+      <input type="hidden" name="source" value="lab-legal-by-design-software-architecture-saas">
+      <div class="hp-field" aria-hidden="true"><label>Company</label><input type="text" name="_hp" tabindex="-1" autocomplete="off"></div>
+      <div class="form__row">
+        <div class="field"><label class="field__label" for="n-lab-legal-by-design-software-architecture-saas">Full name *</label><input class="field__input" id="n-lab-legal-by-design-software-architecture-saas" name="name" required maxlength="120"></div>
+        <div class="field"><label class="field__label" for="e-lab-legal-by-design-software-architecture-saas">Email *</label><input class="field__input" id="e-lab-legal-by-design-software-architecture-saas" name="email" type="email" required maxlength="200"></div>
+      </div>
+      <div class="field"><label class="field__label" for="m-lab-legal-by-design-software-architecture-saas">Message *</label><textarea class="field__area" id="m-lab-legal-by-design-software-architecture-saas" name="message" required maxlength="4000"></textarea></div>
+      <label class="check"><input type="checkbox" name="privacy" value="1" required><span>I have read the <a href="privacy-policy.html">Privacy Policy</a>.</span></label>
+      <button class="btn btn--primary" type="submit">Send the enquiry</button>
+      <p class="form-status" role="status" aria-live="polite" data-form-status></p>
+    </form>
+  </div>
+</section></main><footer class="footer closing footer--dark">
+  <div class="wrap">
+    <div class="closing__row closing__row--word">
+      <h2 class="closing__title">Lizzani</h2>
+      <a class="btn btn--primary" href="#contact">Contact the firm</a>
+    </div>
+    <div class="footer__grid">
+      <div>
+        <img src="logo-lizzani-reversed.svg" width="140" height="46" alt="Studio Legale Lizzani" style="height:34px;width:auto;">
+        <p style="margin-top:1rem;color:var(--p-inv-muted);max-width:36ch;line-height:1.5;">Legal counsel in Verona for companies, regulated markets and private matters.</p>
+      </div>
+      <div>
+        <p class="t-label">Firm</p>
+        <a href="index-en.html">Home</a>
+        <a href="index-en.html#practices">Practices</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <div>
+        <p class="t-label">Practices</p>
+        <a href="technology-ai-en.html">Technology &amp; AI</a>
+        <a href="corporate-commercial-en.html">Corporate</a>
+        <a href="cybersecurity-data-en.html">Cyber &amp; Data</a>
+        <a href="disputes-regulatory-en.html">Disputes</a>
+      </div>
+      <div>
+        <p class="t-label">Details</p>
+        <a href="tel:+393476457593">+39 347 645 7593</a>
+        <a href="mailto:avvfrancescolizzani@studiolegalelizzani.com">Email</a>
+        <a href="privacy-policy.html">Privacy</a>
+        <a href="cookie-policy.html">Cookie</a>
+      </div>
+    </div>
+    <div class="footer__legal">
+      <p>© <span data-year>2026</span> Studio Legale Lizzani · P.IVA 03984840235<br>Avv. Francesco Lizzani, Verona Bar.</p>
+      <p><a href="note-legali.html">Legal notice</a></p>
+    </div>
+  </div>
+</footer>
+<script type="module" src="assets/system.js"></script>
+<script type="module" src="assets/motion/motion.js"></script>
+<script src="site-assets/site.js?v=20261128" defer></script>
+</body>
+</html>

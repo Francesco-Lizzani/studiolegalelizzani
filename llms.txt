@@ -25,7 +25,7 @@ Questo file riassume il sito per gli assistenti conversazionali. Le informazioni
 - [Diritto successorio](https://studiolegalelizzani.com/diritto-successorio.html): Successioni legittime e testamentarie: quote di legittima, azione di riduzione, accettazione, dichiarazione, divisione e impugnazione del testamento.
 - [Separazioni e patrimoni familiari](https://studiolegalelizzani.com/separazioni-patrimoniali.html): Separazioni e divorzi con azienda, immobili e partecipazioni: regime patrimoniale, casa familiare, assegno e tutele urgenti. Studio Legale Lizzani, Verona.
 - [Responsabilità medica](https://studiolegalelizzani.com/responsabilita-medica.html): Errore chirurgico, danno da parto, omessa diagnosi, infezioni: perizia medico-legale, ATP, mediazione e causa civile ai sensi della L. 24/2017.
-- [Cittadinanza iure sanguinis](https://studiolegalelizzani.com/cittadinanza-iure-sanguinis.html): Riconoscimento della cittadinanza italiana per discendenza: verifica della linea, documenti esteri, linea materna, via consolare e via giudiziale.
+- [Cittadinanza iure sanguinis](https://studiolegalelizzani.com/cittadinanza-iure-sanguinis.html): Cittadinanza italiana per discendenza dopo la riforma 2025: chi può ancora ottenerla, linea materna, via comunale, consolare o giudiziale, costi e termini.
 
 ## Immobili
 
@@ -54,8 +54,10 @@ Questo file riassume il sito per gli assistenti conversazionali. Le informazioni
 - [Eredità, comunione dei beni e debiti di un figlio](https://studiolegalelizzani.com/eredita-comunione-beni-debiti-figlio-esecutore-testamentario.html): Se un erede è sposato in comunione dei beni o ha debiti, che cosa accade alla sua quota? Creditori, testamento, divisione ed esecutore testamentario.
 - [Distanze tra costruzioni: il vicino costruisce troppo vicino](https://studiolegalelizzani.com/distanze-costruzioni-tutela-proprieta.html): Distanze tra costruzioni, altezze e vedute: che cosa controllare e come fermare in tempo il cantiere del vicino, davanti al giudice civile o al TAR.
 - [Protezione dei dati nel 2026](https://studiolegalelizzani.com/protezione-dati-2026-obblighi-sanzioni-plicum.html): GDPR, NIS2, DORA, Data Act e AI Act: chi deve fare cosa nel 2026, quali sanzioni rischia e una checklist operativa. Aggiornato al 25 agosto 2026.
-- [EU AI Act e governance algoritmica](https://studiolegalelizzani.com/ai-governance-legal-tech.html): Analisi del Regolamento (UE) 2024/1689 sull'intelligenza artificiale: classificazione del rischio, obblighi, spiegabilità dei modelli e sanzioni.
-- [Diritto dello spazio](https://studiolegalelizzani.com/space-law.html): Trattati internazionali, detriti orbitali, sindrome di Kessler, spettro radio, risorse spaziali e responsabilità: analisi tecnico-giuridica.
+- [EU AI Act e governance algoritmica](https://studiolegalelizzani.com/ai-governance-legal-tech.html): AI Act aggiornato al Regolamento (UE) 2026/1744 e alla L. 132/2025: divieti, alto rischio dal dicembre 2027, trasparenza, sanzioni e regole italiane.
+- [L'avvocato d'impresa nell'era dell'AI](https://studiolegalelizzani.com/avvocato-impresa-ai-competenze-tech-company.html): Cosa rivela l'offerta Legal Counsel di Bending Spoons sulle competenze giuridiche, operative e relazionali richieste oggi a un avvocato d'impresa in Italia.
+- [Legal-by-design software architecture (in inglese)](https://studiolegalelizzani.com/legal-by-design-software-architecture-saas.html): How to turn GDPR, NIS2, AI Act, DORA and Data Act duties into testable engineering controls, from product framing to the release of a SaaS platform.
+- [Diritto dello spazio](https://studiolegalelizzani.com/space-law.html): Legge italiana 89/2025 sulle attività spaziali, trattati ONU, detriti, risorse ed EU Space Act: autorizzazione, assicurazione, sanzioni e responsabilità.
 - [Manuale di Rattle per principianti](https://studiolegalelizzani.com/manuale-rattle.html): Manuale gratuito per principianti su Rattle, il linguaggio di Anthropic con prove formali di correttezza. In italiano, a cura dell'Avv. Francesco Lizzani.
 
 ## Strumenti
